@@ -20,6 +20,7 @@
     { title: 'Integer Terms in Sequences', href: conceptHref('math_concept_explorer_integer_terms_in_arithmetic_sequences.html') },
     { title: 'Recursive String Substitution', href: conceptHref('recursive_string_substitution_concept_explorer.html') },
     { title: 'Arithmetic Sequences & Series', href: conceptHref('step_by_step_math_arithmetic_sequences_series_limits.html') },
+    { title: 'Arithmetic Sequences (Grade 8)', href: conceptHref('step_by_step_math_arithmetic_sequences_series_limits-grade8.html') },
     { title: 'Limit Explorer', href: conceptHref('the_limit_explorer_getting_arbitrarily_close_grade_8_to_pre_calculus.html') }
   ];
 

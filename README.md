@@ -18,6 +18,7 @@ A standalone, self-contained webapp bundling interactive math concept pages behi
 - `concepts/math_concept_explorer_integer_terms_in_arithmetic_sequences.html` — Integer Terms in Arithmetic Sequences
 - `concepts/recursive_string_substitution_concept_explorer.html` — Recursive String Substitution & Pell Sequences
 - `concepts/step_by_step_math_arithmetic_sequences_series_limits.html` — Arithmetic Sequences, Series & Limits
+- `concepts/step_by_step_math_arithmetic_sequences_series_limits-grade8.html` — Arithmetic Sequences, Series & Limits (Grade 8)
 - `concepts/the_limit_explorer_getting_arbitrarily_close_grade_8_to_pre_calculus.html` — The Limit Explorer
 - `nav.js` — shared floating navigation dock injected into every page
 
