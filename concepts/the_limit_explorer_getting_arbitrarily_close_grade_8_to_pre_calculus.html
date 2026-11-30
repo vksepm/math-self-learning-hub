@@ -1,0 +1,2685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Limit Explorer: Getting Arbitrarily Close (Grade 8 to Pre-Calculus)</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"].math-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+      outline: none;
+    }
+    input[type="range"].math-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #4f46e5;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+    input[type="range"].math-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      background: #4338ca;
+    }
+    input[type="range"].math-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #4f46e5;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+    .katex-display {
+      margin: 0.4rem 0 !important;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+  </style>
+    <script src="../nav.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between py-3.5 gap-3">
+        <!-- App Identity -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 via-indigo-500 to-emerald-500 text-white flex items-center justify-center shadow-sm shrink-0">
+            <i data-lucide="compass" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900">
+                The Limit Explorer: Getting Arbitrarily Close
+              </h1>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                Grade 8 to Pre-Calculus
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">
+              From halfway walks &amp; number patterns to holes in graphs and algebraic shortcuts
+            </p>
+          </div>
+        </div>
+
+        <!-- 5 Navigation Tabs -->
+        <nav aria-label="Limit Learning Modules" class="flex items-center gap-1.5 overflow-x-auto pb-1 xl:pb-0">
+          <button
+            type="button"
+            data-tab="big-idea"
+            class="tab-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 transition cursor-pointer"
+          >
+            <span class="step-pill w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold">1</span>
+            <span>The Big Idea</span>
+          </button>
+          <button
+            type="button"
+            data-tab="sequences"
+            class="tab-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 transition cursor-pointer"
+          >
+            <span class="step-pill w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold">2</span>
+            <span>Sequences &amp; Divergence</span>
+          </button>
+          <button
+            type="button"
+            data-tab="potholes"
+            class="tab-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 transition cursor-pointer"
+          >
+            <span class="step-pill w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold">3</span>
+            <span>Holes &amp; Two Sides</span>
+          </button>
+          <button
+            type="button"
+            data-tab="rules"
+            class="tab-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 transition cursor-pointer"
+          >
+            <span class="step-pill w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold">4</span>
+            <span>3 Easy Rules</span>
+          </button>
+          <button
+            type="button"
+            data-tab="mastery"
+            class="tab-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 transition cursor-pointer"
+          >
+            <span class="step-pill w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold">5</span>
+            <span>Mastery Lab</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- =====================================================================
+         TAB 1: THE BIG IDEA — JOURNEY VS. DESTINATION (GETTING ARBITRARILY CLOSE)
+         ===================================================================== -->
+    <section id="panel-big-idea" class="module-panel space-y-6">
+      <!-- Story Header -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="space-y-1.5 max-w-3xl">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600">
+              <i data-lucide="footprints" class="w-3.5 h-3.5"></i> Step 1 · Journey vs. Destination
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Zeno's Halfway Walk: Getting Arbitrarily Close</h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Imagine standing at $0$ meters and walking toward a wall at <strong>$10$ meters</strong>. On every step, you walk <strong>half the remaining distance</strong>: first $5\text{ m}$, then $7.5\text{ m}$, then $8.75\text{ m}$, then $9.375\text{ m}\dots$
+              You never actually bump into the wall in a finite number of steps—yet anyone watching knows your destination is <strong>$10$</strong>. In math, that destination is called the <strong>Limit</strong>!
+            </p>
+          </div>
+          <div class="bg-indigo-50 border border-indigo-200/80 rounded-2xl px-4 py-3.5 shrink-0">
+            <div class="text-xs font-bold text-indigo-700 uppercase tracking-wide mb-1">Math Notation</div>
+            <div id="zeno-formula-box" class="text-base sm:text-lg text-slate-900 font-semibold"></div>
+            <div class="text-xs text-indigo-800 mt-1">"As step $n$ grows forever, position $a_n$ heads to $10$."</div>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-emerald-50/80 border border-emerald-200 p-3.5 flex items-start gap-3">
+          <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+            <i data-lucide="target" class="w-4 h-4"></i>
+          </div>
+          <div class="text-xs sm:text-sm text-emerald-950 leading-relaxed">
+            <strong>What does "arbitrarily close" mean?</strong> Turn on the green <strong>Target Zone ($\pm \epsilon$)</strong> below and shrink $\epsilon$ as tiny as you want! No matter how thin you make that green zone around $10$, the walker <em>eventually steps inside it and never leaves</em>.
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Halfway Walk & Shrink-Wrap Target Zone -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Controls & Live Readouts -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="play-circle" class="w-4 h-4 text-indigo-600"></i>
+                Walk Toward the Wall
+              </h3>
+              <button
+                type="button"
+                id="zeno-reset-btn"
+                class="text-xs font-semibold text-slate-600 hover:text-indigo-600 px-2.5 py-1 rounded-lg border border-slate-200 hover:border-indigo-200 transition cursor-pointer"
+              >
+                Reset
+              </button>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="grid grid-cols-2 gap-3">
+              <button
+                type="button"
+                id="zeno-step1-btn"
+                class="px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-xs transition cursor-pointer"
+              >
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                <span>Take 1 Step</span>
+              </button>
+              <button
+                type="button"
+                id="zeno-step5-btn"
+                class="px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-xs transition cursor-pointer"
+              >
+                <i data-lucide="fast-forward" class="w-4 h-4"></i>
+                <span>Take 5 Steps</span>
+              </button>
+            </div>
+
+            <!-- Target Zone Toggle & Tolerance Slider -->
+            <div class="pt-3 border-t border-slate-100 space-y-3">
+              <label class="flex items-center justify-between gap-2 cursor-pointer select-none">
+                <span class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-xs bg-emerald-500 inline-block"></span>
+                  Show Target Zone ($\pm \epsilon$)
+                </span>
+                <input
+                  type="checkbox"
+                  id="zeno-eps-toggle"
+                  checked
+                  class="w-4 h-4 accent-emerald-600 rounded cursor-pointer"
+                />
+              </label>
+
+              <div id="zeno-eps-controls" class="space-y-2 bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200/80">
+                <div class="flex items-center justify-between">
+                  <label for="zeno-eps-slider" class="text-xs font-semibold text-emerald-900">
+                    Target Zone Width ($\pm \epsilon$)
+                  </label>
+                  <span id="zeno-eps-badge" class="px-2 py-0.5 rounded-md bg-emerald-600 text-white font-mono-num text-xs font-bold">
+                    ± 0.50 m
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  id="zeno-eps-slider"
+                  min="0.05"
+                  max="1.0"
+                  step="0.05"
+                  value="0.50"
+                  class="w-full math-slider"
+                />
+                <div class="flex justify-between text-[11px] font-mono-num text-emerald-800">
+                  <span>±0.05 (razor thin)</span>
+                  <span>±0.50</span>
+                  <span>±1.00 (wide)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Readouts -->
+            <div class="grid grid-cols-3 gap-2.5 pt-2 border-t border-slate-100">
+              <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+                <div class="text-[11px] font-semibold text-slate-500">Step ($n$)</div>
+                <div id="zeno-n-readout" class="text-lg sm:text-xl font-extrabold font-mono-num text-slate-900 mt-0.5">3</div>
+              </div>
+              <div class="bg-indigo-50/70 rounded-xl p-3 border border-indigo-200">
+                <div class="text-[11px] font-semibold text-indigo-700">Position ($a_n$)</div>
+                <div id="zeno-pos-readout" class="text-lg sm:text-xl font-extrabold font-mono-num text-indigo-900 mt-0.5">8.750</div>
+              </div>
+              <div class="bg-amber-50/70 rounded-xl p-3 border border-amber-200">
+                <div class="text-[11px] font-semibold text-amber-800">Gap $|10 - a_n|$</div>
+                <div id="zeno-gap-readout" class="text-lg sm:text-xl font-extrabold font-mono-num text-amber-900 mt-0.5">1.250</div>
+              </div>
+            </div>
+
+            <!-- Target Zone Status Badge -->
+            <div id="zeno-zone-status" class="rounded-xl p-3.5 text-xs sm:text-sm font-medium border"></div>
+          </div>
+
+          <!-- Recent Steps Mini Table -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-2.5">
+            <h4 class="text-sm font-bold text-slate-900">Step-by-Step Distance Log</h4>
+            <div class="max-h-44 overflow-y-auto rounded-xl border border-slate-200">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead class="bg-slate-50 text-slate-600 sticky top-0 border-b border-slate-200">
+                  <tr>
+                    <th class="py-2 px-3 font-semibold">Step $n$</th>
+                    <th class="py-2 px-3 font-semibold">Position $a_n$</th>
+                    <th class="py-2 px-3 font-semibold text-right">Remaining Gap</th>
+                  </tr>
+                </thead>
+                <tbody id="zeno-table-body" class="divide-y divide-slate-100 font-mono-num"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Dual Canvas: Top Track + Bottom Position vs Step Plot -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="font-bold text-slate-900">The Halfway Walk &amp; Shrink-Wrap Target Zone</h3>
+                <p class="text-xs text-slate-500">
+                  Top: Walker moving toward the $10\text{ m}$ wall · Bottom: Position $a_n$ leveling off at $y = 10$
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 text-xs font-medium">
+                <span class="inline-flex items-center gap-1.5 text-amber-700">
+                  <span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span> Walker
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-emerald-700">
+                  <span class="w-3 h-3 rounded-xs bg-emerald-200 border border-emerald-600 inline-block"></span> Target Zone
+                </span>
+              </div>
+            </div>
+
+            <div class="w-full h-96 sm:h-[450px] rounded-xl bg-slate-50/70 border border-slate-200 overflow-hidden">
+              <canvas id="zeno-canvas" class="w-full h-full block"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Next Step Footer CTA -->
+      <div class="flex justify-end pt-2">
+        <button
+          type="button"
+          data-goto-tab="sequences"
+          class="next-step-btn px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold inline-flex items-center gap-2 shadow-xs transition cursor-pointer"
+        >
+          <span>Next Step: Sequences &amp; Divergence</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 2: WHY ARITHMETIC SEQUENCES DON'T HAVE A FINITE LIMIT (DIVERGENCE)
+         ===================================================================== -->
+    <section id="panel-sequences" class="module-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="space-y-1.5 max-w-3xl">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600">
+              <i data-lucide="trending-up" class="w-3.5 h-3.5"></i> Step 2 · Connecting Back to Number Patterns
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Why Arithmetic Sequences Run Away (Divergence)</h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              In an arithmetic sequence $a_n = a_1 + (n-1)d$, you add the <strong>exact same jump $d \neq 0$</strong> forever. Because the steps never shrink, the dots march past every finish line toward <strong>$+\infty$</strong> or <strong>$-\infty$</strong>—we say the sequence <strong>diverges</strong>!
+              By contrast, when the added piece shrinks like $\frac{8}{n}$, the dots squeeze onto a single finish line and <strong>converge</strong>!
+            </p>
+          </div>
+          <div class="bg-indigo-50 border border-indigo-200/80 rounded-2xl px-4 py-3.5 shrink-0">
+            <div class="text-xs font-bold text-indigo-700 uppercase tracking-wide mb-1">Key Contrast</div>
+            <div id="seq-race-formula" class="text-sm sm:text-base text-slate-900 font-semibold"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Preset Selector Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <button
+          type="button"
+          data-race-preset="arithUp"
+          class="race-preset-card text-left p-4 rounded-2xl border-2 transition cursor-pointer"
+        >
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[11px] font-bold uppercase text-rose-700">1 · Arithmetic Growth</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800">Diverges (+∞)</span>
+          </div>
+          <div class="font-mono-num font-bold text-sm text-slate-900">aₙ = 2 + 1.5n</div>
+          <p class="text-xs text-slate-600 mt-1">Constant $+1.5$ jump escapes upward forever.</p>
+        </button>
+
+        <button
+          type="button"
+          data-race-preset="arithDown"
+          class="race-preset-card text-left p-4 rounded-2xl border-2 transition cursor-pointer"
+        >
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[11px] font-bold uppercase text-rose-700">2 · Arithmetic Drop</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800">Diverges (−∞)</span>
+          </div>
+          <div class="font-mono-num font-bold text-sm text-slate-900">aₙ = 12 − 1.5n</div>
+          <p class="text-xs text-slate-600 mt-1">Constant $-1.5$ drop plunges downward forever.</p>
+        </button>
+
+        <button
+          type="button"
+          data-race-preset="shrink"
+          class="race-preset-card text-left p-4 rounded-2xl border-2 transition cursor-pointer"
+        >
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[11px] font-bold uppercase text-emerald-700">3 · Shrinking Step</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Limit L = 4</span>
+          </div>
+          <div class="font-mono-num font-bold text-sm text-slate-900">aₙ = 4 + 8/n</div>
+          <p class="text-xs text-slate-600 mt-1">Extra $8/n$ shrinks toward $0$, settling at $4$.</p>
+        </button>
+
+        <button
+          type="button"
+          data-race-preset="bounce"
+          class="race-preset-card text-left p-4 rounded-2xl border-2 transition cursor-pointer"
+        >
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[11px] font-bold uppercase text-emerald-700">4 · Alternating Bounce</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Limit L = 5</span>
+          </div>
+          <div class="font-mono-num font-bold text-sm text-slate-900">aₙ = 5 + 6(−1)ⁿ/n</div>
+          <p class="text-xs text-slate-600 mt-1">Bounces above &amp; below $5$, squeezing in!</p>
+        </button>
+      </div>
+
+      <!-- Sequence Race Controls + Canvas + Last 5 Terms Table -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="gauge" class="w-4 h-4 text-indigo-600"></i>
+                Sequence Race Controls
+              </h3>
+              <button
+                type="button"
+                id="race-play-btn"
+                class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer"
+              >
+                <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                <span id="race-play-label">Play</span>
+              </button>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <label for="race-n-slider" class="text-sm font-medium text-slate-700">
+                  Terms Plotted ($n$)
+                </label>
+                <span id="race-n-badge" class="px-2.5 py-0.5 rounded-lg bg-amber-50 font-mono-num text-sm font-bold text-amber-700">
+                  n = 20
+                </span>
+              </div>
+              <input type="range" id="race-n-slider" min="1" max="50" step="1" value="20" class="w-full math-slider" />
+              <div class="flex justify-between text-[11px] font-mono-num text-slate-400">
+                <span>n = 1</span>
+                <span>n = 25</span>
+                <span>n = 50</span>
+              </div>
+            </div>
+
+            <!-- Verdict Summary Box -->
+            <div id="race-verdict-box" class="rounded-xl p-3.5 border text-xs sm:text-sm"></div>
+          </div>
+
+          <!-- Last 5 Terms Table -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-bold text-slate-900">Last 5 Terms &amp; Gap to Finish Line</h4>
+              <span class="text-xs font-mono-num text-slate-500">Live window</span>
+            </div>
+            <div class="rounded-xl border border-slate-200 overflow-hidden">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                  <tr>
+                    <th class="py-2 px-3 font-semibold">Term $n$</th>
+                    <th class="py-2 px-3 font-semibold">Value $a_n$</th>
+                    <th class="py-2 px-3 font-semibold text-right">Gap $|a_n - L|$</th>
+                  </tr>
+                </thead>
+                <tbody id="race-table-body" class="divide-y divide-slate-100 font-mono-num"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Plot Canvas -->
+        <div class="lg:col-span-7">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="font-bold text-slate-900">Sequence Race Visualizer</h3>
+                <p id="race-plot-subtitle" class="text-xs text-slate-500">
+                  Watch how the sequence behaves as $n$ increases up to $50$
+                </p>
+              </div>
+              <div id="race-legend" class="flex flex-wrap items-center gap-3 text-xs font-medium"></div>
+            </div>
+
+            <div class="w-full h-80 sm:h-[410px] rounded-xl bg-slate-50/70 border border-slate-200 overflow-hidden">
+              <canvas id="race-canvas" class="w-full h-full block"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Next Step Footer CTA -->
+      <div class="flex justify-end pt-2">
+        <button
+          type="button"
+          data-goto-tab="potholes"
+          class="next-step-btn px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold inline-flex items-center gap-2 shadow-xs transition cursor-pointer"
+        >
+          <span>Next Step: Holes &amp; Two-Sided Approach</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 3: LIMITS OF FUNCTIONS & THE "MISSING BRIDGE" (HOLES IN GRAPHS)
+         ===================================================================== -->
+    <section id="panel-potholes" class="module-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="space-y-1.5 max-w-3xl">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600">
+              <i data-lucide="scan-search" class="w-3.5 h-3.5"></i> Step 3 · Continuous Roads &amp; Potholes
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Limits of Functions &amp; The "Missing Bridge"</h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Instead of separate stepping stones, suppose we drive along a continuous road $y = f(x)$. What if a single point is missing from the road—an open circle ("pothole") where dividing by zero happens, like $f(x) = \frac{x^2 - 4}{x - 2}$ at $x = 2$?
+              <strong>Key Insight:</strong> A limit asks <em>"Where is the road heading as $x$ gets closer to $2$ from BOTH sides?"</em>—NOT <em>"What happens right on top of $x = 2$?"</em>
+            </p>
+          </div>
+          <div class="bg-indigo-50 border border-indigo-200/80 rounded-2xl px-4 py-3.5 shrink-0">
+            <div class="text-xs font-bold text-indigo-700 uppercase tracking-wide mb-1">Two-Sided Rule</div>
+            <div id="hole-formula-box" class="text-sm sm:text-base text-slate-900 font-semibold"></div>
+            <div class="text-xs text-indigo-800 mt-1">Left road &amp; right road must meet at the same height!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Function Mode Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <button
+          type="button"
+          data-hole-mode="pothole"
+          class="hole-mode-card text-left p-4 rounded-2xl border-2 transition cursor-pointer"
+        >
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-bold uppercase text-indigo-600">1 · The Pothole Line</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Limit = 4</span>
+          </div>
+          <div class="font-mono-num font-bold text-sm text-slate-900">f(x) = (x² − 4) / (x − 2)</div>
+          <p class="text-xs text-slate-600 mt-1">
+            Red hollow circle at $(2, 4)$ where $f(2)$ is undefined—yet both sides aim straight at $y = 4$!
+          </p>
+        </button>
+
+        <button
+          type="button"
+          data-hole-mode="smooth"
+          class="hole-mode-card text-left p-4 rounded-2xl border-2 transition cursor-pointer"
+        >
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-bold uppercase text-emerald-700">2 · Smooth Parabola</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Limit = 3</span>
+          </div>
+          <div class="font-mono-num font-bold text-sm text-slate-900">f(x) = 0.5x² + 1</div>
+          <p class="text-xs text-slate-600 mt-1">
+            Solid road with no hole: $f(2) = 3$, and both left and right cars meet smoothly at $y = 3$.
+          </p>
+        </button>
+
+        <button
+          type="button"
+          data-hole-mode="jump"
+          class="hole-mode-card text-left p-4 rounded-2xl border-2 transition cursor-pointer"
+        >
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-bold uppercase text-rose-700">3 · The Broken Bridge</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">DNE (Mismatch!)</span>
+          </div>
+          <div class="font-mono-num font-bold text-sm text-slate-900">x+1 (x&lt;2) vs x+3 (x≥2)</div>
+          <p class="text-xs text-slate-600 mt-1">
+            Left road aims at $3$, right road aims at $5$. Since $3 \neq 5$, the limit <strong>Does Not Exist</strong>!
+          </p>
+        </button>
+      </div>
+
+      <!-- Two-Sided Approach Controls + Graph -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+            <h3 class="font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="shrink" class="w-4 h-4 text-indigo-600"></i>
+              Zoom In Closer to $x = 2$
+            </h3>
+
+            <!-- Synchronized Zoom-In Slider -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <label for="hole-h-slider" class="text-sm font-medium text-slate-700">
+                  Distance from $x = 2$ ($h$)
+                </label>
+                <span id="hole-h-badge" class="px-2.5 py-0.5 rounded-lg bg-indigo-50 font-mono-num text-sm font-bold text-indigo-700">
+                  h = 0.500
+                </span>
+              </div>
+              <input
+                type="range"
+                id="hole-h-slider"
+                min="0"
+                max="100"
+                step="1"
+                value="35"
+                class="w-full math-slider"
+              />
+              <div class="flex justify-between text-[11px] font-mono-num text-slate-400">
+                <span>h = 1.5 (far)</span>
+                <span>h = 0.25</span>
+                <span>h = 0.001 (super close!)</span>
+              </div>
+            </div>
+
+            <!-- Side-by-Side Left Approach vs Right Approach Readout Table -->
+            <div class="grid grid-cols-2 gap-3 pt-2 border-t border-slate-100">
+              <div class="rounded-xl bg-indigo-50/80 border border-indigo-200 p-3.5 space-y-1">
+                <div class="text-xs font-bold text-indigo-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-indigo-600 inline-block"></span>
+                  Left Approach ($x \to 2^-$)
+                </div>
+                <div id="hole-left-x" class="text-xs font-mono-num text-slate-600">x = 1.500</div>
+                <div id="hole-left-y" class="text-lg font-extrabold font-mono-num text-indigo-900">f(x) = 3.500</div>
+              </div>
+
+              <div class="rounded-xl bg-amber-50/80 border border-amber-200 p-3.5 space-y-1">
+                <div class="text-xs font-bold text-amber-800 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>
+                  Right Approach ($x \to 2^+$)
+                </div>
+                <div id="hole-right-x" class="text-xs font-mono-num text-slate-600">x = 2.500</div>
+                <div id="hole-right-y" class="text-lg font-extrabold font-mono-num text-amber-900">f(x) = 4.500</div>
+              </div>
+            </div>
+
+            <!-- Agreement Verdict Box -->
+            <div id="hole-verdict-box" class="rounded-xl p-3.5 border text-xs sm:text-sm"></div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Function Graph -->
+        <div class="lg:col-span-7">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="font-bold text-slate-900">Two-Sided Approach Visualizer</h3>
+                <p class="text-xs text-slate-500">
+                  Blue car approaches from the left ($2 - h$), amber car from the right ($2 + h$)
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 text-xs font-medium">
+                <span class="inline-flex items-center gap-1.5 text-indigo-700">
+                  <span class="w-3 h-3 rounded-full bg-indigo-600 inline-block"></span> Left ($2-h$)
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-amber-700">
+                  <span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span> Right ($2+h$)
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-rose-700">
+                  <span class="w-3 h-3 rounded-full border-2 border-rose-500 bg-white inline-block"></span> Hole
+                </span>
+              </div>
+            </div>
+
+            <div class="w-full h-80 sm:h-[410px] rounded-xl bg-slate-50/70 border border-slate-200 overflow-hidden">
+              <canvas id="hole-canvas" class="w-full h-full block"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Next Step Footer CTA -->
+      <div class="flex justify-end pt-2">
+        <button
+          type="button"
+          data-goto-tab="rules"
+          class="next-step-btn px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold inline-flex items-center gap-2 shadow-xs transition cursor-pointer"
+        >
+          <span>Next Step: 3 Easy Algebra Rules</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 4: THREE EASY RULES FOR FINDING LIMITS (ALGEBRAIC TOOLKIT)
+         ===================================================================== -->
+    <section id="panel-rules" class="module-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
+        <div class="space-y-1.5 max-w-3xl">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600">
+            <i data-lucide="wrench" class="w-3.5 h-3.5"></i> Step 4 · Your Grade 8 Algebra Toolkit
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Three Easy Rules for Finding Limits</h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            You don't always need a graph or table to find a limit! With the algebra you already know—substituting numbers, factoring expressions, and simplifying fractions—you can solve limit problems in seconds.
+          </p>
+        </div>
+
+        <!-- 3 Rule Summary Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800">Rule 1</span>
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base">Plug It In (Direct Substitution)</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              If there's no division by zero or broken bridge at $x = c$, just plug $x = c$ straight into the formula!
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Rule 2</span>
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base">Factor &amp; Cancel the Pothole</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              If plugging in gives $\frac{0}{0}$, factor the top (like $x^2 - a^2 = (x-a)(x+a)$) and cancel $(x - c)$ to pave over the hole!
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Rule 3</span>
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base">Divide by $n$ at Infinity</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              As $n \to \infty$, split fractions apart—any piece like $\frac{\text{constant}}{n}$ shrinks to $0$!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Step-by-Step Limit Solver -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Example Picker & Stepper -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
+          <div>
+            <h3 class="font-bold text-slate-900">Step-by-Step Limit Solver</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Choose a worked example, then reveal one algebra step at a time:</p>
+          </div>
+
+          <!-- 4 Worked Example Pills -->
+          <div id="solver-example-bar" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+          <!-- Active Problem Banner -->
+          <div class="rounded-2xl bg-indigo-50/70 border border-indigo-200 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <span id="solver-rule-badge" class="text-xs font-bold uppercase tracking-wider text-indigo-700"></span>
+              <div id="solver-problem-tex" class="text-lg sm:text-xl font-bold text-slate-900 mt-1"></div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                id="solver-next-step-btn"
+                class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-45 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 shadow-xs transition cursor-pointer"
+              >
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>Reveal Next Algebra Step</span>
+              </button>
+              <button
+                type="button"
+                id="solver-reset-btn"
+                class="px-3 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition cursor-pointer"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <!-- Revealed Steps Container -->
+          <div id="solver-steps-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Right Mini Visual Confirmation -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between space-y-4">
+          <div>
+            <h3 class="font-bold text-slate-900">Visual Confirmation</h3>
+            <p id="solver-visual-caption" class="text-xs text-slate-500 mt-0.5">
+              See how the graph matches our algebra shortcut!
+            </p>
+          </div>
+
+          <div class="w-full h-72 sm:h-80 rounded-xl bg-slate-50/70 border border-slate-200 overflow-hidden">
+            <canvas id="solver-canvas" class="w-full h-full block"></canvas>
+          </div>
+
+          <div id="solver-takeaway-box" class="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-950"></div>
+        </div>
+      </div>
+
+      <!-- Next Step Footer CTA -->
+      <div class="flex justify-end pt-2">
+        <button
+          type="button"
+          data-goto-tab="mastery"
+          class="next-step-btn px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold inline-flex items-center gap-2 shadow-xs transition cursor-pointer"
+        >
+          <span>Next Step: Grade 8 Limit Mastery Lab</span>
+          <i data-lucide="award" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 5: GRADE 8 LIMIT MASTERY LAB (INTERACTIVE PRACTICE)
+         ===================================================================== -->
+    <section id="panel-mastery" class="module-panel hidden space-y-6">
+      <!-- Lab Header & Score Tracker -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600">
+            <i data-lucide="award" class="w-3.5 h-3.5"></i> Step 5 · Check Your Understanding
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">Grade 8 Limit Mastery Lab</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Solve all 5 challenges using sequences, graphs with potholes, two-sided limits, and factoring!
+          </p>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl px-4 py-2.5 text-right shrink-0">
+          <div class="text-xs font-semibold text-emerald-700">Mastery Progress</div>
+          <div id="lab-score-badge" class="text-xl font-extrabold font-mono-num text-emerald-900">Score: 0 / 5</div>
+        </div>
+      </div>
+
+      <!-- 5 Question Pills -->
+      <div class="flex flex-wrap gap-2" id="lab-selector-bar"></div>
+
+      <!-- Active Question Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div class="flex items-center gap-2.5">
+            <span id="lab-category-badge" class="px-3 py-1 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200"></span>
+            <span id="lab-status-badge" class="px-3 py-1 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600">Not Solved Yet</span>
+          </div>
+          <span id="lab-index-label" class="text-xs font-mono-num font-semibold text-slate-500">Question 1 of 5</span>
+        </div>
+
+        <!-- Question Prompt -->
+        <div id="lab-prompt" class="text-base sm:text-lg text-slate-900 font-medium leading-relaxed"></div>
+
+        <!-- Embedded Mini-Canvas for Question 3 (Graph with Hole & Displaced Dot) -->
+        <div id="lab-graph-wrapper" class="hidden max-w-xl">
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3">
+            <div class="text-xs font-semibold text-slate-600 mb-2 flex items-center justify-between">
+              <span>Graph of $y = f(x)$ near $x = 3$</span>
+              <span class="font-mono-num text-rose-600">Open circle at $(3, 5)$ · Solid dot at $(3, 2)$</span>
+            </div>
+            <div class="w-full h-60 rounded-xl bg-white border border-slate-200 overflow-hidden">
+              <canvas id="lab-q3-canvas" class="w-full h-full block"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inputs / Option Pills -->
+        <div id="lab-inputs-container" class="space-y-3"></div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button
+            type="button"
+            id="lab-check-btn"
+            class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold inline-flex items-center gap-2 shadow-xs transition cursor-pointer"
+          >
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>Check Answer</span>
+          </button>
+
+          <button
+            type="button"
+            id="lab-hint1-btn"
+            class="px-3.5 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-sm font-semibold inline-flex items-center gap-1.5 transition cursor-pointer"
+          >
+            <i data-lucide="lightbulb" class="w-4 h-4 text-amber-600"></i>
+            <span>Need a Hint? (1)</span>
+          </button>
+
+          <button
+            type="button"
+            id="lab-hint2-btn"
+            class="px-3.5 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-sm font-semibold inline-flex items-center gap-1.5 transition cursor-pointer"
+          >
+            <i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i>
+            <span>Need a Hint? (2)</span>
+          </button>
+
+          <button
+            type="button"
+            id="lab-solution-btn"
+            class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-sm font-semibold inline-flex items-center gap-1.5 transition cursor-pointer"
+          >
+            <i data-lucide="book-open" class="w-4 h-4"></i>
+            <span>Show Step-by-Step Solution</span>
+          </button>
+
+          <div class="ml-auto flex items-center gap-2">
+            <button
+              type="button"
+              id="lab-prev-btn"
+              class="p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 disabled:opacity-40 transition cursor-pointer"
+              aria-label="Previous question"
+            >
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <button
+              type="button"
+              id="lab-next-btn"
+              class="p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 disabled:opacity-40 transition cursor-pointer"
+              aria-label="Next question"
+            >
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Feedback, Progressive Hints & Step-by-Step Solution -->
+        <div id="lab-feedback" class="hidden rounded-2xl p-4 text-sm border"></div>
+        <div id="lab-hints-box" class="hidden rounded-2xl bg-amber-50/80 border border-amber-200 p-4 space-y-2.5 text-sm text-amber-950"></div>
+        <div id="lab-solution-box" class="hidden rounded-2xl bg-emerald-50/60 border border-emerald-200 p-4 sm:p-5 space-y-2.5 text-sm text-slate-800"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>The Limit Explorer · Built for Grade 8 Students Stepping Into Pre-Calculus</span>
+      <span class="font-mono-num">Limit = Destination · Arbitrarily Close · Left = Right</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // =====================================================================
+      // 1. APPLICATION STATE & MATH HELPERS
+      // =====================================================================
+      const state = {
+        activeTab: "big-idea",
+        zeno: {
+          steps: 3,
+          showZone: true,
+          epsilon: 0.50
+        },
+        race: {
+          preset: "arithUp", // 'arithUp' | 'arithDown' | 'shrink' | 'bounce'
+          nMax: 20,
+          playing: false,
+          timerId: null
+        },
+        hole: {
+          mode: "pothole", // 'pothole' | 'smooth' | 'jump'
+          sliderVal: 35 // maps logarithmically from h=1.5 down to h=0.001
+        },
+        solver: {
+          exampleIdx: 0,
+          revealedSteps: 1
+        },
+        lab: {
+          currentIdx: 0,
+          hint1Shown: {},
+          hint2Shown: {},
+          solutionShown: {},
+          solvedIds: {},
+          draftAnswers: {}
+        }
+      };
+
+      function renderMathIn(el) {
+        if (!el || typeof renderMathInElement !== "function") return;
+        renderMathInElement(el, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+
+      function renderKatex(el, tex, displayMode = false) {
+        if (!el || typeof katex === "undefined") return;
+        try {
+          katex.render(tex, el, { displayMode, throwOnError: false });
+        } catch (err) {
+          el.textContent = tex;
+        }
+      }
+
+      function setupHiDPICanvas(canvas) {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        const width = Math.max(220, rect.width);
+        const height = Math.max(180, rect.height);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        const ctx = canvas.getContext("2d");
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, width, height);
+        return { ctx, width, height };
+      }
+
+      // =====================================================================
+      // 2. TAB NAVIGATION & NEXT-STEP BUTTONS
+      // =====================================================================
+      function setActiveTab(tabName) {
+        state.activeTab = tabName;
+
+        // Pause sequence race animation if leaving tab 2
+        if (tabName !== "sequences" && state.race.playing) {
+          stopRaceAnimation();
+        }
+
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          const isActive = btn.dataset.tab === tabName;
+          const pill = btn.querySelector(".step-pill");
+          if (isActive) {
+            btn.className =
+              "tab-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 transition cursor-pointer bg-indigo-600 text-white shadow-xs";
+            if (pill) {
+              pill.className =
+                "step-pill w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold bg-white text-indigo-700";
+            }
+          } else {
+            btn.className =
+              "tab-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 transition cursor-pointer text-slate-600 hover:bg-slate-100 hover:text-slate-900";
+            if (pill) {
+              pill.className =
+                "step-pill w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold bg-slate-200 text-slate-700";
+            }
+          }
+        });
+
+        document.querySelectorAll(".module-panel").forEach((panel) => {
+          const id = panel.id.replace("panel-", "");
+          panel.classList.toggle("hidden", id !== tabName);
+        });
+
+        requestAnimationFrame(() => {
+          if (tabName === "big-idea") drawZenoCanvas();
+          if (tabName === "sequences") drawRaceCanvas();
+          if (tabName === "potholes") drawHoleCanvas();
+          if (tabName === "rules") drawSolverCanvas();
+          if (tabName === "mastery") renderLabQuestion();
+        });
+      }
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => setActiveTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll(".next-step-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setActiveTab(btn.dataset.gotoTab);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      // =====================================================================
+      // 3. TAB 1: ZENO'S HALFWAY WALK & SHRINK-WRAP TARGET ZONE
+      // =====================================================================
+      const zenoCanvas = document.getElementById("zeno-canvas");
+      const zenoEpsToggle = document.getElementById("zeno-eps-toggle");
+      const zenoEpsSlider = document.getElementById("zeno-eps-slider");
+
+      function zenoPosition(n) {
+        return 10 * (1 - Math.pow(0.5, n));
+      }
+
+      function updateZenoModule() {
+        const { steps, showZone, epsilon } = state.zeno;
+        const pos = zenoPosition(steps);
+        const gap = 10 - pos;
+        const insideZone = gap <= epsilon + 1e-12;
+
+        renderKatex(
+          document.getElementById("zeno-formula-box"),
+          `\\lim_{n \\to \\infty} 10\\!\\left(1 - \\frac{1}{2^n}\\right) = 10`,
+          false
+        );
+
+        document.getElementById("zeno-eps-badge").textContent = `± ${epsilon.toFixed(2)} m`;
+        document.getElementById("zeno-eps-controls").classList.toggle("opacity-45", !showZone);
+        zenoEpsSlider.disabled = !showZone;
+
+        document.getElementById("zeno-n-readout").textContent = String(steps);
+        document.getElementById("zeno-pos-readout").textContent = pos.toFixed(4);
+        document.getElementById("zeno-gap-readout").textContent = gap.toFixed(4);
+
+        const statusEl = document.getElementById("zeno-zone-status");
+        if (insideZone) {
+          statusEl.className =
+            "rounded-xl p-3.5 text-xs sm:text-sm font-semibold border bg-emerald-50 border-emerald-200 text-emerald-900";
+          statusEl.textContent =
+            "Inside the Target Zone! No matter how thin you make the zone, the walker eventually enters and stays inside!";
+        } else {
+          statusEl.className =
+            "rounded-xl p-3.5 text-xs sm:text-sm font-medium border bg-amber-50/80 border-amber-200 text-amber-950";
+          statusEl.textContent = `Still ${gap.toFixed(3)} m away from the wall (outside the ±${epsilon.toFixed(
+            2
+          )} m zone). Click "Take 1 Step" to cut the remaining gap in half!`;
+        }
+
+        // Populate distance log table
+        const tbody = document.getElementById("zeno-table-body");
+        tbody.innerHTML = "";
+        for (let k = 0; k <= steps; k++) {
+          const p = zenoPosition(k);
+          const g = 10 - p;
+          const isLatest = k === steps;
+          const tr = document.createElement("tr");
+          tr.className = isLatest ? "bg-indigo-50 font-bold text-indigo-900" : "text-slate-700";
+          tr.innerHTML = `
+            <td class="py-1.5 px-3">Step ${k}</td>
+            <td class="py-1.5 px-3">${p.toFixed(4)} m</td>
+            <td class="py-1.5 px-3 text-right">${g.toFixed(4)} m</td>
+          `;
+          tbody.appendChild(tr);
+        }
+
+        drawZenoCanvas();
+      }
+
+      document.getElementById("zeno-step1-btn").addEventListener("click", () => {
+        if (state.zeno.steps < 18) {
+          state.zeno.steps += 1;
+          updateZenoModule();
+        }
+      });
+
+      document.getElementById("zeno-step5-btn").addEventListener("click", () => {
+        state.zeno.steps = Math.min(18, state.zeno.steps + 5);
+        updateZenoModule();
+      });
+
+      document.getElementById("zeno-reset-btn").addEventListener("click", () => {
+        state.zeno.steps = 0;
+        updateZenoModule();
+      });
+
+      zenoEpsToggle.addEventListener("change", () => {
+        state.zeno.showZone = zenoEpsToggle.checked;
+        updateZenoModule();
+      });
+
+      zenoEpsSlider.addEventListener("input", () => {
+        state.zeno.epsilon = Number(zenoEpsSlider.value);
+        updateZenoModule();
+      });
+
+      function drawZenoCanvas() {
+        if (!zenoCanvas) return;
+        const { ctx, width, height } = setupHiDPICanvas(zenoCanvas);
+        const { steps, showZone, epsilon } = state.zeno;
+        const pos = zenoPosition(steps);
+
+        // Split into Top Track (36%) and Bottom Position-vs-Step Plot (64%)
+        const splitY = Math.round(height * 0.36);
+
+        // --- TOP TRACK ---
+        const trackLeft = 48;
+        const trackRight = width - 44;
+        const trackW = Math.max(80, trackRight - trackLeft);
+        const trackY = Math.round(splitY * 0.56);
+        const mapTrackX = (m) => trackLeft + (m / 10) * trackW;
+
+        // Track title
+        ctx.fillStyle = "#334155";
+        ctx.font = "bold 11px 'Inter', sans-serif";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "top";
+        ctx.fillText("TOP TRACK: Walking Halfway to the Wall (0 m → 10 m)", 16, 12);
+
+        // Target Zone shading around 10m
+        if (showZone) {
+          const zLeft = mapTrackX(Math.max(0, 10 - epsilon));
+          const zRight = mapTrackX(10);
+          ctx.fillStyle = "rgba(16, 185, 129, 0.22)";
+          ctx.fillRect(zLeft, trackY - 22, zRight - zLeft, 44);
+          ctx.strokeStyle = "#10b981";
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath();
+          ctx.moveTo(zLeft, trackY - 24);
+          ctx.lineTo(zLeft, trackY + 24);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        // Main horizontal track line
+        ctx.strokeStyle = "#cbd5e1";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(trackLeft, trackY);
+        ctx.lineTo(trackRight, trackY);
+        ctx.stroke();
+
+        // Meter ticks (0, 2, 4, 6, 8, 10)
+        for (let m = 0; m <= 10; m += 2) {
+          const tx = mapTrackX(m);
+          ctx.strokeStyle = "#94a3b8";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(tx, trackY - 6);
+          ctx.lineTo(tx, trackY + 6);
+          ctx.stroke();
+
+          ctx.fillStyle = "#64748b";
+          ctx.font = "11px 'JetBrains Mono', monospace";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "top";
+          ctx.fillText(`${m}m`, tx, trackY + 10);
+        }
+
+        // Brick Wall at 10m
+        const wallX = mapTrackX(10);
+        ctx.fillStyle = "#059669";
+        ctx.fillRect(wallX, trackY - 26, 8, 52);
+        ctx.fillStyle = "#047857";
+        ctx.font = "bold 11px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "bottom";
+        ctx.fillText("WALL (10)", wallX, trackY - 29);
+
+        // Breadcrumb dots for previous steps
+        for (let k = 0; k < steps; k++) {
+          const bx = mapTrackX(zenoPosition(k));
+          ctx.beginPath();
+          ctx.arc(bx, trackY, 3.5, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(79, 70, 229, 0.45)";
+          ctx.fill();
+        }
+
+        // Walker Avatar Dot
+        const wx = mapTrackX(pos);
+        ctx.beginPath();
+        ctx.arc(wx, trackY, 13, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(245, 158, 11, 0.25)";
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(wx, trackY, 8, 0, Math.PI * 2);
+        ctx.fillStyle = "#f59e0b";
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = "#ffffff";
+        ctx.stroke();
+
+        ctx.fillStyle = "#92400e";
+        ctx.font = "bold 11px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "bottom";
+        ctx.fillText(`${pos.toFixed(2)}m`, wx, trackY - 14);
+
+        // Divider between top and bottom
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(0, splitY);
+        ctx.lineTo(width, splitY);
+        ctx.stroke();
+
+        // --- BOTTOM PLOT: POSITION VS STEP n ---
+        const margin = { top: splitY + 30, right: 32, bottom: 36, left: 48 };
+        const plotW = Math.max(80, width - margin.left - margin.right);
+        const plotH = Math.max(60, height - margin.top - margin.bottom);
+        const maxPlotN = Math.max(8, steps + 1);
+
+        const toX = (k) => margin.left + (k / maxPlotN) * plotW;
+        const toY = (val) => margin.top + plotH - (val / 11.2) * plotH;
+
+        ctx.fillStyle = "#334155";
+        ctx.font = "bold 11px 'Inter', sans-serif";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "top";
+        ctx.fillText("BOTTOM GRAPH: Position aₙ Getting Closer to Limit 10", 16, splitY + 8);
+
+        // Y Grid (0, 5, 10)
+        [0, 5, 10].forEach((val) => {
+          const gy = toY(val);
+          ctx.strokeStyle = "#e2e8f0";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(margin.left, gy);
+          ctx.lineTo(margin.left + plotW, gy);
+          ctx.stroke();
+
+          ctx.fillStyle = "#64748b";
+          ctx.font = "11px 'JetBrains Mono', monospace";
+          ctx.textAlign = "right";
+          ctx.textBaseline = "middle";
+          ctx.fillText(String(val), margin.left - 8, gy);
+        });
+
+        // Target Zone Band on Bottom Plot
+        if (showZone) {
+          const yTop = toY(10 + epsilon);
+          const yBot = toY(10 - epsilon);
+          ctx.fillStyle = "rgba(16, 185, 129, 0.16)";
+          ctx.fillRect(margin.left, yTop, plotW, yBot - yTop);
+        }
+
+        // Dashed Limit Line at y = 10
+        const limitY = toY(10);
+        ctx.save();
+        ctx.setLineDash([6, 4]);
+        ctx.strokeStyle = "#059669";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(margin.left, limitY);
+        ctx.lineTo(margin.left + plotW, limitY);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = "#047857";
+        ctx.font = "bold 11px 'JetBrains Mono', monospace";
+        ctx.textAlign = "right";
+        ctx.textBaseline = "bottom";
+        ctx.fillText("Limit L = 10", margin.left + plotW, limitY - 4);
+
+        // X axis labels
+        ctx.fillStyle = "#475569";
+        ctx.font = "11px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        const xStep = maxPlotN > 12 ? 2 : 1;
+        for (let k = 0; k <= maxPlotN; k += xStep) {
+          ctx.fillText(String(k), toX(k), margin.top + plotH + 7);
+        }
+
+        // Connecting line + dots
+        ctx.strokeStyle = "#4f46e5";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let k = 0; k <= steps; k++) {
+          const px = toX(k);
+          const py = toY(zenoPosition(k));
+          if (k === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        for (let k = 0; k <= steps; k++) {
+          const px = toX(k);
+          const py = toY(zenoPosition(k));
+          const isCurrent = k === steps;
+          ctx.beginPath();
+          ctx.arc(px, py, isCurrent ? 6.5 : 4, 0, Math.PI * 2);
+          ctx.fillStyle = isCurrent ? "#f59e0b" : "#4f46e5";
+          ctx.fill();
+          ctx.lineWidth = 1.8;
+          ctx.strokeStyle = "#ffffff";
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      }
+
+      // =====================================================================
+      // 4. TAB 2: SEQUENCE RACE VISUALIZER (DIVERGENCE VS. CONVERGENCE)
+      // =====================================================================
+      const raceCanvas = document.getElementById("race-canvas");
+      const raceNSlider = document.getElementById("race-n-slider");
+      const racePlayBtn = document.getElementById("race-play-btn");
+
+      const RACE_PRESETS = {
+        arithUp: {
+          title: "Arithmetic Growth: aₙ = 2 + 1.5n",
+          tex: "\\lim_{n \\to \\infty} (2 + 1.5n) = +\\infty \\;\\text{(Diverges)}",
+          evalFn: (n) => 2 + 1.5 * n,
+          limit: null,
+          dirText: "escapes upward to +∞",
+          explanation:
+            "Every step adds +1.5. Because the jump never shrinks, the dots pass every ceiling and diverge to +∞."
+        },
+        arithDown: {
+          title: "Arithmetic Drop: aₙ = 12 − 1.5n",
+          tex: "\\lim_{n \\to \\infty} (12 - 1.5n) = -\\infty \\;\\text{(Diverges)}",
+          evalFn: (n) => 12 - 1.5 * n,
+          limit: null,
+          dirText: "plunges downward to −∞",
+          explanation:
+            "Every step subtracts 1.5. The dots drop straight past 0 and keep falling forever toward −∞."
+        },
+        shrink: {
+          title: "Shrinking Step: aₙ = 4 + 8/n",
+          tex: "\\lim_{n \\to \\infty} \\left(4 + \\frac{8}{n}\\right) = 4 \\;\\text{(Converges)}",
+          evalFn: (n) => 4 + 8 / n,
+          limit: 4,
+          dirText: "settles at L = 4",
+          explanation:
+            "As n gets huge, 8/n shrinks toward 0 (8/50 = 0.16), so the dots squeeze down onto the finish line L = 4!"
+        },
+        bounce: {
+          title: "Alternating Bounce: aₙ = 5 + 6(−1)ⁿ/n",
+          tex: "\\lim_{n \\to \\infty} \\left(5 + \\frac{6(-1)^n}{n}\\right) = 5 \\;\\text{(Converges)}",
+          evalFn: (n) => 5 + (6 * Math.pow(-1, n)) / n,
+          limit: 5,
+          dirText: "squeezes into L = 5",
+          explanation:
+            "Even though the dots hop above and below 5, the bounce size 6/n shrinks to 0—so they still converge to L = 5!"
+        }
+      };
+
+      document.querySelectorAll(".race-preset-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          state.race.preset = card.dataset.racePreset;
+          updateRaceModule();
+        });
+      });
+
+      raceNSlider.addEventListener("input", () => {
+        state.race.nMax = Number(raceNSlider.value);
+        updateRaceModule();
+      });
+
+      function stopRaceAnimation() {
+        state.race.playing = false;
+        if (state.race.timerId) {
+          clearInterval(state.race.timerId);
+          state.race.timerId = null;
+        }
+        document.getElementById("race-play-label").textContent = "Play";
+      }
+
+      racePlayBtn.addEventListener("click", () => {
+        if (state.race.playing) {
+          stopRaceAnimation();
+          return;
+        }
+        if (state.race.nMax >= 50) {
+          state.race.nMax = 1;
+          raceNSlider.value = "1";
+        }
+        state.race.playing = true;
+        document.getElementById("race-play-label").textContent = "Pause";
+        state.race.timerId = setInterval(() => {
+          if (state.race.nMax >= 50) {
+            stopRaceAnimation();
+            return;
+          }
+          state.race.nMax += 1;
+          raceNSlider.value = String(state.race.nMax);
+          updateRaceModule();
+        }, 140);
+      });
+
+      function updateRaceModule() {
+        const { preset, nMax } = state.race;
+        const cfg = RACE_PRESETS[preset];
+
+        document.getElementById("race-n-badge").textContent = `n = ${nMax}`;
+        renderKatex(document.getElementById("seq-race-formula"), cfg.tex, false);
+
+        document.querySelectorAll(".race-preset-card").forEach((card) => {
+          const active = card.dataset.racePreset === preset;
+          card.className = active
+            ? "race-preset-card text-left p-4 rounded-2xl border-2 border-indigo-600 bg-indigo-50/40 shadow-xs transition cursor-pointer"
+            : "race-preset-card text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 transition cursor-pointer";
+        });
+
+        const verdictBox = document.getElementById("race-verdict-box");
+        if (cfg.limit === null) {
+          verdictBox.className = "rounded-xl p-3.5 border bg-rose-50 border-rose-200 text-rose-950 space-y-1";
+          verdictBox.innerHTML = `
+            <div class="text-xs font-bold uppercase text-rose-800">No Finite Limit (Diverges!)</div>
+            <p class="text-xs sm:text-sm">${cfg.explanation}</p>
+          `;
+        } else {
+          verdictBox.className = "rounded-xl p-3.5 border bg-emerald-50 border-emerald-200 text-emerald-950 space-y-1";
+          verdictBox.innerHTML = `
+            <div class="text-xs font-bold uppercase text-emerald-800">Has a Finite Limit: L = ${cfg.limit}</div>
+            <p class="text-xs sm:text-sm">${cfg.explanation}</p>
+          `;
+        }
+
+        // Last 5 terms table
+        const tbody = document.getElementById("race-table-body");
+        tbody.innerHTML = "";
+        const startK = Math.max(1, nMax - 4);
+        for (let k = startK; k <= nMax; k++) {
+          const val = cfg.evalFn(k);
+          const gapText = cfg.limit === null ? "No finish line" : Math.abs(val - cfg.limit).toFixed(4);
+          const tr = document.createElement("tr");
+          tr.className = k === nMax ? "bg-amber-50 font-bold text-amber-950" : "text-slate-700";
+          tr.innerHTML = `
+            <td class="py-1.5 px-3">n = ${k}</td>
+            <td class="py-1.5 px-3">${val.toFixed(3)}</td>
+            <td class="py-1.5 px-3 text-right">${gapText}</td>
+          `;
+          tbody.appendChild(tr);
+        }
+
+        // Legend
+        const legend = document.getElementById("race-legend");
+        legend.innerHTML = `
+          <span class="inline-flex items-center gap-1.5 text-indigo-700">
+            <span class="w-3 h-3 rounded-full bg-indigo-600 inline-block"></span> Terms aₙ
+          </span>
+          ${
+            cfg.limit !== null
+              ? `<span class="inline-flex items-center gap-1.5 text-emerald-700"><span class="w-4 border-t-2 border-dashed border-emerald-600 inline-block"></span> Limit L = ${cfg.limit}</span>`
+              : `<span class="inline-flex items-center gap-1.5 text-rose-700">Escapes forever</span>`
+          }
+        `;
+
+        drawRaceCanvas();
+      }
+
+      function drawRaceCanvas() {
+        if (!raceCanvas) return;
+        const { ctx, width, height } = setupHiDPICanvas(raceCanvas);
+        const { preset, nMax } = state.race;
+        const cfg = RACE_PRESETS[preset];
+
+        const vals = [];
+        for (let k = 1; k <= nMax; k++) vals.push(cfg.evalFn(k));
+        if (cfg.limit !== null) vals.push(cfg.limit);
+
+        let minY = Math.min(...vals);
+        let maxY = Math.max(...vals);
+        if (minY === maxY) {
+          minY -= 2;
+          maxY += 2;
+        }
+        const pad = (maxY - minY) * 0.16;
+        minY -= pad;
+        maxY += pad;
+
+        const margin = { top: 26, right: 26, bottom: 40, left: 54 };
+        const plotW = Math.max(60, width - margin.left - margin.right);
+        const plotH = Math.max(60, height - margin.top - margin.bottom);
+
+        const toX = (k) => margin.left + ((k - 1) / Math.max(1, nMax - 1)) * plotW;
+        const toY = (y) => margin.top + plotH - ((y - minY) / (maxY - minY)) * plotH;
+
+        // Gridlines & Y labels
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 1;
+        for (let t = 0; t <= 4; t++) {
+          const val = minY + (t / 4) * (maxY - minY);
+          const gy = toY(val);
+          ctx.beginPath();
+          ctx.moveTo(margin.left, gy);
+          ctx.lineTo(margin.left + plotW, gy);
+          ctx.stroke();
+
+          ctx.fillStyle = "#64748b";
+          ctx.font = "11px 'JetBrains Mono', monospace";
+          ctx.textAlign = "right";
+          ctx.textBaseline = "middle";
+          ctx.fillText(val.toFixed(1), margin.left - 8, gy);
+        }
+
+        // X-axis labels
+        ctx.fillStyle = "#475569";
+        ctx.font = "11px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        const xStep = Math.max(1, Math.floor(nMax / 5));
+        for (let k = 1; k <= nMax; k += xStep) {
+          ctx.fillText(String(k), toX(k), margin.top + plotH + 8);
+        }
+        if (nMax > 1) ctx.fillText(`n=${nMax}`, toX(nMax), margin.top + plotH + 8);
+
+        // Dashed Limit Line if convergent
+        if (cfg.limit !== null) {
+          const ly = toY(cfg.limit);
+          ctx.save();
+          ctx.setLineDash([7, 5]);
+          ctx.strokeStyle = "#059669";
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(margin.left, ly);
+          ctx.lineTo(margin.left + plotW, ly);
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.fillStyle = "#047857";
+          ctx.font = "bold 11px 'JetBrains Mono', monospace";
+          ctx.textAlign = "left";
+          ctx.textBaseline = "bottom";
+          ctx.fillText(`Finish Line L = ${cfg.limit}`, margin.left + 8, ly - 5);
+        }
+
+        // Connecting guide line
+        ctx.strokeStyle = "rgba(79, 70, 229, 0.35)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        for (let k = 1; k <= nMax; k++) {
+          const px = toX(k);
+          const py = toY(cfg.evalFn(k));
+          if (k === 1) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        // Sequence Dots
+        for (let k = 1; k <= nMax; k++) {
+          const px = toX(k);
+          const py = toY(cfg.evalFn(k));
+          const isLast = k === nMax;
+          ctx.beginPath();
+          ctx.arc(px, py, isLast ? 6.5 : nMax > 35 ? 2.8 : 4.2, 0, Math.PI * 2);
+          ctx.fillStyle = isLast ? "#f59e0b" : "#4f46e5";
+          ctx.fill();
+          if (isLast) {
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = "#ffffff";
+            ctx.stroke();
+          }
+        }
+
+        ctx.restore();
+      }
+
+      // =====================================================================
+      // 5. TAB 3: HOLES IN GRAPHS & TWO-SIDED APPROACH VISUALIZER
+      // =====================================================================
+      const holeCanvas = document.getElementById("hole-canvas");
+      const holeHSlider = document.getElementById("hole-h-slider");
+
+      document.querySelectorAll(".hole-mode-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          state.hole.mode = card.dataset.holeMode;
+          updateHoleModule();
+        });
+      });
+
+      holeHSlider.addEventListener("input", () => {
+        state.hole.sliderVal = Number(holeHSlider.value);
+        updateHoleModule();
+      });
+
+      function getHoleH() {
+        // Maps slider 0..100 logarithmically from h = 1.5 down to h = 0.001
+        const t = state.hole.sliderVal / 100;
+        const h = 1.5 * Math.pow(0.001 / 1.5, t);
+        return Math.max(0.001, Number(h.toFixed(3)));
+      }
+
+      function evalHoleFunc(x) {
+        const { mode } = state.hole;
+        if (mode === "pothole") {
+          return x + 2; // equals (x^2 - 4)/(x - 2) everywhere except x = 2
+        }
+        if (mode === "smooth") {
+          return 0.5 * x * x + 1;
+        }
+        // jump: x + 1 for x < 2, x + 3 for x >= 2
+        return x < 2 ? x + 1 : x + 3;
+      }
+
+      function updateHoleModule() {
+        const { mode } = state.hole;
+        const h = getHoleH();
+        const xL = 2 - h;
+        const xR = 2 + h;
+        const yL = evalHoleFunc(xL);
+        const yR = evalHoleFunc(xR);
+
+        document.getElementById("hole-h-badge").textContent = `h = ${h.toFixed(3)}`;
+
+        document.querySelectorAll(".hole-mode-card").forEach((card) => {
+          const active = card.dataset.holeMode === mode;
+          card.className = active
+            ? "hole-mode-card text-left p-4 rounded-2xl border-2 border-indigo-600 bg-indigo-50/40 shadow-xs transition cursor-pointer"
+            : "hole-mode-card text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 transition cursor-pointer";
+        });
+
+        if (mode === "pothole") {
+          renderKatex(
+            document.getElementById("hole-formula-box"),
+            `\\lim_{x \\to 2} \\frac{x^2 - 4}{x - 2} = 4 \\;\\text{(even though } f(2) \\text{ is undefined!)}`,
+            false
+          );
+        } else if (mode === "smooth") {
+          renderKatex(
+            document.getElementById("hole-formula-box"),
+            `\\lim_{x \\to 2} (0.5x^2 + 1) = 3 = f(2)`,
+            false
+          );
+        } else {
+          renderKatex(
+            document.getElementById("hole-formula-box"),
+            `\\lim_{x \\to 2^-} f(x) = 3 \\neq \\lim_{x \\to 2^+} f(x) = 5 \\;\\Rightarrow\\; \\text{DNE}`,
+            false
+          );
+        }
+
+        document.getElementById("hole-left-x").textContent = `x = ${xL.toFixed(3)}`;
+        document.getElementById("hole-left-y").textContent = `f(x) = ${yL.toFixed(3)}`;
+        document.getElementById("hole-right-x").textContent = `x = ${xR.toFixed(3)}`;
+        document.getElementById("hole-right-y").textContent = `f(x) = ${yR.toFixed(3)}`;
+
+        const verdictBox = document.getElementById("hole-verdict-box");
+        if (mode === "pothole") {
+          verdictBox.className = "rounded-xl p-3.5 border bg-emerald-50 border-emerald-200 text-emerald-950 space-y-1";
+          verdictBox.innerHTML = `
+            <div class="text-xs font-bold uppercase text-emerald-800">Both Sides Agree: Limit = 4!</div>
+            <p class="text-xs sm:text-sm">
+              Even though there is a hollow red pothole at $(2, 4)$, both the blue car (${yL.toFixed(
+                3
+              )}) and amber car (${yR.toFixed(3)}) are heading straight toward <strong>y = 4</strong>!
+            </p>
+          `;
+        } else if (mode === "smooth") {
+          verdictBox.className = "rounded-xl p-3.5 border bg-emerald-50 border-emerald-200 text-emerald-950 space-y-1";
+          verdictBox.innerHTML = `
+            <div class="text-xs font-bold uppercase text-emerald-800">Smooth Road: Limit = 3!</div>
+            <p class="text-xs sm:text-sm">
+              The left car (${yL.toFixed(3)}) and right car (${yR.toFixed(
+            3
+          )}) meet right on the solid road at <strong>y = 3</strong>.
+            </p>
+          `;
+        } else {
+          verdictBox.className = "rounded-xl p-3.5 border bg-rose-50 border-rose-200 text-rose-950 space-y-1";
+          verdictBox.innerHTML = `
+            <div class="text-xs font-bold uppercase text-rose-800">Bridge Mismatch: Limit Does Not Exist (DNE)!</div>
+            <p class="text-xs sm:text-sm">
+              The left car heads toward <strong>3</strong> (${yL.toFixed(
+                3
+              )}), while the right car heads toward <strong>5</strong> (${yR.toFixed(
+            3
+          )}). Because $3 \\neq 5$, there is no single two-sided limit!
+            </p>
+          `;
+        }
+
+        drawHoleCanvas();
+      }
+
+      function drawHoleCanvas() {
+        if (!holeCanvas) return;
+        const { ctx, width, height } = setupHiDPICanvas(holeCanvas);
+        const { mode } = state.hole;
+        const h = getHoleH();
+        const xL = 2 - h;
+        const xR = 2 + h;
+        const yL = evalHoleFunc(xL);
+        const yR = evalHoleFunc(xR);
+
+        const xMin = 0;
+        const xMax = 4;
+        const yMin = 0;
+        const yMax = 7.5;
+
+        const margin = { top: 24, right: 26, bottom: 38, left: 48 };
+        const plotW = Math.max(60, width - margin.left - margin.right);
+        const plotH = Math.max(60, height - margin.top - margin.bottom);
+
+        const toX = (x) => margin.left + ((x - xMin) / (xMax - xMin)) * plotW;
+        const toY = (y) => margin.top + plotH - ((y - yMin) / (yMax - yMin)) * plotH;
+
+        // Gridlines
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 1;
+        for (let gxVal = 0; gxVal <= 4; gxVal += 0.5) {
+          const gx = toX(gxVal);
+          ctx.beginPath();
+          ctx.moveTo(gx, margin.top);
+          ctx.lineTo(gx, margin.top + plotH);
+          ctx.stroke();
+        }
+        for (let gyVal = 0; gyVal <= 7; gyVal += 1) {
+          const gy = toY(gyVal);
+          ctx.beginPath();
+          ctx.moveTo(margin.left, gy);
+          ctx.lineTo(margin.left + plotW, gy);
+          ctx.stroke();
+
+          ctx.fillStyle = "#64748b";
+          ctx.font = "11px 'JetBrains Mono', monospace";
+          ctx.textAlign = "right";
+          ctx.textBaseline = "middle";
+          ctx.fillText(String(gyVal), margin.left - 8, gy);
+        }
+
+        // X-axis tick labels
+        ctx.fillStyle = "#475569";
+        ctx.font = "11px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        for (let gxVal = 0; gxVal <= 4; gxVal += 1) {
+          ctx.fillText(String(gxVal), toX(gxVal), margin.top + plotH + 8);
+        }
+
+        // Vertical dashed reference line at x = 2
+        const x2Px = toX(2);
+        ctx.save();
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(x2Px, margin.top);
+        ctx.lineTo(x2Px, margin.top + plotH);
+        ctx.stroke();
+        ctx.restore();
+
+        // Draw Function Curve(s)
+        ctx.strokeStyle = "#334155";
+        ctx.lineWidth = 3;
+        if (mode === "jump") {
+          // Left branch: x from 0 to 1.999
+          ctx.beginPath();
+          ctx.moveTo(toX(0), toY(1));
+          ctx.lineTo(toX(2), toY(3));
+          ctx.stroke();
+
+          // Right branch: x from 2 to 4
+          ctx.beginPath();
+          ctx.moveTo(toX(2), toY(5));
+          ctx.lineTo(toX(4), toY(7));
+          ctx.stroke();
+
+          // Open circle at (2, 3)
+          ctx.beginPath();
+          ctx.arc(x2Px, toY(3), 6.5, 0, Math.PI * 2);
+          ctx.fillStyle = "#ffffff";
+          ctx.fill();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = "#f43f5e";
+          ctx.stroke();
+
+          // Solid dot at (2, 5)
+          ctx.beginPath();
+          ctx.arc(x2Px, toY(5), 6, 0, Math.PI * 2);
+          ctx.fillStyle = "#334155";
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          const steps = 120;
+          for (let i = 0; i <= steps; i++) {
+            const xv = xMin + (i / steps) * (xMax - xMin);
+            const yv = evalHoleFunc(xv);
+            const px = toX(xv);
+            const py = toY(yv);
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+
+          if (mode === "pothole") {
+            // Hollow red circle at (2, 4)
+            ctx.beginPath();
+            ctx.arc(x2Px, toY(4), 7, 0, Math.PI * 2);
+            ctx.fillStyle = "#ffffff";
+            ctx.fill();
+            ctx.lineWidth = 2.8;
+            ctx.strokeStyle = "#f43f5e";
+            ctx.stroke();
+          } else {
+            // Solid emerald dot at (2, 3)
+            ctx.beginPath();
+            ctx.arc(x2Px, toY(3), 6.5, 0, Math.PI * 2);
+            ctx.fillStyle = "#10b981";
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = "#ffffff";
+            ctx.stroke();
+          }
+        }
+
+        // Dashed horizontal arrows from Left and Right dots toward y-axis
+        const pLx = toX(xL);
+        const pLy = toY(yL);
+        const pRx = toX(xR);
+        const pRy = toY(yR);
+
+        ctx.save();
+        ctx.setLineDash([4, 3]);
+        ctx.strokeStyle = "#4f46e5";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(pLx, pLy);
+        ctx.lineTo(margin.left, pLy);
+        ctx.stroke();
+
+        ctx.strokeStyle = "#f59e0b";
+        ctx.beginPath();
+        ctx.moveTo(pRx, pRy);
+        ctx.lineTo(margin.left, pRy);
+        ctx.stroke();
+        ctx.restore();
+
+        // Target y-axis markers
+        ctx.beginPath();
+        ctx.arc(margin.left, pLy, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#4f46e5";
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(margin.left, pRy, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#f59e0b";
+        ctx.fill();
+
+        // Left Approaching Dot (Indigo)
+        ctx.beginPath();
+        ctx.arc(pLx, pLy, 7, 0, Math.PI * 2);
+        ctx.fillStyle = "#4f46e5";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#ffffff";
+        ctx.stroke();
+
+        // Right Approaching Dot (Amber)
+        ctx.beginPath();
+        ctx.arc(pRx, pRy, 7, 0, Math.PI * 2);
+        ctx.fillStyle = "#f59e0b";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#ffffff";
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      // =====================================================================
+      // 6. TAB 4: THREE EASY RULES & STEP-BY-STEP LIMIT SOLVER
+      // =====================================================================
+      const SOLVER_EXAMPLES = [
+        {
+          id: "ex-direct",
+          shortTitle: "1. Direct Plug-In",
+          ruleBadge: "Rule 1 · Direct Substitution",
+          problemTex: "\\lim_{x \\to 3} (2x + 5)",
+          steps: [
+            {
+              label: "Check if plugging in x = 3 causes any trouble",
+              tex: "2(3) + 5 \\;\\text{(no division by zero!)}",
+              note: "The road y = 2x + 5 is completely smooth at x = 3."
+            },
+            {
+              label: "Multiply and add",
+              tex: "6 + 5 = 11",
+              note: "Done! The limit is simply 11."
+            }
+          ],
+          takeaway: "Always try plugging in first! If you get a normal number, you're finished immediately.",
+          visual: { type: "line", m: 2, b: 5, cx: 3, cy: 11, hole: false, xRange: [0, 5], yRange: [0, 15] }
+        },
+        {
+          id: "ex-diff-sq",
+          shortTitle: "2. Difference of Squares",
+          ruleBadge: "Rule 2 · Factor & Cancel the Pothole",
+          problemTex: "\\lim_{x \\to 3} \\frac{x^2 - 9}{x - 3}",
+          steps: [
+            {
+              label: "Test plugging in x = 3",
+              tex: "\\frac{3^2 - 9}{3 - 3} = \\frac{0}{0} \\;\\text{(Pothole! Need to factor)}",
+              note: "0/0 tells us there is a removable hole at x = 3."
+            },
+            {
+              label: "Factor the numerator using a² − b² = (a − b)(a + b)",
+              tex: "\\lim_{x \\to 3} \\frac{(x - 3)(x + 3)}{x - 3}",
+              note: "Notice (x − 3) appears on both top and bottom!"
+            },
+            {
+              label: "Cancel the matching (x − 3) factor",
+              tex: "\\lim_{x \\to 3} (x + 3)",
+              note: "Now the pothole is paved over—we just have the smooth line y = x + 3!"
+            },
+            {
+              label: "Plug in x = 3",
+              tex: "3 + 3 = 6",
+              note: "The road heads straight into the hole at height y = 6!"
+            }
+          ],
+          takeaway: "Difference of squares x² − 9 factors into (x − 3)(x + 3), canceling the troublesome denominator.",
+          visual: { type: "line", m: 1, b: 3, cx: 3, cy: 6, hole: true, xRange: [0, 6], yRange: [0, 9] }
+        },
+        {
+          id: "ex-common-fac",
+          shortTitle: "3. Common Factor Pothole",
+          ruleBadge: "Rule 2 · Factor & Cancel the Pothole",
+          problemTex: "\\lim_{x \\to 5} \\frac{2x^2 - 10x}{x - 5}",
+          steps: [
+            {
+              label: "Test plugging in x = 5",
+              tex: "\\frac{2(25) - 50}{5 - 5} = \\frac{0}{0} \\;\\text{(Pothole!)}",
+              note: "Both top and bottom equal 0 at x = 5."
+            },
+            {
+              label: "Factor out 2x from the numerator",
+              tex: "\\lim_{x \\to 5} \\frac{2x(x - 5)}{x - 5}",
+              note: "2x² − 10x shares a greatest common factor of 2x."
+            },
+            {
+              label: "Cancel (x − 5) and plug in x = 5",
+              tex: "\\lim_{x \\to 5} (2x) = 2(5) = 10",
+              note: "Canceling leaves y = 2x, which aims right at (5, 10)!"
+            }
+          ],
+          takeaway: "Pulling out the greatest common factor 2x reveals the hidden (x − 5) factor.",
+          visual: { type: "line", m: 2, b: 0, cx: 5, cy: 10, hole: true, xRange: [1, 7], yRange: [0, 14] }
+        },
+        {
+          id: "ex-infinity",
+          shortTitle: "4. Divide by n at Infinity",
+          ruleBadge: "Rule 3 · Infinity Fraction Trick",
+          problemTex: "\\lim_{n \\to \\infty} \\frac{6n + 5}{2n}",
+          steps: [
+            {
+              label: "Split the numerator over the common denominator 2n",
+              tex: "\\lim_{n \\to \\infty} \\left(\\frac{6n}{2n} + \\frac{5}{2n}\\right)",
+              note: "Just like splitting (a + b)/c = a/c + b/c!"
+            },
+            {
+              label: "Simplify 6n / 2n to 3",
+              tex: "\\lim_{n \\to \\infty} \\left(3 + \\frac{5}{2n}\\right)",
+              note: "The n's cancel in the first fraction, leaving 3."
+            },
+            {
+              label: "Let n grow to ∞: 5 / (2n) shrinks to 0!",
+              tex: "3 + 0 = 3",
+              note: "As n → ∞, 5 divided by a huge number becomes 0, leaving 3!"
+            }
+          ],
+          takeaway: "Splitting the fraction turns (6n + 5)/(2n) into 3 + 5/(2n), which settles onto the horizontal line y = 3.",
+          visual: { type: "inf", limit: 3 }
+        }
+      ];
+
+      function updateSolverModule() {
+        const { exampleIdx, revealedSteps } = state.solver;
+        const ex = SOLVER_EXAMPLES[exampleIdx];
+
+        // Example Picker Pills
+        const bar = document.getElementById("solver-example-bar");
+        bar.innerHTML = "";
+        SOLVER_EXAMPLES.forEach((item, idx) => {
+          const active = idx === exampleIdx;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = active
+            ? "px-3.5 py-2.5 rounded-xl text-xs font-bold text-left bg-indigo-600 text-white shadow-2xs transition cursor-pointer"
+            : "px-3.5 py-2.5 rounded-xl text-xs font-semibold text-left bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 transition cursor-pointer";
+          btn.textContent = item.shortTitle;
+          btn.addEventListener("click", () => {
+            state.solver.exampleIdx = idx;
+            state.solver.revealedSteps = 1;
+            updateSolverModule();
+          });
+          bar.appendChild(btn);
+        });
+
+        document.getElementById("solver-rule-badge").textContent = ex.ruleBadge;
+        renderKatex(document.getElementById("solver-problem-tex"), ex.problemTex, false);
+
+        const nextBtn = document.getElementById("solver-next-step-btn");
+        nextBtn.disabled = revealedSteps >= ex.steps.length;
+
+        const stepsList = document.getElementById("solver-steps-list");
+        stepsList.innerHTML = "";
+        for (let i = 0; i < revealedSteps; i++) {
+          const st = ex.steps[i];
+          const isFinal = i === ex.steps.length - 1;
+          const card = document.createElement("div");
+          card.className = isFinal
+            ? "rounded-2xl border-2 border-emerald-500 bg-emerald-50/50 p-4 space-y-1.5"
+            : "rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-1.5";
+          card.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wide ${
+                isFinal ? "text-emerald-800" : "text-indigo-700"
+              }">Step ${i + 1}: ${st.label}</span>
+              ${isFinal ? `<span class="text-xs font-bold text-emerald-700">Final Answer ★</span>` : ""}
+            </div>
+            <div class="solver-step-tex text-base sm:text-lg font-semibold text-slate-900"></div>
+            <p class="text-xs text-slate-600">${st.note}</p>
+          `;
+          stepsList.appendChild(card);
+          renderKatex(card.querySelector(".solver-step-tex"), st.tex, false);
+        }
+
+        document.getElementById("solver-takeaway-box").innerHTML = `<strong>Key Takeaway:</strong> ${ex.takeaway}`;
+        drawSolverCanvas();
+      }
+
+      document.getElementById("solver-next-step-btn").addEventListener("click", () => {
+        const ex = SOLVER_EXAMPLES[state.solver.exampleIdx];
+        if (state.solver.revealedSteps < ex.steps.length) {
+          state.solver.revealedSteps += 1;
+          updateSolverModule();
+        }
+      });
+
+      document.getElementById("solver-reset-btn").addEventListener("click", () => {
+        state.solver.revealedSteps = 1;
+        updateSolverModule();
+      });
+
+      function drawSolverCanvas() {
+        const canvas = document.getElementById("solver-canvas");
+        if (!canvas) return;
+        const { ctx, width, height } = setupHiDPICanvas(canvas);
+        const ex = SOLVER_EXAMPLES[state.solver.exampleIdx];
+        const vis = ex.visual;
+
+        const margin = { top: 22, right: 22, bottom: 34, left: 42 };
+        const plotW = Math.max(60, width - margin.left - margin.right);
+        const plotH = Math.max(60, height - margin.top - margin.bottom);
+
+        if (vis.type === "inf") {
+          const maxN = 20;
+          const toX = (n) => margin.left + ((n - 1) / (maxN - 1)) * plotW;
+          const toY = (y) => margin.top + plotH - ((y - 2) / 4) * plotH;
+
+          // Limit line y = 3
+          const ly = toY(3);
+          ctx.save();
+          ctx.setLineDash([6, 4]);
+          ctx.strokeStyle = "#059669";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(margin.left, ly);
+          ctx.lineTo(margin.left + plotW, ly);
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.fillStyle = "#047857";
+          ctx.font = "bold 11px 'JetBrains Mono', monospace";
+          ctx.textAlign = "right";
+          ctx.textBaseline = "bottom";
+          ctx.fillText("Limit = 3", margin.left + plotW, ly - 5);
+
+          for (let n = 1; n <= maxN; n++) {
+            const val = (6 * n + 5) / (2 * n);
+            ctx.beginPath();
+            ctx.arc(toX(n), toY(val), 4, 0, Math.PI * 2);
+            ctx.fillStyle = "#4f46e5";
+            ctx.fill();
+          }
+
+          ctx.fillStyle = "#475569";
+          ctx.font = "11px 'JetBrains Mono', monospace";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "top";
+          ctx.fillText("n = 1 → 20 (approaching y = 3)", margin.left + plotW / 2, margin.top + plotH + 10);
+        } else {
+          const [xMin, xMax] = vis.xRange;
+          const [yMin, yMax] = vis.yRange;
+          const toX = (x) => margin.left + ((x - xMin) / (xMax - xMin)) * plotW;
+          const toY = (y) => margin.top + plotH - ((y - yMin) / (yMax - yMin)) * plotH;
+
+          // Grid
+          ctx.strokeStyle = "#e2e8f0";
+          ctx.lineWidth = 1;
+          for (let x = xMin; x <= xMax; x++) {
+            ctx.beginPath();
+            ctx.moveTo(toX(x), margin.top);
+            ctx.lineTo(toX(x), margin.top + plotH);
+            ctx.stroke();
+
+            ctx.fillStyle = "#64748b";
+            ctx.font = "10px 'JetBrains Mono', monospace";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "top";
+            ctx.fillText(String(x), toX(x), margin.top + plotH + 6);
+          }
+
+          // Simplified line
+          ctx.strokeStyle = "#4f46e5";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(toX(xMin), toY(vis.m * xMin + vis.b));
+          ctx.lineTo(toX(xMax), toY(vis.m * xMax + vis.b));
+          ctx.stroke();
+
+          // Dashed guides to (cx, cy)
+          const px = toX(vis.cx);
+          const py = toY(vis.cy);
+          ctx.save();
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = "#10b981";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(px, margin.top + plotH);
+          ctx.lineTo(px, py);
+          ctx.lineTo(margin.left, py);
+          ctx.stroke();
+          ctx.restore();
+
+          // Point at (cx, cy)
+          ctx.beginPath();
+          ctx.arc(px, py, 7, 0, Math.PI * 2);
+          if (vis.hole) {
+            ctx.fillStyle = "#ffffff";
+            ctx.fill();
+            ctx.lineWidth = 2.6;
+            ctx.strokeStyle = "#f43f5e";
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = "#10b981";
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = "#ffffff";
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = "#0f172a";
+          ctx.font = "bold 11px 'JetBrains Mono', monospace";
+          ctx.textAlign = "left";
+          ctx.textBaseline = "bottom";
+          ctx.fillText(`(${vis.cx}, ${vis.cy})`, px + 10, py - 4);
+        }
+
+        ctx.restore();
+      }
+
+      // =====================================================================
+      // 7. TAB 5: GRADE 8 LIMIT MASTERY LAB (5 QUESTIONS + EMBEDDED Q3 GRAPH)
+      // =====================================================================
+      const LAB_QUESTIONS = [
+        {
+          id: "q1-seq-limit",
+          category: "Q1 · Sequence Limit Intuition",
+          type: "numeric",
+          prompt:
+            "Find the limit of the sequence as $n$ grows forever: $$\\lim_{n \\to \\infty} \\left(7 - \\frac{12}{n}\\right)$$",
+          label: "Limit L =",
+          expected: 7,
+          tolerance: 0.01,
+          hint1:
+            "Think about what happens to the fraction $\\frac{12}{n}$ when $n$ becomes $100$, $1,000$, or $1,000,000$.",
+          hint2:
+            "As $n \\to \\infty$, $\\frac{12}{n}$ shrinks to $0$, leaving $7 - 0$.",
+          solution: [
+            "Look at the two pieces: the constant $7$ and the fraction $-\\frac{12}{n}$.",
+            "As $n$ gets huge, dividing $12$ by $n$ approaches $0$.",
+            "Therefore, $\\lim_{n \\to \\infty} \\left(7 - \\frac{12}{n}\\right) = 7 - 0 = \\mathbf{7}$."
+          ]
+        },
+        {
+          id: "q2-arith-diverge",
+          category: "Q2 · Arithmetic Sequence vs. Limit",
+          type: "choice",
+          prompt:
+            "Consider the arithmetic sequence $a_n = 3 + 4n$ (which goes $7, 11, 15, 19, \\dots$). What is $\\lim_{n \\to \\infty} (3 + 4n)$?",
+          choices: [
+            { value: "3", label: "3" },
+            { value: "4", label: "4" },
+            { value: "inf", label: "+∞ (Diverges — runs away forever)" },
+            { value: "0", label: "0" }
+          ],
+          expected: "inf",
+          hint1:
+            "Every single step adds a constant jump of $+4$ without ever slowing down.",
+          hint2:
+            "Because the terms grow larger and larger past every finite number, there is no finite target limit.",
+          solution: [
+            "This is an arithmetic sequence with common jump $d = +4$.",
+            "As $n$ increases, $3 + 4n$ grows without bound ($403, 4003, 40003, \\dots$).",
+            "Thus, $\\lim_{n \\to \\infty} (3 + 4n) = \\mathbf{+\\infty}$ (it diverges)."
+          ]
+        },
+        {
+          id: "q3-graph-hole",
+          category: "Q3 · Reading a Graph With a Hole",
+          type: "numeric",
+          hasGraph: true,
+          prompt:
+            "Look at the graph of $y = f(x)$ below. There is an open circle (pothole) at $(3, 5)$ and a solid dot at $(3, 2)$. What is $\\lim_{x \\to 3} f(x)$?",
+          label: "lim (x → 3) f(x) =",
+          expected: 5,
+          tolerance: 0.01,
+          hint1:
+            "Remember the golden rule: a limit asks where the road is HEADING as $x$ gets close to $3$, NOT where the displaced solid dot sits!",
+          hint2:
+            "Follow the line from the left and from the right toward $x = 3$: both sides aim straight into the open circle at height $y = 5$.",
+          solution: [
+            "Even though $f(3) = 2$ (the solid dot), the limit only cares about what happens *near* $x = 3$.",
+            "Approaching $x = 3$ from both the left and the right, the line heads directly toward $y = 5$.",
+            "Therefore, $\\lim_{x \\to 3} f(x) = \\mathbf{5}$."
+          ]
+        },
+        {
+          id: "q4-two-sided",
+          category: "Q4 · Two-Sided Agreement",
+          type: "choice",
+          prompt:
+            "Suppose as $x$ approaches $1$ from the left, $g(x)$ gets closer and closer to $4$. As $x$ approaches $1$ from the right, $g(x)$ gets closer and closer to $6$. What is $\\lim_{x \\to 1} g(x)$?",
+          choices: [
+            { value: "4", label: "4" },
+            { value: "5", label: "5 (the average)" },
+            { value: "6", label: "6" },
+            { value: "dne", label: "Does Not Exist (DNE)" }
+          ],
+          expected: "dne",
+          hint1:
+            "For a two-sided limit $\\lim_{x \\to 1} g(x)$ to exist, the left-hand road and right-hand road must meet at the exact same height!",
+          hint2:
+            "Here $\\lim_{x \\to 1^-} g(x) = 4$ and $\\lim_{x \\to 1^+} g(x) = 6$. Since $4 \\neq 6$, there is a jump break in the bridge.",
+          solution: [
+            "Left-hand limit: $\\lim_{x \\to 1^-} g(x) = 4$.",
+            "Right-hand limit: $\\lim_{x \\to 1^+} g(x) = 6$.",
+            "Because the two sides do not agree ($4 \\neq 6$), $\\lim_{x \\to 1} g(x)$ **Does Not Exist (DNE)**."
+          ]
+        },
+        {
+          id: "q5-factor-cancel",
+          category: "Q5 · Factor & Cancel Algebra Challenge",
+          type: "numeric",
+          prompt:
+            "Use the Factor & Cancel rule to evaluate: $$\\lim_{x \\to 4} \\frac{x^2 - 16}{x - 4}$$",
+          label: "Limit =",
+          expected: 8,
+          tolerance: 0.01,
+          hint1:
+            "Plugging in $x = 4$ gives $\\frac{0}{0}$. Factor the numerator $x^2 - 16$ as a difference of squares: $(x - 4)(x + 4)$.",
+          hint2:
+            "Cancel $(x - 4)$ from the numerator and denominator to get $\\lim_{x \\to 4} (x + 4)$, then plug in $x = 4$!",
+          solution: [
+            "Factor the difference of squares: $x^2 - 16 = (x - 4)(x + 4)$.",
+            "Cancel the common factor $(x - 4)$: $\\frac{(x - 4)(x + 4)}{x - 4} = x + 4$ (for $x \\neq 4$).",
+            "Plug in $x = 4$: $4 + 4 = \\mathbf{8}$."
+          ]
+        }
+      ];
+
+      function drawLabQ3Canvas() {
+        const canvas = document.getElementById("lab-q3-canvas");
+        if (!canvas) return;
+        const { ctx, width, height } = setupHiDPICanvas(canvas);
+
+        const xMin = 0;
+        const xMax = 6;
+        const yMin = 0;
+        const yMax = 8;
+
+        const margin = { top: 20, right: 24, bottom: 34, left: 42 };
+        const plotW = Math.max(60, width - margin.left - margin.right);
+        const plotH = Math.max(60, height - margin.top - margin.bottom);
+
+        const toX = (x) => margin.left + ((x - xMin) / (xMax - xMin)) * plotW;
+        const toY = (y) => margin.top + plotH - ((y - yMin) / (yMax - yMin)) * plotH;
+
+        // Grid
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 1;
+        for (let x = 0; x <= 6; x++) {
+          ctx.beginPath();
+          ctx.moveTo(toX(x), margin.top);
+          ctx.lineTo(toX(x), margin.top + plotH);
+          ctx.stroke();
+
+          ctx.fillStyle = "#64748b";
+          ctx.font = "11px 'JetBrains Mono', monospace";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "top";
+          ctx.fillText(String(x), toX(x), margin.top + plotH + 6);
+        }
+        for (let y = 0; y <= 8; y += 2) {
+          ctx.beginPath();
+          ctx.moveTo(margin.left, toY(y));
+          ctx.lineTo(margin.left + plotW, toY(y));
+          ctx.stroke();
+
+          ctx.fillStyle = "#64748b";
+          ctx.font = "11px 'JetBrains Mono', monospace";
+          ctx.textAlign = "right";
+          ctx.textBaseline = "middle";
+          ctx.fillText(String(y), margin.left - 8, toY(y));
+        }
+
+        // Line y = x + 2 from x=0 to x=6
+        ctx.strokeStyle = "#4f46e5";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(toX(0), toY(2));
+        ctx.lineTo(toX(6), toY(8));
+        ctx.stroke();
+
+        // Dashed guides at x = 3
+        const px = toX(3);
+        const pyHole = toY(5);
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(px, margin.top + plotH);
+        ctx.lineTo(px, pyHole);
+        ctx.lineTo(margin.left, pyHole);
+        ctx.stroke();
+        ctx.restore();
+
+        // Hollow red circle at (3, 5)
+        ctx.beginPath();
+        ctx.arc(px, pyHole, 7, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+        ctx.lineWidth = 2.6;
+        ctx.strokeStyle = "#f43f5e";
+        ctx.stroke();
+
+        // Solid displaced dot at (3, 2)
+        const pyDot = toY(2);
+        ctx.beginPath();
+        ctx.arc(px, pyDot, 6.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#0f172a";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#ffffff";
+        ctx.stroke();
+
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 11px 'JetBrains Mono', monospace";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        ctx.fillText("(3, 5) hole", px + 11, pyHole);
+        ctx.fillText("(3, 2) dot", px + 11, pyDot);
+
+        ctx.restore();
+      }
+
+      function renderLabQuestion() {
+        const { currentIdx, solvedIds, hint1Shown, hint2Shown, solutionShown, draftAnswers } = state.lab;
+        const prob = LAB_QUESTIONS[currentIdx];
+        const totalSolved = Object.keys(solvedIds).length;
+
+        document.getElementById("lab-score-badge").textContent = `Score: ${totalSolved} / ${LAB_QUESTIONS.length}`;
+        document.getElementById("lab-index-label").textContent = `Question ${currentIdx + 1} of ${LAB_QUESTIONS.length}`;
+
+        // Question Pills
+        const selectorBar = document.getElementById("lab-selector-bar");
+        selectorBar.innerHTML = "";
+        LAB_QUESTIONS.forEach((q, idx) => {
+          const isCurrent = idx === currentIdx;
+          const isSolved = Boolean(solvedIds[q.id]);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = isCurrent
+            ? "px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-2xs transition cursor-pointer"
+            : isSolved
+            ? "px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition cursor-pointer"
+            : "px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition cursor-pointer";
+          btn.textContent = `Question ${idx + 1}${isSolved ? " ✓" : ""}`;
+          btn.addEventListener("click", () => {
+            state.lab.currentIdx = idx;
+            document.getElementById("lab-feedback").classList.add("hidden");
+            renderLabQuestion();
+          });
+          selectorBar.appendChild(btn);
+        });
+
+        document.getElementById("lab-category-badge").textContent = prob.category;
+        const statusBadge = document.getElementById("lab-status-badge");
+        if (solvedIds[prob.id]) {
+          statusBadge.textContent = "Solved ★";
+          statusBadge.className = "px-3 py-1 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-800";
+        } else {
+          statusBadge.textContent = "Not Solved Yet";
+          statusBadge.className = "px-3 py-1 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600";
+        }
+
+        const promptEl = document.getElementById("lab-prompt");
+        promptEl.innerHTML = prob.prompt.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+        renderMathIn(promptEl);
+
+        // Toggle Q3 Graph
+        const graphWrapper = document.getElementById("lab-graph-wrapper");
+        if (prob.hasGraph) {
+          graphWrapper.classList.remove("hidden");
+          renderMathIn(graphWrapper);
+          requestAnimationFrame(drawLabQ3Canvas);
+        } else {
+          graphWrapper.classList.add("hidden");
+        }
+
+        // Inputs
+        const inputsContainer = document.getElementById("lab-inputs-container");
+        inputsContainer.innerHTML = "";
+        const savedVal = draftAnswers[prob.id];
+
+        if (prob.type === "numeric") {
+          const row = document.createElement("div");
+          row.className = "flex flex-wrap items-center gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200";
+
+          const lbl = document.createElement("label");
+          lbl.htmlFor = "lab-num-input";
+          lbl.className = "text-sm font-bold text-slate-800 font-mono-num";
+          lbl.textContent = prob.label;
+
+          const inp = document.createElement("input");
+          inp.type = "number";
+          inp.step = "any";
+          inp.id = "lab-num-input";
+          inp.placeholder = "Type answer…";
+          inp.value = savedVal !== undefined ? savedVal : "";
+          inp.className =
+            "w-40 px-3.5 py-2 rounded-xl border border-slate-300 bg-white font-mono-num text-base font-bold text-slate-900 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500";
+
+          inp.addEventListener("input", () => {
+            state.lab.draftAnswers[prob.id] = inp.value;
+          });
+          inp.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") checkLabAnswer();
+          });
+
+          row.appendChild(lbl);
+          row.appendChild(inp);
+          inputsContainer.appendChild(row);
+        } else {
+          prob.choices.forEach((choice) => {
+            const isPicked = savedVal === choice.value;
+            const optBtn = document.createElement("button");
+            optBtn.type = "button";
+            optBtn.className = isPicked
+              ? "w-full text-left p-3.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/70 text-indigo-950 font-semibold text-sm flex items-center gap-3 transition cursor-pointer"
+              : "w-full text-left p-3.5 rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-slate-100 text-slate-800 font-medium text-sm flex items-center gap-3 transition cursor-pointer";
+            optBtn.innerHTML = `
+              <span class="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                isPicked ? "border-indigo-600 bg-indigo-600 text-white" : "border-slate-400"
+              }">${isPicked ? "•" : ""}</span>
+              <span>${choice.label}</span>
+            `;
+            optBtn.addEventListener("click", () => {
+              state.lab.draftAnswers[prob.id] = choice.value;
+              renderLabQuestion();
+            });
+            inputsContainer.appendChild(optBtn);
+          });
+        }
+
+        document.getElementById("lab-prev-btn").disabled = currentIdx === 0;
+        document.getElementById("lab-next-btn").disabled = currentIdx === LAB_QUESTIONS.length - 1;
+
+        // Progressive Hints
+        const hintsBox = document.getElementById("lab-hints-box");
+        const h1 = Boolean(hint1Shown[prob.id]);
+        const h2 = Boolean(hint2Shown[prob.id]);
+        if (h1 || h2) {
+          hintsBox.classList.remove("hidden");
+          hintsBox.innerHTML = `<div class="font-bold text-amber-900">Helpful Hints</div>`;
+          if (h1) {
+            const p1 = document.createElement("div");
+            p1.className = "pl-3 border-l-2 border-amber-400";
+            p1.textContent = `Hint 1: ${prob.hint1}`;
+            renderMathIn(p1);
+            hintsBox.appendChild(p1);
+          }
+          if (h2) {
+            const p2 = document.createElement("div");
+            p2.className = "pl-3 border-l-2 border-amber-500";
+            p2.textContent = `Hint 2: ${prob.hint2}`;
+            renderMathIn(p2);
+            hintsBox.appendChild(p2);
+          }
+        } else {
+          hintsBox.classList.add("hidden");
+        }
+
+        // Step-by-Step Solution
+        const solBox = document.getElementById("lab-solution-box");
+        if (solutionShown[prob.id]) {
+          solBox.classList.remove("hidden");
+          solBox.innerHTML = `<div class="font-bold text-emerald-900">Step-by-Step Solution</div>`;
+          prob.solution.forEach((line, idx) => {
+            const p = document.createElement("div");
+            p.className = "pl-3 border-l-2 border-emerald-500";
+            p.innerHTML = `<strong>Step ${idx + 1}:</strong> ${line.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")}`;
+            renderMathIn(p);
+            solBox.appendChild(p);
+          });
+        } else {
+          solBox.classList.add("hidden");
+        }
+      }
+
+      function checkLabAnswer() {
+        const prob = LAB_QUESTIONS[state.lab.currentIdx];
+        const fb = document.getElementById("lab-feedback");
+        fb.classList.remove("hidden");
+
+        const raw = state.lab.draftAnswers[prob.id];
+        if (raw === undefined || String(raw).trim() === "") {
+          fb.className = "rounded-2xl p-4 text-sm border bg-amber-50 border-amber-200 text-amber-900 font-semibold";
+          fb.textContent = "Enter or select an answer first before checking!";
+          return;
+        }
+
+        let isCorrect = false;
+        if (prob.type === "numeric") {
+          const val = Number(raw);
+          isCorrect = !Number.isNaN(val) && Math.abs(val - prob.expected) <= prob.tolerance;
+        } else {
+          isCorrect = raw === prob.expected;
+        }
+
+        if (isCorrect) {
+          state.lab.solvedIds[prob.id] = true;
+          fb.className = "rounded-2xl p-4 text-sm border bg-emerald-50 border-emerald-200 text-emerald-900 font-semibold";
+          fb.textContent = "Spot on! Great reasoning—you mastered this limit concept!";
+          renderLabQuestion();
+          document.getElementById("lab-feedback").classList.remove("hidden");
+        } else {
+          fb.className = "rounded-2xl p-4 text-sm border bg-rose-50 border-rose-200 text-rose-900 font-medium";
+          fb.textContent = "Not quite yet! Try clicking 'Need a Hint? (1)' for a clue, then give it another try.";
+        }
+      }
+
+      document.getElementById("lab-check-btn").addEventListener("click", checkLabAnswer);
+
+      document.getElementById("lab-hint1-btn").addEventListener("click", () => {
+        const prob = LAB_QUESTIONS[state.lab.currentIdx];
+        state.lab.hint1Shown[prob.id] = true;
+        renderLabQuestion();
+      });
+
+      document.getElementById("lab-hint2-btn").addEventListener("click", () => {
+        const prob = LAB_QUESTIONS[state.lab.currentIdx];
+        state.lab.hint1Shown[prob.id] = true;
+        state.lab.hint2Shown[prob.id] = true;
+        renderLabQuestion();
+      });
+
+      document.getElementById("lab-solution-btn").addEventListener("click", () => {
+        const prob = LAB_QUESTIONS[state.lab.currentIdx];
+        state.lab.solutionShown[prob.id] = true;
+        renderLabQuestion();
+      });
+
+      document.getElementById("lab-prev-btn").addEventListener("click", () => {
+        if (state.lab.currentIdx > 0) {
+          state.lab.currentIdx--;
+          document.getElementById("lab-feedback").classList.add("hidden");
+          renderLabQuestion();
+        }
+      });
+
+      document.getElementById("lab-next-btn").addEventListener("click", () => {
+        if (state.lab.currentIdx < LAB_QUESTIONS.length - 1) {
+          state.lab.currentIdx++;
+          document.getElementById("lab-feedback").classList.add("hidden");
+          renderLabQuestion();
+        }
+      });
+
+      // =====================================================================
+      // 8. WINDOW RESIZE & INITIAL BOOTSTRAP
+      // =====================================================================
+      window.addEventListener("resize", () => {
+        if (state.activeTab === "big-idea") drawZenoCanvas();
+        if (state.activeTab === "sequences") drawRaceCanvas();
+        if (state.activeTab === "potholes") drawHoleCanvas();
+        if (state.activeTab === "rules") drawSolverCanvas();
+        if (state.activeTab === "mastery" && LAB_QUESTIONS[state.lab.currentIdx].hasGraph) {
+          drawLabQ3Canvas();
+        }
+      });
+
+      window.addEventListener("DOMContentLoaded", () => {
+        if (typeof lucide !== "undefined") {
+          lucide.createIcons();
+        }
+        renderMathIn(document.body);
+        updateZenoModule();
+        updateRaceModule();
+        updateHoleModule();
+        updateSolverModule();
+        renderLabQuestion();
+        setActiveTab("big-idea");
+      });
+    })();
+  </script>
+</body>
+</html>

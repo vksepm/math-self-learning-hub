@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Step-by-Step Math: Arithmetic Sequences, Series &amp; Limits</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX CSS & JS via CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"].math-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+      outline: none;
+    }
+    input[type="range"].math-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #4f46e5;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+    input[type="range"].math-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      background: #4338ca;
+    }
+    input[type="range"].math-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #4f46e5;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+    .katex-display {
+      margin: 0.35rem 0 !important;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+  </style>
+    <script src="../nav.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header & Friendly Stepper Navigation -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3.5 gap-3">
+        <!-- Brand Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-emerald-500 text-white flex items-center justify-center shadow-sm shrink-0">
+            <i data-lucide="footprints" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900">
+                Step-by-Step Math: Arithmetic Sequences, Series &amp; Limits
+              </h1>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                Grade 8 Bridge to Pre-Calculus
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Start with number patterns &amp; <span class="font-mono-num font-medium text-slate-700">y = mx + b</span> lines, stack blocks like Gauss, and peek at infinity!
+            </p>
+          </div>
+        </div>
+
+        <!-- Stepper Navigation Bar -->
+        <nav aria-label="Learning Modules" class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+          <button
+            type="button"
+            data-tab="sequences"
+            class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-2 transition cursor-pointer"
+          >
+            <span class="step-pill w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold">1</span>
+            <span>Number Patterns</span>
+          </button>
+          <button
+            type="button"
+            data-tab="series"
+            class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-2 transition cursor-pointer"
+          >
+            <span class="step-pill w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold">2</span>
+            <span>Adding Stairs</span>
+          </button>
+          <button
+            type="button"
+            data-tab="limits"
+            class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-2 transition cursor-pointer"
+          >
+            <span class="step-pill w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold">3</span>
+            <span>What Happens Forever?</span>
+          </button>
+          <button
+            type="button"
+            data-tab="practice"
+            class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-2 transition cursor-pointer"
+          >
+            <span class="step-pill w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold">4</span>
+            <span>Challenge Lab</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- =====================================================================
+         MODULE 1: NUMBER PATTERNS & CONSTANT JUMPS (ARITHMETIC SEQUENCES)
+         ===================================================================== -->
+    <section id="panel-sequences" class="module-panel space-y-6">
+      <!-- Friendly Story & Why This Matters -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="space-y-1.5 max-w-3xl">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Step 1 · You Already Know This From Straight Lines!
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Number Patterns &amp; Constant Jumps</h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              An <strong>arithmetic sequence</strong> is just an ordered list of numbers where you add the <strong>exact same jump (<span class="font-mono-num text-indigo-600">d</span>)</strong> every single step, starting from a <strong>first number (<span class="font-mono-num text-slate-900">a₁</span>)</strong>.
+              In Grade 8 algebra, you learned <span class="font-mono-num font-semibold text-slate-800">y = mx + b</span>. A sequence is the exact same straight line, except we only plug in whole-number steps <span class="font-mono-num">n = 1, 2, 3, …</span>—and the jump <span class="font-mono-num font-semibold text-indigo-600">d</span> is the <strong>slope (<span class="font-mono-num">m</span>)</strong>!
+            </p>
+          </div>
+          <div class="bg-indigo-50 border border-indigo-200/80 rounded-2xl px-4 py-3.5 shrink-0">
+            <div class="text-xs font-bold text-indigo-700 uppercase tracking-wide mb-1">The Jump Rule</div>
+            <div id="seq-formula-display" class="text-base sm:text-lg text-slate-900 font-semibold"></div>
+            <div id="seq-line-bridge" class="text-xs font-mono-num text-indigo-800 mt-1"></div>
+          </div>
+        </div>
+
+        <!-- Why This Matters Callout -->
+        <div class="rounded-xl bg-emerald-50/80 border border-emerald-200 p-3.5 flex items-start gap-3">
+          <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+            <i data-lucide="lightbulb" class="w-4 h-4"></i>
+          </div>
+          <div class="text-xs sm:text-sm text-emerald-950 leading-relaxed">
+            <strong>Why this matters:</strong> Anytime something grows or shrinks by the same amount each round—like saving $5 every week, climbing stairs of equal height, or counting seats in stadium rows—you don't have to count one by one to find Term 50. Just start at <span class="font-mono-num font-semibold">a₁</span> and take <span class="font-mono-num font-semibold">(n − 1)</span> jumps!
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Grid: Sliders + Staircase & Line Plotter -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Column: Controls & Jump Counter -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="sliders-horizontal" class="w-4 h-4 text-indigo-600"></i>
+                Build Your Pattern
+              </h3>
+              <button
+                type="button"
+                id="seq-reset-btn"
+                class="text-xs font-semibold text-slate-600 hover:text-indigo-600 px-2.5 py-1 rounded-lg border border-slate-200 hover:border-indigo-200 transition cursor-pointer"
+              >
+                Reset
+              </button>
+            </div>
+
+            <!-- Starting Number a_1 -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <label for="seq-a1-slider" class="text-sm font-medium text-slate-700">
+                  Starting Number (<span class="font-mono-num font-bold text-slate-900">a₁</span>)
+                </label>
+                <span id="seq-a1-badge" class="px-2.5 py-0.5 rounded-lg bg-slate-100 font-mono-num text-sm font-bold text-slate-900">2</span>
+              </div>
+              <input
+                type="range"
+                id="seq-a1-slider"
+                min="-5"
+                max="10"
+                step="1"
+                value="2"
+                class="w-full math-slider"
+              />
+              <div class="flex justify-between text-[11px] font-mono-num text-slate-400">
+                <span>-5</span>
+                <span>0</span>
+                <span>10</span>
+              </div>
+            </div>
+
+            <!-- Step Jump d -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <label for="seq-d-slider" class="text-sm font-medium text-slate-700">
+                  Step Jump / Slope (<span class="font-mono-num font-bold text-indigo-600">d</span>)
+                </label>
+                <span id="seq-d-badge" class="px-2.5 py-0.5 rounded-lg bg-indigo-50 font-mono-num text-sm font-bold text-indigo-700">+3</span>
+              </div>
+              <input
+                type="range"
+                id="seq-d-slider"
+                min="-4"
+                max="6"
+                step="1"
+                value="3"
+                class="w-full math-slider"
+              />
+              <div class="flex justify-between text-[11px] font-mono-num text-slate-400">
+                <span>-4 (going down)</span>
+                <span>0 (flat)</span>
+                <span>+6 (going up)</span>
+              </div>
+            </div>
+
+            <!-- Term Number n -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <label for="seq-n-slider" class="text-sm font-medium text-slate-700">
+                  Target Step / Term Number (<span class="font-mono-num font-bold text-amber-600">n</span>)
+                </label>
+                <span id="seq-n-badge" class="px-2.5 py-0.5 rounded-lg bg-amber-50 font-mono-num text-sm font-bold text-amber-700">Term 5</span>
+              </div>
+              <input
+                type="range"
+                id="seq-n-slider"
+                min="1"
+                max="12"
+                step="1"
+                value="5"
+                class="w-full math-slider"
+              />
+              <div class="flex justify-between text-[11px] font-mono-num text-slate-400">
+                <span>Term 1</span>
+                <span>Term 6</span>
+                <span>Term 12</span>
+              </div>
+            </div>
+
+            <!-- Live Jump Counter Summary -->
+            <div class="rounded-xl bg-amber-50/80 border border-amber-200 p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wide text-amber-800">Live Jump Counter</span>
+                <span id="seq-jumps-count-pill" class="px-2 py-0.5 rounded-full text-xs font-mono-num font-bold bg-amber-500 text-white">
+                  4 jumps
+                </span>
+              </div>
+              <p id="seq-jump-sentence" class="text-xs sm:text-sm text-slate-800 leading-relaxed"></p>
+              <div class="pt-1 border-t border-amber-200/70 flex items-center justify-between font-mono-num text-sm">
+                <span class="text-slate-600">Result at Term <span id="seq-target-n-lbl">5</span>:</span>
+                <span id="seq-an-readout" class="text-lg font-extrabold text-amber-700">14</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Jump Counter Table -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-bold text-slate-900">Step-by-Step Jump Counter Table</h4>
+              <span class="text-xs text-slate-500">Notice: jumps = <span class="font-mono-num font-semibold">n − 1</span></span>
+            </div>
+            <div class="max-h-56 overflow-y-auto rounded-xl border border-slate-200">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 text-slate-600 sticky top-0 border-b border-slate-200">
+                  <tr>
+                    <th class="py-2 px-3 font-semibold">Term (<span class="font-mono-num">n</span>)</th>
+                    <th class="py-2 px-3 font-semibold">Jumps Taken (<span class="font-mono-num">n−1</span>)</th>
+                    <th class="py-2 px-3 font-semibold text-right">Value (<span class="font-mono-num">aₙ</span>)</th>
+                  </tr>
+                </thead>
+                <tbody id="seq-jump-table-body" class="divide-y divide-slate-100 font-mono-num"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: The Staircase & Line Plotter Canvas -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="font-bold text-slate-900">The Staircase &amp; Line Plotter</h3>
+                <p class="text-xs text-slate-500">
+                  Dotted arrows show each <span class="font-mono-num font-semibold text-indigo-600">+d</span> jump along the dashed <span class="font-mono-num font-semibold text-emerald-700">y = mx + b</span> line
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 text-xs">
+                <span class="inline-flex items-center gap-1.5 text-slate-700">
+                  <span class="w-3 h-3 rounded-full bg-indigo-600 inline-block"></span> Pattern Dots
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-slate-700">
+                  <span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span> Target Term <span class="font-mono-num">n</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-emerald-700 font-medium">
+                  <span class="w-4 border-t-2 border-dashed border-emerald-600 inline-block"></span> Line <span class="font-mono-num">y = mx + b</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="relative w-full h-80 sm:h-[410px] rounded-xl bg-slate-50/70 border border-slate-200 overflow-hidden">
+              <canvas id="seq-canvas" class="w-full h-full block"></canvas>
+              <div
+                id="seq-tooltip"
+                class="pointer-events-none hidden absolute z-10 px-2.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-mono-num shadow-lg"
+              ></div>
+            </div>
+
+            <!-- Interactive Term Pills -->
+            <div class="mt-4 pt-3 border-t border-slate-100">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold text-slate-600">Tap any dot or pill below to highlight that term:</span>
+                <span id="seq-ymxb-pill" class="text-xs font-mono-num font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200"></span>
+              </div>
+              <div id="seq-terms-strip" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MODULE 2: ADDING UP THE STAIRS (ARITHMETIC SERIES & GAUSS'S TRICK)
+         ===================================================================== -->
+    <section id="panel-series" class="module-panel hidden space-y-6">
+      <!-- Intro Story & Why This Matters -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="space-y-1.5 max-w-3xl">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Step 2 · A 10-Year-Old's Famous Shortcut
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Adding Up the Stairs (Gauss's Trick)</h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              A <strong>series (<span class="font-mono-num text-indigo-600">Sₙ</span>)</strong> simply means <strong>adding up</strong> the first <span class="font-mono-num">n</span> numbers in your pattern: <span class="font-mono-num">Sₙ = a₁ + a₂ + … + aₙ</span>.
+              Legend says young Carl Friedrich Gauss amazed his teacher by noticing that if you make an <strong>upside-down copy</strong> of the staircase and snap it on top, every single column has the <strong>exact same height (<span class="font-mono-num">a₁ + aₙ</span>)</strong>! That forms a neat rectangle—and your sum is just <strong>half</strong> of that rectangle's blocks!
+            </p>
+          </div>
+          <div class="bg-indigo-50 border border-indigo-200/80 rounded-2xl px-4 py-3.5 shrink-0">
+            <div class="text-xs font-bold text-indigo-700 uppercase tracking-wide mb-1">Half-Rectangle Formula</div>
+            <div id="ser-formula-display" class="text-base sm:text-lg text-slate-900 font-semibold"></div>
+          </div>
+        </div>
+
+        <!-- Why This Matters Callout -->
+        <div class="rounded-xl bg-emerald-50/80 border border-emerald-200 p-3.5 flex items-start gap-3">
+          <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+            <i data-lucide="blocks" class="w-4 h-4"></i>
+          </div>
+          <div class="text-xs sm:text-sm text-emerald-950 leading-relaxed">
+            <strong>Why this matters:</strong> Adding <span class="font-mono-num">1 + 2 + 3 + … + 100</span> by hand takes forever and invites mistakes. Pairing first + last (<span class="font-mono-num">1 + 100 = 101</span>) across 100 columns gives a <span class="font-mono-num">100 × 101</span> rectangle, so half of it is <span class="font-mono-num font-bold">5,050</span> in five seconds flat!
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls + Gauss's Block Pairing Visualizer -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Controls -->
+        <div class="lg:col-span-4 space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="sliders-horizontal" class="w-4 h-4 text-indigo-600"></i>
+                Staircase Controls
+              </h3>
+              <button
+                type="button"
+                id="ser-reset-btn"
+                class="text-xs font-semibold text-slate-600 hover:text-indigo-600 px-2.5 py-1 rounded-lg border border-slate-200 hover:border-indigo-200 transition cursor-pointer"
+              >
+                Reset
+              </button>
+            </div>
+
+            <!-- Starting Number a_1 -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <label for="ser-a1-slider" class="text-sm font-medium text-slate-700">
+                  First Step Height (<span class="font-mono-num font-bold text-slate-900">a₁</span>)
+                </label>
+                <span id="ser-a1-badge" class="px-2.5 py-0.5 rounded-lg bg-slate-100 font-mono-num text-sm font-bold text-slate-900">1</span>
+              </div>
+              <input type="range" id="ser-a1-slider" min="1" max="6" step="1" value="1" class="w-full math-slider" />
+            </div>
+
+            <!-- Step Jump d -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <label for="ser-d-slider" class="text-sm font-medium text-slate-700">
+                  Step Increase (<span class="font-mono-num font-bold text-indigo-600">d</span>)
+                </label>
+                <span id="ser-d-badge" class="px-2.5 py-0.5 rounded-lg bg-indigo-50 font-mono-num text-sm font-bold text-indigo-700">+1</span>
+              </div>
+              <input type="range" id="ser-d-slider" min="1" max="4" step="1" value="1" class="w-full math-slider" />
+            </div>
+
+            <!-- Number of Terms n -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <label for="ser-n-slider" class="text-sm font-medium text-slate-700">
+                  Number of Columns (<span class="font-mono-num font-bold text-amber-600">n</span>)
+                </label>
+                <span id="ser-n-badge" class="px-2.5 py-0.5 rounded-lg bg-amber-50 font-mono-num text-sm font-bold text-amber-700">6 columns</span>
+              </div>
+              <input type="range" id="ser-n-slider" min="2" max="10" step="1" value="6" class="w-full math-slider" />
+            </div>
+
+            <!-- Flip & Snap vs Split Apart Action Button -->
+            <div class="pt-2 border-t border-slate-100 space-y-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Interactive Action</div>
+              <div class="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  id="ser-snap-btn"
+                  class="px-3 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer bg-indigo-600 text-white shadow-xs"
+                >
+                  <i data-lucide="combine" class="w-4 h-4"></i>
+                  <span>Flip &amp; Snap Copy</span>
+                </button>
+                <button
+                  type="button"
+                  id="ser-split-btn"
+                  class="px-3 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200"
+                >
+                  <i data-lucide="ungroup" class="w-4 h-4"></i>
+                  <span>Split Apart</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Key Readouts -->
+            <div class="grid grid-cols-2 gap-3 pt-2 border-t border-slate-100">
+              <div class="bg-indigo-50/80 rounded-xl p-3 border border-indigo-100">
+                <div class="text-xs text-indigo-700 font-semibold">Blue Blocks (<span class="font-mono-num">Sₙ</span>)</div>
+                <div id="ser-sn-readout" class="text-2xl font-extrabold font-mono-num text-indigo-900 mt-0.5">21</div>
+              </div>
+              <div class="bg-amber-50/80 rounded-xl p-3 border border-amber-200/80">
+                <div class="text-xs text-amber-800 font-semibold">Pair Height (<span class="font-mono-num">a₁+aₙ</span>)</div>
+                <div id="ser-pair-readout" class="text-2xl font-extrabold font-mono-num text-amber-900 mt-0.5">7</div>
+              </div>
+            </div>
+
+            <!-- Plain English Breakdown -->
+            <div id="ser-step-calc" class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 text-xs sm:text-sm text-slate-700"></div>
+          </div>
+        </div>
+
+        <!-- Right Visual: Gauss's Block Pairing Visualizer -->
+        <div class="lg:col-span-8 space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="font-bold text-slate-900">Gauss's Block Pairing Visualizer</h3>
+                <p id="ser-canvas-subtitle" class="text-xs text-slate-500">
+                  Blue blocks = your sequence · Gold blocks = upside-down copy snapped on top to make a rectangle!
+                </p>
+              </div>
+              <div class="flex items-center gap-3 text-xs font-medium">
+                <span class="inline-flex items-center gap-1.5 text-slate-700">
+                  <span class="w-3.5 h-3.5 rounded-xs bg-indigo-500 border border-indigo-700 inline-block"></span> Original (<span class="font-mono-num">Sₙ</span>)
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-slate-700">
+                  <span class="w-3.5 h-3.5 rounded-xs bg-amber-400 border border-amber-600 inline-block"></span> Reversed Copy (<span class="font-mono-num">Sₙ</span>)
+                </span>
+              </div>
+            </div>
+
+            <div class="w-full h-80 sm:h-[400px] rounded-xl bg-slate-50/70 border border-slate-200 overflow-hidden">
+              <canvas id="ser-canvas" class="w-full h-full block"></canvas>
+            </div>
+          </div>
+
+          <!-- Running Sum Strip -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h4 class="text-sm font-bold text-slate-900">
+                Running Block Totals (<span class="font-mono-num">S₁, S₂, …, Sₙ</span>)
+              </h4>
+              <span id="ser-terms-list" class="text-xs font-mono-num text-slate-600"></span>
+            </div>
+            <div id="ser-partial-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MODULE 3: THINKING ABOUT INFINITY ("WHAT HAPPENS FOREVER?" / LIMITS)
+         ===================================================================== -->
+    <section id="panel-limits" class="module-panel hidden space-y-6">
+      <!-- Intro Story & Why This Matters -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="space-y-1.5 max-w-3xl">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Step 3 · Demystifying the Word "Limit"
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Thinking About Infinity: "What Happens Forever?"</h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              In math, the symbol <span class="font-mono-num font-bold text-indigo-700">lim<sub>n→∞</sub></span> looks fancy, but it asks one super simple question:
+              <strong>"If we keep going to Term 100, Term 1,000,000, and beyond—does the list head toward a single Target Wall, or does it run away forever?"</strong>
+            </p>
+          </div>
+          <div class="bg-indigo-50 border border-indigo-200/80 rounded-2xl px-4 py-3.5 shrink-0">
+            <div class="text-xs font-bold text-indigo-700 uppercase tracking-wide mb-1">Translator</div>
+            <div id="lim-formula-display" class="text-sm sm:text-base text-slate-900 font-semibold"></div>
+            <div class="text-xs text-indigo-800 mt-1">= "Where do the dots go as n gets huge?"</div>
+          </div>
+        </div>
+
+        <!-- Why This Matters Callout -->
+        <div class="rounded-xl bg-emerald-50/80 border border-emerald-200 p-3.5 flex items-start gap-3">
+          <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+            <i data-lucide="infinity" class="w-4 h-4"></i>
+          </div>
+          <div class="text-xs sm:text-sm text-emerald-950 leading-relaxed">
+            <strong>Why this matters:</strong> Knowing whether a pattern <strong>runs away forever</strong> (diverges) or <strong>homes in on a target number</strong> (converges) is the big bridge from middle-school algebra to Pre-Calculus and Calculus!
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Case Mode Selector Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <button
+          type="button"
+          data-lim-case="arith"
+          class="lim-case-card text-left p-4 rounded-2xl border-2 transition cursor-pointer"
+        >
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Case A · Arithmetic (d ≠ 0)</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">Runs Away!</span>
+          </div>
+          <div class="font-bold text-slate-900 text-sm sm:text-base">3, 5, 7, 9, 11, … (or going down)</div>
+          <p class="text-xs text-slate-600 mt-1">
+            Adding a jump every step means it never stops at a wall—it blasts off to <span class="font-mono-num font-bold">+∞</span> or <span class="font-mono-num font-bold">−∞</span>!
+          </p>
+        </button>
+
+        <button
+          type="button"
+          data-lim-case="const"
+          class="lim-case-card text-left p-4 rounded-2xl border-2 transition cursor-pointer"
+        >
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Case B · Constant (d = 0)</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Target = 5</span>
+          </div>
+          <div class="font-bold text-slate-900 text-sm sm:text-base">5, 5, 5, 5, 5, …</div>
+          <p class="text-xs text-slate-600 mt-1">
+            Zero jump means every single term sits right on the line <span class="font-mono-num font-bold">5</span>. Its target is simply <span class="font-mono-num font-bold">5</span>!
+          </p>
+        </button>
+
+        <button
+          type="button"
+          data-lim-case="conv"
+          class="lim-case-card text-left p-4 rounded-2xl border-2 transition cursor-pointer"
+        >
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Case C · Sneak-Peek Target Wall</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Has a Limit!</span>
+          </div>
+          <div class="font-bold text-slate-900 text-sm sm:text-base">1/2, 2/3, 3/4, 4/5, …</div>
+          <p class="text-xs text-slate-600 mt-1">
+            Gets closer and closer to the Target Wall at <span class="font-mono-num font-bold">1</span> (or <span class="font-mono-num font-bold">10</span>) without ever crashing through it!
+          </p>
+        </button>
+      </div>
+
+      <!-- Limit Explorer Interactive Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Controls & Target Readout -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+            <h3 class="font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="telescope" class="w-4 h-4 text-indigo-600"></i>
+              Zoom Out &amp; Test the Pattern
+            </h3>
+
+            <!-- Zoom Out to N Slider -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <label for="lim-nmax-slider" class="text-sm font-medium text-slate-700">
+                  Zoom Out Horizon (<span class="font-mono-num font-bold text-amber-600">N</span>)
+                </label>
+                <span id="lim-nmax-val" class="px-2.5 py-0.5 rounded-lg bg-amber-50 font-mono-num text-sm font-bold text-amber-700">n = 25</span>
+              </div>
+              <input type="range" id="lim-nmax-slider" min="5" max="60" step="1" value="25" class="w-full math-slider" />
+              <div class="flex justify-between text-[11px] font-mono-num text-slate-400">
+                <span>n = 5</span>
+                <span>n = 30</span>
+                <span>Zoom out to n = 60</span>
+              </div>
+            </div>
+
+            <!-- Case-specific sub-controls -->
+            <div id="lim-subcontrols" class="pt-2 border-t border-slate-100 space-y-3"></div>
+          </div>
+
+          <!-- Live Distance to Target & Verdict Box -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
+            <h3 class="font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="flag" class="w-4 h-4 text-emerald-600"></i>
+              What Happens Forever?
+            </h3>
+            <div id="lim-verdict-box" class="space-y-3 text-sm"></div>
+          </div>
+        </div>
+
+        <!-- Right Visual Canvas -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 id="lim-plot-title" class="font-bold text-slate-900">Dot Trail as n Grows</h3>
+                <p id="lim-plot-subtitle" class="text-xs text-slate-500">
+                  Watch where the dots go as we zoom out toward larger step numbers
+                </p>
+              </div>
+              <div id="lim-legend-strip" class="flex flex-wrap items-center gap-3 text-xs font-medium"></div>
+            </div>
+
+            <div class="w-full h-80 sm:h-[390px] rounded-xl bg-slate-50/70 border border-slate-200 overflow-hidden">
+              <canvas id="lim-canvas" class="w-full h-full block"></canvas>
+            </div>
+          </div>
+
+          <!-- Three Checkpoint Cards -->
+          <div id="lim-sample-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MODULE 4: GRADE 8 CHALLENGE LAB (5 SCAFFOLDED PRACTICE PROBLEMS)
+         ===================================================================== -->
+    <section id="panel-practice" class="module-panel hidden space-y-6">
+      <!-- Friendly Lab Banner -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600">
+            <i data-lucide="award" class="w-3.5 h-3.5"></i> Step 4 · Practice Without Pressure
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">Grade 8 Challenge Lab</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Try 5 real-life &amp; pattern puzzles! Stuck? Click <strong>Need a Hint?</strong> for step-by-step clues anytime.
+          </p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl px-4 py-2 text-right">
+            <div class="text-xs font-semibold text-emerald-700">Challenges Completed</div>
+            <div id="prac-score-badge" class="text-lg font-extrabold font-mono-num text-emerald-900">0 / 5</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Problem Pills -->
+      <div class="flex flex-wrap gap-2" id="prac-selector-bar"></div>
+
+      <!-- Active Challenge Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div class="flex items-center gap-2.5">
+            <span id="prac-category-badge" class="px-3 py-1 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200"></span>
+            <span id="prac-status-badge" class="px-3 py-1 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600">Ready to Try</span>
+          </div>
+          <span id="prac-index-label" class="text-xs font-mono-num font-semibold text-slate-500">Challenge 1 of 5</span>
+        </div>
+
+        <!-- Story / Question Prompt -->
+        <div id="prac-prompt" class="text-base sm:text-lg text-slate-900 font-medium leading-relaxed"></div>
+
+        <!-- Answer Input Area (Numeric or Choice) -->
+        <div id="prac-inputs-container" class="space-y-3"></div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button
+            type="button"
+            id="prac-check-btn"
+            class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold flex items-center gap-2 shadow-xs transition cursor-pointer"
+          >
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>Check My Answer</span>
+          </button>
+
+          <button
+            type="button"
+            id="prac-hint1-btn"
+            class="px-3.5 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-sm font-semibold flex items-center gap-1.5 transition cursor-pointer"
+          >
+            <i data-lucide="lightbulb" class="w-4 h-4 text-amber-600"></i>
+            <span>Need a Hint? (1)</span>
+          </button>
+
+          <button
+            type="button"
+            id="prac-hint2-btn"
+            class="px-3.5 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-sm font-semibold flex items-center gap-1.5 transition cursor-pointer"
+          >
+            <i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i>
+            <span>Need a Hint? (2)</span>
+          </button>
+
+          <button
+            type="button"
+            id="prac-solution-btn"
+            class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-sm font-semibold flex items-center gap-1.5 transition cursor-pointer"
+          >
+            <i data-lucide="book-open" class="w-4 h-4"></i>
+            <span>Show Full Walkthrough</span>
+          </button>
+
+          <div class="ml-auto flex items-center gap-2">
+            <button
+              type="button"
+              id="prac-prev-btn"
+              class="p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 disabled:opacity-40 transition cursor-pointer"
+              aria-label="Previous challenge"
+            >
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <button
+              type="button"
+              id="prac-next-btn"
+              class="p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 disabled:opacity-40 transition cursor-pointer"
+              aria-label="Next challenge"
+            >
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Encouraging Feedback Box -->
+        <div id="prac-feedback" class="hidden rounded-2xl p-4 text-sm border"></div>
+
+        <!-- Progressive Hints Box -->
+        <div id="prac-hints-box" class="hidden rounded-2xl bg-amber-50/80 border border-amber-200 p-4 space-y-2.5 text-sm text-amber-950"></div>
+
+        <!-- Full Walkthrough Box -->
+        <div id="prac-solution-box" class="hidden rounded-2xl bg-emerald-50/60 border border-emerald-200 p-4 sm:p-5 space-y-2.5 text-sm text-slate-800"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Friendly Footer -->
+  <footer class="border-t border-slate-200 bg-white py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Step-by-Step Math · Built for Grade 8 Learners Exploring Pre-Calculus</span>
+      <span class="font-mono-num">Jump Rule: aₙ = a₁ + (n−1)d · Gauss Rectangle: Sₙ = n(a₁ + aₙ)/2</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // =====================================================================
+      // 1. APPLICATION STATE & HELPERS
+      // =====================================================================
+      const state = {
+        activeTab: "sequences",
+        seq: {
+          a1: 2,
+          d: 3,
+          n: 5,
+          hoverIndex: null
+        },
+        ser: {
+          a1: 1,
+          d: 1,
+          n: 6,
+          snapped: true
+        },
+        lim: {
+          caseMode: "arith", // 'arith' | 'const' | 'conv'
+          nMax: 25,
+          arithA1: 3,
+          arithD: 2,
+          showSeriesToo: false,
+          constVal: 5,
+          convPreset: "frac" // 'frac' (n/(n+1) -> 1) | 'ten' (10 + 1/n -> 10)
+        },
+        practice: {
+          currentIdx: 0,
+          hint1Shown: {},
+          hint2Shown: {},
+          walkthroughShown: {},
+          solvedIds: {},
+          draftAnswers: {}
+        }
+      };
+
+      function termAt(a1, d, n) {
+        return a1 + (n - 1) * d;
+      }
+
+      function partialSum(a1, d, n) {
+        return (n * (2 * a1 + (n - 1) * d)) / 2;
+      }
+
+      function formatSigned(val) {
+        if (val >= 0) return `+${val}`;
+        return `${val}`;
+      }
+
+      function formatSignedSpaced(val) {
+        if (val >= 0) return `+ ${val}`;
+        return `− ${Math.abs(val)}`;
+      }
+
+      function renderMathIn(el) {
+        if (!el || typeof renderMathInElement !== "function") return;
+        renderMathInElement(el, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+
+      function renderKatex(el, tex, displayMode = false) {
+        if (!el || typeof katex === "undefined") return;
+        try {
+          katex.render(tex, el, { displayMode, throwOnError: false });
+        } catch (err) {
+          el.textContent = tex;
+        }
+      }
+
+      // =====================================================================
+      // 2. STEPPER / TAB NAVIGATION
+      // =====================================================================
+      function setActiveTab(tabName) {
+        state.activeTab = tabName;
+
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          const isActive = btn.dataset.tab === tabName;
+          const pill = btn.querySelector(".step-pill");
+          if (isActive) {
+            btn.className =
+              "tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-2 transition cursor-pointer bg-indigo-600 text-white shadow-xs";
+            if (pill) {
+              pill.className =
+                "step-pill w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold bg-white text-indigo-700";
+            }
+          } else {
+            btn.className =
+              "tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-2 transition cursor-pointer text-slate-600 hover:bg-slate-100 hover:text-slate-900";
+            if (pill) {
+              pill.className =
+                "step-pill w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold bg-slate-200 text-slate-700";
+            }
+          }
+        });
+
+        document.querySelectorAll(".module-panel").forEach((panel) => {
+          const id = panel.id.replace("panel-", "");
+          panel.classList.toggle("hidden", id !== tabName);
+        });
+
+        requestAnimationFrame(() => {
+          if (tabName === "sequences") drawSequencePlot();
+          if (tabName === "series") drawSeriesBlocks();
+          if (tabName === "limits") drawLimitsPlot();
+          if (tabName === "practice") renderPracticeProblem();
+        });
+      }
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => setActiveTab(btn.dataset.tab));
+      });
+
+      // =====================================================================
+      // 3. MODULE 1: NUMBER PATTERNS & CONSTANT JUMPS (SEQUENCES)
+      // =====================================================================
+      const seqA1Slider = document.getElementById("seq-a1-slider");
+      const seqDSlider = document.getElementById("seq-d-slider");
+      const seqNSlider = document.getElementById("seq-n-slider");
+      const seqCanvas = document.getElementById("seq-canvas");
+      const seqTooltip = document.getElementById("seq-tooltip");
+
+      function updateSequenceModule() {
+        const { a1, d, n } = state.seq;
+        const an = termAt(a1, d, n);
+        const jumps = n - 1;
+        const yIntercept = a1 - d;
+
+        document.getElementById("seq-a1-badge").textContent = String(a1);
+        document.getElementById("seq-d-badge").textContent = formatSigned(d);
+        document.getElementById("seq-n-badge").textContent = `Term ${n}`;
+
+        renderKatex(
+          document.getElementById("seq-formula-display"),
+          `a_n = a_1 + (n - 1)d \\;\\Rightarrow\\; a_{${n}} = ${a1} + (${jumps})(${d}) = ${an}`,
+          false
+        );
+
+        const lineEq = `y = ${d}x ${formatSignedSpaced(yIntercept)}`;
+        document.getElementById("seq-line-bridge").textContent = `Same as line: ${lineEq} (slope m = ${d})`;
+        document.getElementById("seq-ymxb-pill").textContent = `Line: ${lineEq}`;
+
+        document.getElementById("seq-jumps-count-pill").textContent = `${jumps} ${jumps === 1 ? "jump" : "jumps"}`;
+        document.getElementById("seq-target-n-lbl").textContent = String(n);
+        document.getElementById("seq-an-readout").textContent = String(an);
+
+        document.getElementById("seq-jump-sentence").innerHTML = `
+          Start at <strong>Term 1 = ${a1}</strong>. To reach <strong>Term ${n}</strong>, take
+          <strong>${jumps} ${jumps === 1 ? "jump" : "jumps"}</strong> of <strong>${formatSigned(d)}</strong>:
+          <span class="font-mono-num font-semibold text-indigo-700">${a1} + (${jumps} × ${d}) = ${an}</span>.
+        `;
+
+        // Populate Jump Counter Table (1..12)
+        const tbody = document.getElementById("seq-jump-table-body");
+        tbody.innerHTML = "";
+        for (let k = 1; k <= 12; k++) {
+          const val = termAt(a1, d, k);
+          const isTarget = k === n;
+          const tr = document.createElement("tr");
+          tr.className = isTarget
+            ? "bg-amber-50 font-bold text-amber-900 cursor-pointer"
+            : "hover:bg-slate-50 text-slate-700 cursor-pointer";
+          tr.innerHTML = `
+            <td class="py-1.5 px-3">Term ${k} ${isTarget ? "★" : ""}</td>
+            <td class="py-1.5 px-3">${k - 1} ${k - 1 === 1 ? "jump" : "jumps"}</td>
+            <td class="py-1.5 px-3 text-right">${val}</td>
+          `;
+          tr.addEventListener("click", () => {
+            state.seq.n = k;
+            seqNSlider.value = String(k);
+            updateSequenceModule();
+          });
+          tbody.appendChild(tr);
+        }
+
+        // Populate Term Pills (1..12)
+        const strip = document.getElementById("seq-terms-strip");
+        strip.innerHTML = "";
+        for (let k = 1; k <= 12; k++) {
+          const val = termAt(a1, d, k);
+          const isTarget = k === n;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = isTarget
+            ? "px-2.5 py-1.5 rounded-xl text-xs font-mono-num font-bold bg-amber-500 text-white shadow-2xs transition cursor-pointer"
+            : "px-2.5 py-1.5 rounded-xl text-xs font-mono-num bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 transition cursor-pointer";
+          btn.innerHTML = `<span class="opacity-75">#${k}:</span> ${val}`;
+          btn.addEventListener("click", () => {
+            state.seq.n = k;
+            seqNSlider.value = String(k);
+            updateSequenceModule();
+          });
+          strip.appendChild(btn);
+        }
+
+        drawSequencePlot();
+      }
+
+      seqA1Slider.addEventListener("input", () => {
+        state.seq.a1 = Number(seqA1Slider.value);
+        updateSequenceModule();
+      });
+      seqDSlider.addEventListener("input", () => {
+        state.seq.d = Number(seqDSlider.value);
+        updateSequenceModule();
+      });
+      seqNSlider.addEventListener("input", () => {
+        state.seq.n = Number(seqNSlider.value);
+        updateSequenceModule();
+      });
+      document.getElementById("seq-reset-btn").addEventListener("click", () => {
+        state.seq = { a1: 2, d: 3, n: 5, hoverIndex: null };
+        seqA1Slider.value = "2";
+        seqDSlider.value = "3";
+        seqNSlider.value = "5";
+        updateSequenceModule();
+      });
+
+      let seqDots = [];
+
+      function drawSequencePlot() {
+        if (!seqCanvas) return;
+        const rect = seqCanvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        const width = Math.max(240, rect.width);
+        const height = Math.max(220, rect.height);
+
+        seqCanvas.width = Math.round(width * dpr);
+        seqCanvas.height = Math.round(height * dpr);
+
+        const ctx = seqCanvas.getContext("2d");
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, width, height);
+
+        const { a1, d, n } = state.seq;
+        const maxN = 12;
+        const yIntercept = a1 - d;
+
+        const yList = [0, yIntercept];
+        for (let k = 1; k <= maxN; k++) yList.push(termAt(a1, d, k));
+        let minY = Math.min(...yList);
+        let maxY = Math.max(...yList);
+        if (minY === maxY) {
+          minY -= 4;
+          maxY += 4;
+        }
+        const padY = (maxY - minY) * 0.16;
+        minY -= padY;
+        maxY += padY;
+
+        const margin = { top: 28, right: 24, bottom: 44, left: 48 };
+        const plotW = Math.max(60, width - margin.left - margin.right);
+        const plotH = Math.max(60, height - margin.top - margin.bottom);
+
+        const xMin = -0.4;
+        const xMax = maxN + 0.6;
+        const toX = (x) => margin.left + ((x - xMin) / (xMax - xMin)) * plotW;
+        const toY = (y) => margin.top + plotH - ((y - minY) / (maxY - minY)) * plotH;
+
+        // Light grid
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 1;
+        for (let k = 0; k <= maxN; k++) {
+          const gx = toX(k);
+          ctx.beginPath();
+          ctx.moveTo(gx, margin.top);
+          ctx.lineTo(gx, margin.top + plotH);
+          ctx.stroke();
+        }
+        for (let t = 0; t <= 5; t++) {
+          const val = minY + (t / 5) * (maxY - minY);
+          const gy = toY(val);
+          ctx.beginPath();
+          ctx.moveTo(margin.left, gy);
+          ctx.lineTo(margin.left + plotW, gy);
+          ctx.stroke();
+
+          ctx.fillStyle = "#64748b";
+          ctx.font = "11px 'JetBrains Mono', monospace";
+          ctx.textAlign = "right";
+          ctx.textBaseline = "middle";
+          ctx.fillText(Math.round(val), margin.left - 8, gy);
+        }
+
+        // Axes (x=0 and y=0)
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 1.6;
+        const zeroX = toX(0);
+        if (zeroX >= margin.left && zeroX <= margin.left + plotW) {
+          ctx.beginPath();
+          ctx.moveTo(zeroX, margin.top);
+          ctx.lineTo(zeroX, margin.top + plotH);
+          ctx.stroke();
+        }
+        const zeroY = toY(0);
+        if (zeroY >= margin.top && zeroY <= margin.top + plotH) {
+          ctx.beginPath();
+          ctx.moveTo(margin.left, zeroY);
+          ctx.lineTo(margin.left + plotW, zeroY);
+          ctx.stroke();
+        }
+
+        // X-axis step labels
+        ctx.fillStyle = "#475569";
+        ctx.font = "11px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        for (let k = 1; k <= maxN; k++) {
+          ctx.fillText(String(k), toX(k), margin.top + plotH + 8);
+        }
+        ctx.fillText("Step n", margin.left + plotW / 2, margin.top + plotH + 25);
+
+        // Dashed Grade 8 Algebra Line y = mx + b behind dots
+        ctx.save();
+        ctx.setLineDash([7, 5]);
+        ctx.strokeStyle = "#10b981";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(toX(0), toY(yIntercept));
+        ctx.lineTo(toX(maxN), toY(termAt(a1, d, maxN)));
+        ctx.stroke();
+        ctx.restore();
+
+        // Dotted jump arrows between consecutive terms up to target n (or across pattern)
+        for (let k = 1; k < maxN; k++) {
+          const x1 = toX(k);
+          const y1 = toY(termAt(a1, d, k));
+          const x2 = toX(k + 1);
+          const y2 = toY(termAt(a1, d, k + 1));
+          const isActiveJump = k < n;
+
+          ctx.save();
+          ctx.setLineDash([3, 3]);
+          ctx.strokeStyle = isActiveJump ? "#f59e0b" : "#94a3b8";
+          ctx.lineWidth = isActiveJump ? 2 : 1.2;
+
+          // Staircase elbow: horizontal step (+1), then vertical jump (+d)
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+          ctx.restore();
+
+          // Small arrowhead on vertical jump if |d| > 0
+          if (Math.abs(y2 - y1) > 8) {
+            const dir = y2 < y1 ? -1 : 1;
+            ctx.fillStyle = isActiveJump ? "#f59e0b" : "#94a3b8";
+            ctx.beginPath();
+            ctx.moveTo(x2, y2);
+            ctx.lineTo(x2 - 4, y2 - dir * 6);
+            ctx.lineTo(x2 + 4, y2 - dir * 6);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          // Label "+d" on active jumps if space permits
+          if (isActiveJump && k <= 6 && Math.abs(y2 - y1) > 14) {
+            ctx.fillStyle = "#b45309";
+            ctx.font = "bold 10px 'JetBrains Mono', monospace";
+            ctx.textAlign = "left";
+            ctx.textBaseline = "middle";
+            ctx.fillText(formatSigned(d), x2 + 4, (y1 + y2) / 2);
+          }
+        }
+
+        // y-intercept b = a1 - d dot on y-axis
+        const bX = toX(0);
+        const bY = toY(yIntercept);
+        ctx.beginPath();
+        ctx.arc(bX, bY, 5, 0, Math.PI * 2);
+        ctx.fillStyle = "#10b981";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#ffffff";
+        ctx.stroke();
+
+        // Sequence Dots
+        seqDots = [];
+        for (let k = 1; k <= maxN; k++) {
+          const val = termAt(a1, d, k);
+          const px = toX(k);
+          const py = toY(val);
+          const isTarget = k === n;
+          const isHover = state.seq.hoverIndex === k;
+
+          seqDots.push({ k, val, px, py });
+
+          if (isTarget) {
+            // Soft halo around selected term
+            ctx.beginPath();
+            ctx.arc(px, py, 12, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(245, 158, 11, 0.22)";
+            ctx.fill();
+          }
+
+          ctx.beginPath();
+          ctx.arc(px, py, isTarget ? 7.5 : isHover ? 6.5 : 5, 0, Math.PI * 2);
+          ctx.fillStyle = isTarget ? "#f59e0b" : "#4f46e5";
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = "#ffffff";
+          ctx.stroke();
+
+          if (isTarget) {
+            ctx.fillStyle = "#92400e";
+            ctx.font = "bold 11px 'JetBrains Mono', monospace";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "bottom";
+            ctx.fillText(`a_${k}=${val}`, px, Math.max(margin.top + 14, py - 12));
+          }
+        }
+
+        ctx.restore();
+      }
+
+      seqCanvas.addEventListener("mousemove", (e) => {
+        const rect = seqCanvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+
+        let hit = null;
+        let bestDist = 18;
+        for (const d of seqDots) {
+          const dist = Math.hypot(mx - d.px, my - d.py);
+          if (dist < bestDist) {
+            bestDist = dist;
+            hit = d;
+          }
+        }
+
+        if (hit) {
+          state.seq.hoverIndex = hit.k;
+          seqTooltip.classList.remove("hidden");
+          seqTooltip.textContent = `Term ${hit.k}: a_${hit.k} = ${hit.val} (${hit.k - 1} jumps)`;
+          seqTooltip.style.left = `${Math.min(rect.width - 180, Math.max(8, hit.px + 10))}px`;
+          seqTooltip.style.top = `${Math.max(8, hit.py - 30)}px`;
+        } else {
+          state.seq.hoverIndex = null;
+          seqTooltip.classList.add("hidden");
+        }
+        drawSequencePlot();
+      });
+
+      seqCanvas.addEventListener("mouseleave", () => {
+        state.seq.hoverIndex = null;
+        seqTooltip.classList.add("hidden");
+        drawSequencePlot();
+      });
+
+      seqCanvas.addEventListener("click", (e) => {
+        const rect = seqCanvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        for (const d of seqDots) {
+          if (Math.hypot(mx - d.px, my - d.py) < 18) {
+            state.seq.n = d.k;
+            seqNSlider.value = String(d.k);
+            updateSequenceModule();
+            break;
+          }
+        }
+      });
+
+      // =====================================================================
+      // 4. MODULE 2: ADDING UP THE STAIRS (GAUSS'S BLOCK PAIRING VISUALIZER)
+      // =====================================================================
+      const serA1Slider = document.getElementById("ser-a1-slider");
+      const serDSlider = document.getElementById("ser-d-slider");
+      const serNSlider = document.getElementById("ser-n-slider");
+      const serSnapBtn = document.getElementById("ser-snap-btn");
+      const serSplitBtn = document.getElementById("ser-split-btn");
+      const serCanvas = document.getElementById("ser-canvas");
+
+      function updateSeriesModule() {
+        const { a1, d, n, snapped } = state.ser;
+        const an = termAt(a1, d, n);
+        const sn = partialSum(a1, d, n);
+        const pairHeight = a1 + an;
+
+        document.getElementById("ser-a1-badge").textContent = String(a1);
+        document.getElementById("ser-d-badge").textContent = formatSigned(d);
+        document.getElementById("ser-n-badge").textContent = `${n} columns`;
+
+        renderKatex(
+          document.getElementById("ser-formula-display"),
+          `S_{${n}} = \\frac{${n} \\times (${a1} + ${an})}{2} = \\frac{${n} \\times ${pairHeight}}{2} = ${sn}`,
+          false
+        );
+
+        document.getElementById("ser-sn-readout").textContent = String(sn);
+        document.getElementById("ser-pair-readout").textContent = String(pairHeight);
+
+        // Toggle button appearance
+        if (snapped) {
+          serSnapBtn.className =
+            "px-3 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer bg-indigo-600 text-white shadow-xs";
+          serSplitBtn.className =
+            "px-3 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200";
+          document.getElementById("ser-canvas-subtitle").textContent =
+            `Snapped together! Every column is ${a1} + ${an} = ${pairHeight} blocks tall, forming a ${n} × ${pairHeight} rectangle.`;
+        } else {
+          serSnapBtn.className =
+            "px-3 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200";
+          serSplitBtn.className =
+            "px-3 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer bg-amber-500 text-white shadow-xs";
+          document.getElementById("ser-canvas-subtitle").textContent =
+            "Split apart! Notice how the gold upside-down staircase has the exact same number of blocks as the blue staircase.";
+        }
+
+        document.getElementById("ser-step-calc").innerHTML = `
+          <div class="font-bold text-slate-900 mb-1">Why Half the Rectangle Works:</div>
+          <ol class="list-decimal list-inside space-y-1 text-xs sm:text-sm text-slate-700">
+            <li>First column = <strong>${a1}</strong> blocks; Last column = <strong>${an}</strong> blocks.</li>
+            <li>Every pair (first + last) stacks to <strong>${a1} + ${an} = ${pairHeight}</strong> blocks high!</li>
+            <li>Full rectangle = <strong>${n} × ${pairHeight} = ${n * pairHeight}</strong> total blocks (blue + gold).</li>
+            <li class="text-indigo-700 font-bold">Blue blocks alone = ${n * pairHeight} ÷ 2 = ${sn} blocks!</li>
+          </ol>
+        `;
+
+        const terms = [];
+        for (let k = 1; k <= n; k++) terms.push(termAt(a1, d, k));
+        document.getElementById("ser-terms-list").textContent = `${terms.join(" + ")} = ${sn}`;
+
+        // Running sums S_1 .. S_n
+        const grid = document.getElementById("ser-partial-grid");
+        grid.innerHTML = "";
+        for (let k = 1; k <= n; k++) {
+          const sk = partialSum(a1, d, k);
+          const isFinal = k === n;
+          const card = document.createElement("div");
+          card.className = isFinal
+            ? "rounded-xl p-2.5 bg-indigo-600 text-white shadow-2xs"
+            : "rounded-xl p-2.5 bg-slate-50 border border-slate-200 text-slate-800";
+          card.innerHTML = `
+            <div class="text-[11px] font-mono-num ${isFinal ? "text-indigo-100" : "text-slate-500"}">First ${k} ${k === 1 ? "col" : "cols"} (S<sub>${k}</sub>)</div>
+            <div class="text-base font-extrabold font-mono-num mt-0.5">${sk} blocks</div>
+          `;
+          grid.appendChild(card);
+        }
+
+        drawSeriesBlocks();
+      }
+
+      serA1Slider.addEventListener("input", () => {
+        state.ser.a1 = Number(serA1Slider.value);
+        updateSeriesModule();
+      });
+      serDSlider.addEventListener("input", () => {
+        state.ser.d = Number(serDSlider.value);
+        updateSeriesModule();
+      });
+      serNSlider.addEventListener("input", () => {
+        state.ser.n = Number(serNSlider.value);
+        updateSeriesModule();
+      });
+      serSnapBtn.addEventListener("click", () => {
+        state.ser.snapped = true;
+        updateSeriesModule();
+      });
+      serSplitBtn.addEventListener("click", () => {
+        state.ser.snapped = false;
+        updateSeriesModule();
+      });
+      document.getElementById("ser-reset-btn").addEventListener("click", () => {
+        state.ser = { a1: 1, d: 1, n: 6, snapped: true };
+        serA1Slider.value = "1";
+        serDSlider.value = "1";
+        serNSlider.value = "6";
+        updateSeriesModule();
+      });
+
+      function drawSeriesBlocks() {
+        if (!serCanvas) return;
+        const rect = serCanvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        const width = Math.max(240, rect.width);
+        const height = Math.max(220, rect.height);
+
+        serCanvas.width = Math.round(width * dpr);
+        serCanvas.height = Math.round(height * dpr);
+
+        const ctx = serCanvas.getContext("2d");
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, width, height);
+
+        const { a1, d, n, snapped } = state.ser;
+        const terms = [];
+        for (let k = 1; k <= n; k++) terms.push(termAt(a1, d, k));
+        const revTerms = [...terms].reverse();
+        const pairHeight = a1 + terms[n - 1];
+
+        const margin = { top: 32, right: 28, bottom: 44, left: 54 };
+        const plotW = Math.max(80, width - margin.left - margin.right);
+        const plotH = Math.max(80, height - margin.top - margin.bottom);
+
+        // When split apart, leave a visible vertical gap between blue and gold stairs
+        const gapUnits = snapped ? 0 : Math.max(2, Math.ceil(pairHeight * 0.25));
+        const totalUnitsY = pairHeight + gapUnits;
+
+        const blockW = Math.min(48, (plotW / n) * 0.82);
+        const colStepX = plotW / n;
+        const blockH = Math.min(28, plotH / totalUnitsY);
+        const baseY = margin.top + plotH;
+
+        // Draw dashed rectangle outline when snapped
+        if (snapped) {
+          const rectLeft = margin.left + (colStepX - blockW) / 2;
+          const rectWidth = (n - 1) * colStepX + blockW;
+          const rectHeight = pairHeight * blockH;
+
+          ctx.save();
+          ctx.strokeStyle = "#059669";
+          ctx.lineWidth = 2;
+          ctx.setLineDash([6, 4]);
+          ctx.strokeRect(rectLeft - 4, baseY - rectHeight - 4, rectWidth + 8, rectHeight + 8);
+          ctx.restore();
+
+          // Height bracket label on left
+          ctx.fillStyle = "#047857";
+          ctx.font = "bold 11px 'JetBrains Mono', monospace";
+          ctx.textAlign = "right";
+          ctx.textBaseline = "middle";
+          ctx.fillText(`H=${pairHeight}`, rectLeft - 10, baseY - rectHeight / 2);
+        }
+
+        // Draw individual unit blocks for each column
+        for (let i = 0; i < n; i++) {
+          const colCenterX = margin.left + (i + 0.5) * colStepX;
+          const bx = colCenterX - blockW / 2;
+
+          // 1. Blue blocks (original term terms[i]) stacked from bottom up
+          const blueCount = terms[i];
+          for (let b = 0; b < blueCount; b++) {
+            const by = baseY - (b + 1) * blockH;
+            ctx.fillStyle = "#4f46e5";
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.roundRect(bx + 1, by + 1, blockW - 2, blockH - 2, 4);
+            ctx.fill();
+            ctx.stroke();
+          }
+
+          // 2. Gold blocks (reversed twin revTerms[i]) stacked above blue (either snapped or floating)
+          const goldCount = revTerms[i];
+          const goldBaseY = snapped
+            ? baseY - blueCount * blockH
+            : baseY - (blueCount + gapUnits) * blockH;
+
+          for (let g = 0; g < goldCount; g++) {
+            const gy = goldBaseY - (g + 1) * blockH;
+            ctx.fillStyle = "#f59e0b";
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.roundRect(bx + 1, gy + 1, blockW - 2, blockH - 2, 4);
+            ctx.fill();
+            ctx.stroke();
+          }
+
+          // Column count label at bottom
+          ctx.fillStyle = "#334155";
+          ctx.font = "bold 11px 'JetBrains Mono', monospace";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "top";
+          ctx.fillText(`${terms[i]}`, colCenterX, baseY + 6);
+
+          ctx.fillStyle = "#64748b";
+          ctx.font = "10px 'JetBrains Mono', monospace";
+          ctx.fillText(`#${i + 1}`, colCenterX, baseY + 21);
+        }
+
+        // Base ground line
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(margin.left, baseY);
+        ctx.lineTo(margin.left + plotW, baseY);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      // =====================================================================
+      // 5. MODULE 3: THINKING ABOUT INFINITY ("WHAT HAPPENS FOREVER?")
+      // =====================================================================
+      const limNMaxSlider = document.getElementById("lim-nmax-slider");
+      const limCanvas = document.getElementById("lim-canvas");
+
+      document.querySelectorAll(".lim-case-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          state.lim.caseMode = card.dataset.limCase;
+          updateLimitsModule();
+        });
+      });
+
+      limNMaxSlider.addEventListener("input", () => {
+        state.lim.nMax = Number(limNMaxSlider.value);
+        updateLimitsModule();
+      });
+
+      function evalLimitCase(n) {
+        const { caseMode, arithA1, arithD, constVal, convPreset } = state.lim;
+        if (caseMode === "arith") {
+          return termAt(arithA1, arithD, n);
+        }
+        if (caseMode === "const") {
+          return constVal;
+        }
+        // conv
+        if (convPreset === "frac") {
+          return n / (n + 1);
+        }
+        return 10 + 1 / n;
+      }
+
+      function getTargetWall() {
+        const { caseMode, arithD, constVal, convPreset } = state.lim;
+        if (caseMode === "arith") {
+          return arithD === 0 ? state.lim.arithA1 : null;
+        }
+        if (caseMode === "const") {
+          return constVal;
+        }
+        return convPreset === "frac" ? 1 : 10;
+      }
+
+      function updateLimitsModule() {
+        const { caseMode, nMax } = state.lim;
+        document.getElementById("lim-nmax-val").textContent = `n = ${nMax}`;
+
+        renderKatex(
+          document.getElementById("lim-formula-display"),
+          `\\lim_{n \\to \\infty} a_n`,
+          false
+        );
+
+        // Highlight active case card
+        document.querySelectorAll(".lim-case-card").forEach((card) => {
+          const active = card.dataset.limCase === caseMode;
+          card.className = active
+            ? "lim-case-card text-left p-4 rounded-2xl border-2 border-indigo-600 bg-indigo-50/40 shadow-xs transition cursor-pointer"
+            : "lim-case-card text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 transition cursor-pointer";
+        });
+
+        // Build case-specific sub-controls
+        const subBox = document.getElementById("lim-subcontrols");
+        if (caseMode === "arith") {
+          subBox.innerHTML = `
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs font-semibold text-slate-700">
+                <span>Step Jump (<span class="font-mono-num text-indigo-600">d</span>)</span>
+                <span class="font-mono-num font-bold text-indigo-700">${formatSigned(state.lim.arithD)}</span>
+              </div>
+              <input type="range" id="lim-arith-d" min="-4" max="4" step="1" value="${state.lim.arithD}" class="w-full math-slider" />
+            </div>
+            <label class="flex items-center justify-between gap-2 pt-1 cursor-pointer select-none">
+              <span class="text-xs font-medium text-slate-700">Also show running sum <span class="font-mono-num font-bold text-amber-600">Sₙ</span> (grows even faster!)</span>
+              <input type="checkbox" id="lim-series-chk" ${state.lim.showSeriesToo ? "checked" : ""} class="w-4 h-4 accent-amber-500 rounded cursor-pointer" />
+            </label>
+          `;
+          document.getElementById("lim-arith-d").addEventListener("input", (e) => {
+            state.lim.arithD = Number(e.target.value);
+            updateLimitsModule();
+          });
+          document.getElementById("lim-series-chk").addEventListener("change", (e) => {
+            state.lim.showSeriesToo = e.target.checked;
+            updateLimitsModule();
+          });
+        } else if (caseMode === "const") {
+          subBox.innerHTML = `
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs font-semibold text-slate-700">
+                <span>Constant Number (<span class="font-mono-num text-teal-700">c</span>)</span>
+                <span class="font-mono-num font-bold text-teal-700">${state.lim.constVal}</span>
+              </div>
+              <input type="range" id="lim-const-val" min="-5" max="12" step="1" value="${state.lim.constVal}" class="w-full math-slider" />
+            </div>
+          `;
+          document.getElementById("lim-const-val").addEventListener("input", (e) => {
+            state.lim.constVal = Number(e.target.value);
+            updateLimitsModule();
+          });
+        } else {
+          subBox.innerHTML = `
+            <div class="text-xs font-semibold text-slate-600">Choose a Target-Wall Pattern:</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="lim-conv-frac" class="px-2.5 py-2 rounded-xl text-xs font-mono-num font-bold border transition cursor-pointer ${
+                state.lim.convPreset === "frac"
+                  ? "bg-emerald-600 text-white border-emerald-600"
+                  : "bg-slate-50 text-slate-700 border-slate-200"
+              }">
+                n/(n+1) → Wall 1
+              </button>
+              <button type="button" id="lim-conv-ten" class="px-2.5 py-2 rounded-xl text-xs font-mono-num font-bold border transition cursor-pointer ${
+                state.lim.convPreset === "ten"
+                  ? "bg-emerald-600 text-white border-emerald-600"
+                  : "bg-slate-50 text-slate-700 border-slate-200"
+              }">
+                10 + 1/n → Wall 10
+              </button>
+            </div>
+          `;
+          document.getElementById("lim-conv-frac").addEventListener("click", () => {
+            state.lim.convPreset = "frac";
+            updateLimitsModule();
+          });
+          document.getElementById("lim-conv-ten").addEventListener("click", () => {
+            state.lim.convPreset = "ten";
+            updateLimitsModule();
+          });
+        }
+
+        // Build Verdict & Distance to Target readout
+        const verdictBox = document.getElementById("lim-verdict-box");
+        const target = getTargetWall();
+        const valAtN = evalLimitCase(nMax);
+
+        if (target === null) {
+          const dirWord = state.lim.arithD > 0 ? "upward forever (+∞)" : "downward forever (−∞)";
+          verdictBox.innerHTML = `
+            <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 space-y-1.5">
+              <div class="text-xs font-bold uppercase text-rose-800">No Target Wall (Diverges!)</div>
+              <p class="text-slate-800 text-xs sm:text-sm leading-relaxed">
+                Because we add <strong>${formatSigned(state.lim.arithD)}</strong> every single step, the dots keep marching <strong>${dirWord}</strong>. There is <strong>no finite limit</strong>!
+              </p>
+              <div class="font-mono-num text-xs font-bold text-rose-900 pt-1">
+                At n = ${nMax}: a_${nMax} = ${valAtN} (and still running away!)
+              </div>
+            </div>
+          `;
+        } else {
+          const dist = Math.abs(target - valAtN);
+          verdictBox.innerHTML = `
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1.5">
+              <div class="text-xs font-bold uppercase text-emerald-800">Target Wall Reached (Limit = ${target})</div>
+              <p class="text-slate-800 text-xs sm:text-sm leading-relaxed">
+                As <span class="font-mono-num">n</span> grows, the dots hug closer and closer to the glowing green Target Wall at <strong>${target}</strong>!
+              </p>
+              <div class="font-mono-num text-xs font-bold text-emerald-900 pt-1">
+                Distance to Target Wall at n = ${nMax}: ${dist === 0 ? "0 (right on target!)" : dist.toFixed(4)}
+              </div>
+            </div>
+          `;
+        }
+
+        // Legend & Checkpoints
+        const legendStrip = document.getElementById("lim-legend-strip");
+        legendStrip.innerHTML = `
+          <span class="inline-flex items-center gap-1.5 text-slate-700">
+            <span class="w-3 h-3 rounded-full bg-indigo-600 inline-block"></span> Terms (aₙ)
+          </span>
+          ${
+            caseMode === "arith" && state.lim.showSeriesToo
+              ? `<span class="inline-flex items-center gap-1.5 text-amber-700"><span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span> Running Sum (Sₙ)</span>`
+              : ""
+          }
+          ${
+            target !== null
+              ? `<span class="inline-flex items-center gap-1.5 text-emerald-700"><span class="w-4 border-t-2 border-dashed border-emerald-600 inline-block"></span> Target Wall (${target})</span>`
+              : ""
+          }
+        `;
+
+        const checkpoints = [1, Math.max(2, Math.round(nMax / 2)), nMax];
+        const sampleCards = document.getElementById("lim-sample-cards");
+        sampleCards.innerHTML = "";
+        checkpoints.forEach((k) => {
+          const v = evalLimitCase(k);
+          const vDisplay = Number.isInteger(v) ? String(v) : v.toFixed(4);
+          const gapDisplay = target !== null ? Math.abs(target - v).toFixed(4) : "No wall";
+          const card = document.createElement("div");
+          card.className = "bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs space-y-1";
+          card.innerHTML = `
+            <div class="text-xs font-bold uppercase text-slate-500">At Step n = ${k}</div>
+            <div class="text-base font-extrabold font-mono-num text-indigo-700">Value = ${vDisplay}</div>
+            <div class="text-xs font-mono-num ${target !== null ? "text-emerald-700" : "text-rose-600"}">
+              ${target !== null ? `Gap to wall: ${gapDisplay}` : "Keeps moving forever!"}
+            </div>
+          `;
+          sampleCards.appendChild(card);
+        });
+
+        drawLimitsPlot();
+      }
+
+      function drawLimitsPlot() {
+        if (!limCanvas) return;
+        const rect = limCanvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        const width = Math.max(240, rect.width);
+        const height = Math.max(220, rect.height);
+
+        limCanvas.width = Math.round(width * dpr);
+        limCanvas.height = Math.round(height * dpr);
+
+        const ctx = limCanvas.getContext("2d");
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, width, height);
+
+        const { caseMode, nMax, arithA1, arithD, showSeriesToo } = state.lim;
+        const target = getTargetWall();
+
+        const yVals = [];
+        for (let k = 1; k <= nMax; k++) {
+          yVals.push(evalLimitCase(k));
+          if (caseMode === "arith" && showSeriesToo) {
+            yVals.push(partialSum(arithA1, arithD, k));
+          }
+        }
+        if (target !== null) yVals.push(target);
+
+        let minY = Math.min(...yVals);
+        let maxY = Math.max(...yVals);
+        if (minY === maxY) {
+          minY -= 2;
+          maxY += 2;
+        }
+        const pad = (maxY - minY) * 0.16;
+        minY -= pad;
+        maxY += pad;
+
+        const margin = { top: 26, right: 26, bottom: 40, left: 54 };
+        const plotW = Math.max(60, width - margin.left - margin.right);
+        const plotH = Math.max(60, height - margin.top - margin.bottom);
+
+        const toX = (k) => margin.left + ((k - 1) / Math.max(1, nMax - 1)) * plotW;
+        const toY = (y) => margin.top + plotH - ((y - minY) / (maxY - minY)) * plotH;
+
+        // Gridlines & Y labels
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 1;
+        for (let t = 0; t <= 4; t++) {
+          const val = minY + (t / 4) * (maxY - minY);
+          const gy = toY(val);
+          ctx.beginPath();
+          ctx.moveTo(margin.left, gy);
+          ctx.lineTo(margin.left + plotW, gy);
+          ctx.stroke();
+
+          ctx.fillStyle = "#64748b";
+          ctx.font = "11px 'JetBrains Mono', monospace";
+          ctx.textAlign = "right";
+          ctx.textBaseline = "middle";
+          const label = Math.abs(maxY - minY) < 2 ? val.toFixed(2) : Math.round(val);
+          ctx.fillText(String(label), margin.left - 8, gy);
+        }
+
+        // X-axis step labels
+        ctx.fillStyle = "#475569";
+        ctx.font = "11px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        const step = Math.max(1, Math.floor(nMax / 5));
+        for (let k = 1; k <= nMax; k += step) {
+          ctx.fillText(String(k), toX(k), margin.top + plotH + 8);
+        }
+        ctx.fillText(`n=${nMax}`, toX(nMax), margin.top + plotH + 8);
+
+        // Glowing Target Wall line if a finite limit exists
+        if (target !== null) {
+          const wy = toY(target);
+          ctx.save();
+          ctx.strokeStyle = "rgba(16, 185, 129, 0.25)";
+          ctx.lineWidth = 8;
+          ctx.beginPath();
+          ctx.moveTo(margin.left, wy);
+          ctx.lineTo(margin.left + plotW, wy);
+          ctx.stroke();
+
+          ctx.setLineDash([7, 5]);
+          ctx.strokeStyle = "#059669";
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(margin.left, wy);
+          ctx.lineTo(margin.left + plotW, wy);
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.fillStyle = "#047857";
+          ctx.font = "bold 11px 'JetBrains Mono', monospace";
+          ctx.textAlign = "left";
+          ctx.textBaseline = "bottom";
+          ctx.fillText(`TARGET WALL = ${target}`, margin.left + 8, wy - 6);
+        }
+
+        // Optional S_n curve in arithmetic mode
+        if (caseMode === "arith" && showSeriesToo) {
+          ctx.save();
+          ctx.strokeStyle = "#f59e0b";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          for (let k = 1; k <= nMax; k++) {
+            const px = toX(k);
+            const py = toY(partialSum(arithA1, arithD, k));
+            if (k === 1) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+          for (let k = 1; k <= nMax; k++) {
+            ctx.beginPath();
+            ctx.arc(toX(k), toY(partialSum(arithA1, arithD, k)), nMax > 35 ? 2 : 3.2, 0, Math.PI * 2);
+            ctx.fillStyle = "#f59e0b";
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        // Main sequence trail
+        ctx.save();
+        ctx.strokeStyle = "#4f46e5";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let k = 1; k <= nMax; k++) {
+          const px = toX(k);
+          const py = toY(evalLimitCase(k));
+          if (k === 1) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        for (let k = 1; k <= nMax; k++) {
+          const px = toX(k);
+          const py = toY(evalLimitCase(k));
+          ctx.beginPath();
+          ctx.arc(px, py, nMax > 35 ? 2.5 : 4, 0, Math.PI * 2);
+          ctx.fillStyle = k === nMax ? "#f59e0b" : "#4f46e5";
+          ctx.fill();
+        }
+        ctx.restore();
+
+        ctx.restore();
+      }
+
+      // =====================================================================
+      // 6. MODULE 4: GRADE 8 CHALLENGE LAB (5 VERIFIED PROBLEMS)
+      // =====================================================================
+      const GRADE8_CHALLENGES = [
+        {
+          id: "g8-allowance",
+          category: "Challenge 1 · Weekly Allowance",
+          type: "numeric",
+          prompt:
+            "Maya starts her savings jar with $a_1 = \\$12$ in Week 1. Every week after that, she adds a constant jump of $d = \\$4$. How much money does she put into the jar in **Week 10** ($a_{10}$)?",
+          label: "Week 10 deposit ($):",
+          expected: 48,
+          tolerance: 0.01,
+          hint1:
+            "Remember the Jump Rule: to get from Week 1 to Week 10, you take $10 - 1 = 9$ jumps (not 10!).",
+          hint2:
+            "Start with $12 and add 9 jumps of $4: $a_{10} = 12 + (9 \\times 4)$.",
+          walkthrough: [
+            "Identify the starting number $a_1 = 12$, the jump $d = 4$, and the target week $n = 10$.",
+            "Count the jumps from Week 1 to Week 10: $n - 1 = 10 - 1 = 9$ jumps.",
+            "Multiply and add: $12 + (9 \\times 4) = 12 + 36 = \\mathbf{\\$48}$."
+          ]
+        },
+        {
+          id: "g8-theater",
+          category: "Challenge 2 · Theater Seating",
+          type: "numeric",
+          prompt:
+            "A school auditorium has $a_1 = 20$ seats in Row 1, $23$ seats in Row 2, $26$ seats in Row 3, and keeps adding $d = 3$ seats each row. How many seats are in **Row 15** ($a_{15}$)?",
+          label: "Seats in Row 15:",
+          expected: 62,
+          tolerance: 0.01,
+          hint1:
+            "Find how many rows after Row 1 you need to step: $15 - 1 = 14$ jumps of $+3$ seats.",
+          hint2:
+            "Calculate $a_{15} = 20 + (14 \\times 3)$.",
+          walkthrough: [
+            "Start at Row 1 with $a_1 = 20$ seats and a jump of $d = 3$ seats per row.",
+            "From Row 1 to Row 15 is $15 - 1 = 14$ steps.",
+            "Total seats in Row 15: $20 + (14 \\times 3) = 20 + 42 = \\mathbf{62}$ seats."
+          ]
+        },
+        {
+          id: "g8-gauss",
+          category: "Challenge 3 · Gauss's Rectangle Trick",
+          type: "numeric",
+          prompt:
+            "Use Gauss's pairing trick to add all whole numbers from $1$ to $20$: $$S_{20} = 1 + 2 + 3 + \\dots + 20$$ What is the total sum?",
+          label: "Sum (1 + 2 + … + 20) =",
+          expected: 210,
+          tolerance: 0.01,
+          hint1:
+            "Pair the smallest and largest numbers: $1 + 20 = 21$. Every pair in the 20-column rectangle is $21$ blocks tall!",
+          hint2:
+            "Multiply width $\\times$ height ($20 \\times 21 = 420$), then divide by $2$ because you only want half the rectangle.",
+          walkthrough: [
+            "First number $a_1 = 1$, last number $a_{20} = 20$, and there are $n = 20$ numbers.",
+            "Pair height: $a_1 + a_{20} = 1 + 20 = 21$.",
+            "Half the rectangle area: $S_{20} = \\frac{20 \\times 21}{2} = \\frac{420}{2} = \\mathbf{210}$."
+          ]
+        },
+        {
+          id: "g8-missing-jump",
+          category: "Challenge 4 · Finding the Missing Jump",
+          type: "numeric",
+          prompt:
+            "An arithmetic pattern starts at $a_1 = 7$, and after $4$ equal jumps it lands on **Term 5** $= 27$. What is the size of each constant jump ($d$)?",
+          label: "Constant jump d =",
+          expected: 5,
+          tolerance: 0.01,
+          hint1:
+            "How far did the number climb in total from Term 1 ($7$) to Term 5 ($27$)? Subtract $27 - 7 = 20$.",
+          hint2:
+            "That total climb of $20$ happened across $5 - 1 = 4$ equal jumps. Divide $20 \\div 4$!",
+          walkthrough: [
+            "Total change from Term 1 to Term 5 is $27 - 7 = 20$.",
+            "Number of jumps between Term 1 and Term 5 is $5 - 1 = 4$ jumps.",
+            "Divide equally across the 4 jumps: $d = \\frac{20}{4} = \\mathbf{5}$ (check: $7, 12, 17, 22, 27$)."
+          ]
+        },
+        {
+          id: "g8-infinity",
+          category: "Challenge 5 · Thinking About Infinity",
+          type: "choice",
+          prompt:
+            "Look at the arithmetic sequence $a_n = 100 - 3(n - 1)$, which starts $100, 97, 94, 91, \\dots$ If we keep going forever as $n \\to \\infty$, what happens?",
+          choices: [
+            { value: "stop0", label: "It stops at a Target Wall of 0 and stays there." },
+            { value: "negInf", label: "It keeps dropping past 0 forever toward −∞ (no finite limit)." },
+            { value: "posInf", label: "It turns around and climbs toward +∞." }
+          ],
+          expected: "negInf",
+          hint1:
+            "Every single step subtracts $3$ ($d = -3$). Does an arithmetic sequence ever hit a brake pedal at $0$?",
+          hint2:
+            "After $34$ jumps ($n = 35$), $100 - 3(34) = -2$, and it keeps subtracting $3$ forever without stopping!",
+          walkthrough: [
+            "The common jump is $d = -3$, so every step subtracts $3$ forever.",
+            "Once it passes $0$, it continues into negative numbers ($-2, -5, -8, \\dots$) without bound.",
+            "Therefore, $\\lim_{n \\to \\infty} a_n = -\\infty$: it **keeps dropping past 0 forever toward −∞**!"
+          ]
+        }
+      ];
+
+      function renderPracticeProblem() {
+        const { currentIdx, solvedIds, hint1Shown, hint2Shown, walkthroughShown, draftAnswers } = state.practice;
+        const prob = GRADE8_CHALLENGES[currentIdx];
+        const totalSolved = Object.keys(solvedIds).length;
+
+        document.getElementById("prac-score-badge").textContent = `${totalSolved} / ${GRADE8_CHALLENGES.length}`;
+        document.getElementById("prac-index-label").textContent = `Challenge ${currentIdx + 1} of ${GRADE8_CHALLENGES.length}`;
+
+        // Selector Pills
+        const selectorBar = document.getElementById("prac-selector-bar");
+        selectorBar.innerHTML = "";
+        GRADE8_CHALLENGES.forEach((p, idx) => {
+          const isCurrent = idx === currentIdx;
+          const isSolved = Boolean(solvedIds[p.id]);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = isCurrent
+            ? "px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-2xs transition cursor-pointer"
+            : isSolved
+            ? "px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition cursor-pointer"
+            : "px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition cursor-pointer";
+          btn.textContent = `Challenge ${idx + 1}${isSolved ? " ✓" : ""}`;
+          btn.addEventListener("click", () => {
+            state.practice.currentIdx = idx;
+            document.getElementById("prac-feedback").classList.add("hidden");
+            renderPracticeProblem();
+          });
+          selectorBar.appendChild(btn);
+        });
+
+        document.getElementById("prac-category-badge").textContent = prob.category;
+        const statusBadge = document.getElementById("prac-status-badge");
+        if (solvedIds[prob.id]) {
+          statusBadge.textContent = "Completed ★";
+          statusBadge.className = "px-3 py-1 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-800";
+        } else {
+          statusBadge.textContent = "Ready to Try";
+          statusBadge.className = "px-3 py-1 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600";
+        }
+
+        const promptEl = document.getElementById("prac-prompt");
+        promptEl.innerHTML = prob.prompt.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+        renderMathIn(promptEl);
+
+        // Input Area
+        const inputsContainer = document.getElementById("prac-inputs-container");
+        inputsContainer.innerHTML = "";
+        const savedVal = draftAnswers[prob.id];
+
+        if (prob.type === "numeric") {
+          const row = document.createElement("div");
+          row.className = "flex flex-wrap items-center gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200";
+
+          const lbl = document.createElement("label");
+          lbl.htmlFor = "prac-num-input";
+          lbl.className = "text-sm font-bold text-slate-800 font-mono-num";
+          lbl.textContent = prob.label;
+
+          const inp = document.createElement("input");
+          inp.type = "number";
+          inp.step = "any";
+          inp.id = "prac-num-input";
+          inp.placeholder = "Type a number…";
+          inp.value = savedVal !== undefined ? savedVal : "";
+          inp.className =
+            "w-40 px-3.5 py-2 rounded-xl border border-slate-300 bg-white font-mono-num text-base font-bold text-slate-900 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500";
+
+          inp.addEventListener("input", () => {
+            state.practice.draftAnswers[prob.id] = inp.value;
+          });
+          inp.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") checkChallengeAnswer();
+          });
+
+          row.appendChild(lbl);
+          row.appendChild(inp);
+          inputsContainer.appendChild(row);
+        } else {
+          // Multiple Choice cards
+          prob.choices.forEach((choice) => {
+            const isPicked = savedVal === choice.value;
+            const optBtn = document.createElement("button");
+            optBtn.type = "button";
+            optBtn.className = isPicked
+              ? "w-full text-left p-3.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/70 text-indigo-950 font-semibold text-sm flex items-center gap-3 transition cursor-pointer"
+              : "w-full text-left p-3.5 rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-slate-100 text-slate-800 font-medium text-sm flex items-center gap-3 transition cursor-pointer";
+            optBtn.innerHTML = `
+              <span class="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                isPicked ? "border-indigo-600 bg-indigo-600 text-white" : "border-slate-400"
+              }">${isPicked ? "•" : ""}</span>
+              <span>${choice.label}</span>
+            `;
+            optBtn.addEventListener("click", () => {
+              state.practice.draftAnswers[prob.id] = choice.value;
+              renderPracticeProblem();
+            });
+            inputsContainer.appendChild(optBtn);
+          });
+        }
+
+        document.getElementById("prac-prev-btn").disabled = currentIdx === 0;
+        document.getElementById("prac-next-btn").disabled = currentIdx === GRADE8_CHALLENGES.length - 1;
+
+        // Render Hints if revealed
+        const hintsBox = document.getElementById("prac-hints-box");
+        const h1 = Boolean(hint1Shown[prob.id]);
+        const h2 = Boolean(hint2Shown[prob.id]);
+        if (h1 || h2) {
+          hintsBox.classList.remove("hidden");
+          hintsBox.innerHTML = `<div class="font-bold text-amber-900">Helpful Clues</div>`;
+          if (h1) {
+            const p1 = document.createElement("div");
+            p1.className = "pl-3 border-l-2 border-amber-400";
+            p1.textContent = `Clue 1: ${prob.hint1}`;
+            renderMathIn(p1);
+            hintsBox.appendChild(p1);
+          }
+          if (h2) {
+            const p2 = document.createElement("div");
+            p2.className = "pl-3 border-l-2 border-amber-500";
+            p2.textContent = `Clue 2: ${prob.hint2}`;
+            renderMathIn(p2);
+            hintsBox.appendChild(p2);
+          }
+        } else {
+          hintsBox.classList.add("hidden");
+        }
+
+        // Render Full Walkthrough if revealed
+        const solBox = document.getElementById("prac-solution-box");
+        if (walkthroughShown[prob.id]) {
+          solBox.classList.remove("hidden");
+          solBox.innerHTML = `<div class="font-bold text-emerald-900">Step-by-Step Walkthrough</div>`;
+          prob.walkthrough.forEach((stepText, idx) => {
+            const p = document.createElement("div");
+            p.className = "pl-3 border-l-2 border-emerald-500";
+            p.innerHTML = `<strong>Step ${idx + 1}:</strong> ${stepText.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")}`;
+            renderMathIn(p);
+            solBox.appendChild(p);
+          });
+        } else {
+          solBox.classList.add("hidden");
+        }
+      }
+
+      function checkChallengeAnswer() {
+        const prob = GRADE8_CHALLENGES[state.practice.currentIdx];
+        const fb = document.getElementById("prac-feedback");
+        fb.classList.remove("hidden");
+
+        const raw = state.practice.draftAnswers[prob.id];
+        if (raw === undefined || String(raw).trim() === "") {
+          fb.className = "rounded-2xl p-4 text-sm border bg-amber-50 border-amber-200 text-amber-900 font-semibold";
+          fb.textContent = "Pick or type an answer first—you've got this!";
+          return;
+        }
+
+        let isCorrect = false;
+        if (prob.type === "numeric") {
+          const val = Number(raw);
+          isCorrect = !Number.isNaN(val) && Math.abs(val - prob.expected) <= prob.tolerance;
+        } else {
+          isCorrect = raw === prob.expected;
+        }
+
+        if (isCorrect) {
+          state.practice.solvedIds[prob.id] = true;
+          fb.className = "rounded-2xl p-4 text-sm border bg-emerald-50 border-emerald-200 text-emerald-900 font-semibold";
+          fb.textContent = "Awesome job! You nailed it! Try the next challenge or check out the walkthrough to see why your thinking worked.";
+          renderPracticeProblem();
+          document.getElementById("prac-feedback").classList.remove("hidden");
+        } else {
+          fb.className = "rounded-2xl p-4 text-sm border bg-indigo-50 border-indigo-200 text-indigo-950 font-medium";
+          fb.textContent = "Good try! Not quite there yet—click 'Need a Hint? (1)' for a quick nudge, then give it another shot!";
+        }
+      }
+
+      document.getElementById("prac-check-btn").addEventListener("click", checkChallengeAnswer);
+
+      document.getElementById("prac-hint1-btn").addEventListener("click", () => {
+        const prob = GRADE8_CHALLENGES[state.practice.currentIdx];
+        state.practice.hint1Shown[prob.id] = true;
+        renderPracticeProblem();
+      });
+
+      document.getElementById("prac-hint2-btn").addEventListener("click", () => {
+        const prob = GRADE8_CHALLENGES[state.practice.currentIdx];
+        state.practice.hint1Shown[prob.id] = true;
+        state.practice.hint2Shown[prob.id] = true;
+        renderPracticeProblem();
+      });
+
+      document.getElementById("prac-solution-btn").addEventListener("click", () => {
+        const prob = GRADE8_CHALLENGES[state.practice.currentIdx];
+        state.practice.walkthroughShown[prob.id] = true;
+        renderPracticeProblem();
+      });
+
+      document.getElementById("prac-prev-btn").addEventListener("click", () => {
+        if (state.practice.currentIdx > 0) {
+          state.practice.currentIdx--;
+          document.getElementById("prac-feedback").classList.add("hidden");
+          renderPracticeProblem();
+        }
+      });
+
+      document.getElementById("prac-next-btn").addEventListener("click", () => {
+        if (state.practice.currentIdx < GRADE8_CHALLENGES.length - 1) {
+          state.practice.currentIdx++;
+          document.getElementById("prac-feedback").classList.add("hidden");
+          renderPracticeProblem();
+        }
+      });
+
+      // =====================================================================
+      // 7. RESPONSIVE RESIZE & INITIALIZATION
+      // =====================================================================
+      window.addEventListener("resize", () => {
+        if (state.activeTab === "sequences") drawSequencePlot();
+        if (state.activeTab === "series") drawSeriesBlocks();
+        if (state.activeTab === "limits") drawLimitsPlot();
+      });
+
+      window.addEventListener("DOMContentLoaded", () => {
+        if (typeof lucide !== "undefined") {
+          lucide.createIcons();
+        }
+        updateSequenceModule();
+        updateSeriesModule();
+        updateLimitsModule();
+        renderPracticeProblem();
+        setActiveTab("sequences");
+      });
+    })();
+  </script>
+</body>
+</html>
