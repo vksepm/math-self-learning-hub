@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modular Arithmetic: A Visual & Problem-Solving Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Smooth transitions for interactive SVG elements */
+        .clock-transition {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+    </style>
+    <script src="../nav.js" defer></script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- Header Section -->
+    <header class="border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-mono font-bold text-lg shadow-lg shadow-indigo-500/30">
+                    ≡
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight">Modular Arithmetic</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">The Art of Wrapping Numbers & Spotting Hidden Patterns</p>
+                </div>
+            </div>
+            <nav class="flex gap-2 text-sm font-medium">
+                <a href="#visualizer" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">1. Visual Clock</a>
+                <a href="#rules" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">2. Superpowers</a>
+                <a href="#detective" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition">3. Hidden Applications</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16">
+
+        <!-- Section 1: The Concept & Interactive Clock -->
+        <section id="visualizer" class="scroll-mt-24">
+            <div class="mb-6">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Part 01 // Intuition</span>
+                <h2 class="text-2xl sm:text-3xl font-bold mt-1">Instead of a Number Line, Imagine a Circle</h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-3xl leading-relaxed">
+                    In standard arithmetic, numbers march infinitely to the right on a straight line. In <strong>Modular Arithmetic</strong>, we take that number line and wrap it around a circle of circumference <span class="font-mono font-semibold text-indigo-600 dark:text-indigo-400">n</span> (called the <em>modulus</em>). We no longer care how many times we went around the circle—only <strong>where we land</strong> (the remainder).
+                </p>
+            </div>
+
+            <!-- Interactive Lab Card -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                
+                <!-- Left: SVG Clock Visualization -->
+                <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col items-center justify-center bg-slate-100/50 dark:bg-slate-950/50 border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800 relative">
+                    <div class="w-full max-w-[340px] aspect-square relative flex items-center justify-center">
+                        <svg id="modClock" viewBox="0 0 320 320" class="w-full h-full overflow-visible">
+                            <!-- Background Track Circle -->
+                            <circle cx="160" cy="160" r="120" fill="none" stroke="currentColor" class="text-slate-200 dark:text-slate-800" stroke-width="12" />
+                            
+                            <!-- Spiral / Wrap Arc Group -->
+                            <g id="spiralGroup"></g>
+
+                            <!-- Pointer Hand -->
+                            <line id="clockHand" x1="160" y1="160" x2="160" y2="40" stroke="#4f46e5" stroke-width="4" stroke-linecap="round" class="clock-transition" />
+                            <circle cx="160" cy="160" r="6" fill="#4f46e5" />
+
+                            <!-- Clock Nodes (0 to n-1) -->
+                            <g id="clockNodes"></g>
+                        </svg>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-4 text-center">
+                        Notice how every multiple of <span id="lblModHint" class="font-mono font-bold">12</span> brings you right back to <span class="font-mono font-bold text-indigo-500">0</span>!
+                    </p>
+                </div>
+
+                <!-- Right: Controls & Mathematical Readout -->
+                <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                    <div class="space-y-5">
+                        <!-- Modulus Slider -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label for="modInput" class="text-sm font-semibold text-slate-700 dark:text-slate-300">
+                                    Circle Size (Modulus <span class="font-mono text-indigo-600 dark:text-indigo-400">n</span>)
+                                </label>
+                                <span id="modValDisplay" class="font-mono text-sm font-bold px-2.5 py-0.5 rounded bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300">12</span>
+                            </div>
+                            <input type="range" id="modInput" min="2" max="24" value="12" class="w-full accent-indigo-600 cursor-pointer">
+                            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                <span>2 (Parity/Odd-Even)</span>
+                                <span>7 (Days of Week)</span>
+                                <span>12 (Clock)</span>
+                                <span>24</span>
+                            </div>
+                        </div>
+
+                        <!-- Number Input -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label for="numInput" class="text-sm font-semibold text-slate-700 dark:text-slate-300">
+                                    Steps to Walk (Number <span class="font-mono text-emerald-600 dark:text-emerald-400">a</span>)
+                                </label>
+                                <div class="flex items-center gap-1">
+                                    <button onclick="adjustNumber(-1)" class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-mono text-sm font-bold transition">-1</button>
+                                    <button onclick="adjustNumber(1)" class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-mono text-sm font-bold transition">+1</button>
+                                    <button onclick="adjustNumber(5)" class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-mono text-sm font-bold transition">+5</button>
+                                </div>
+                            </div>
+                            <input type="range" id="numInput" min="-36" max="60" value="17" class="w-full accent-emerald-600 cursor-pointer">
+                            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                <span>-36 (Counter-clockwise)</span>
+                                <span>0</span>
+                                <span>+60 (Clockwise)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Equation Box -->
+                    <div class="p-5 rounded-xl bg-slate-900 text-slate-100 dark:bg-slate-950 border border-slate-800 space-y-3">
+                        <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Congruence Relation</div>
+                        <div class="font-mono text-2xl sm:text-3xl font-bold flex flex-wrap items-center gap-2">
+                            <span id="eqNum" class="text-emerald-400">17</span>
+                            <span class="text-slate-400">≡</span>
+                            <span id="eqRem" class="text-indigo-400 bg-indigo-500/20 px-2.5 py-0.5 rounded-lg border border-indigo-500/40">5</span>
+                            <span class="text-lg text-slate-400 font-normal">(mod <span id="eqMod" class="text-white font-semibold">12</span>)</span>
+                        </div>
+                        <p id="eqExplanation" class="text-sm text-slate-300 leading-relaxed pt-1 border-t border-slate-800">
+                            Walking <strong>17</strong> steps around a circle of size <strong>12</strong> completes <strong>1</strong> full lap and lands on <strong>5</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Why Mathematicians Love It (The Superpowers) -->
+        <section id="rules" class="scroll-mt-24">
+            <div class="mb-6">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Part 02 // Why It Works</span>
+                <h2 class="text-2xl sm:text-3xl font-bold mt-1">The "Shrink Before You Compute" Superpower</h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-3xl">
+                    Why don't we just divide by <span class="font-mono">n</span> at the very end? Because numbers explode exponentially! Modular arithmetic lets you replace any number with its tiny remainder <strong>at every intermediate step</strong> without changing the final answer.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Property 1 -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="w-9 h-9 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 font-mono font-bold flex items-center justify-center mb-4">+</div>
+                    <h3 class="font-bold text-lg mb-2">Addition & Subtraction</h3>
+                    <p class="font-mono text-xs bg-slate-100 dark:bg-slate-800 p-2.5 rounded-lg mb-3 text-slate-700 dark:text-slate-300">
+                        (a + b) mod n ≡ ((a mod n) + (b mod n)) mod n
+                    </p>
+                    <p class="text-sm text-slate-600 dark:text-slate-400">
+                        Only the last digit of <span class="font-mono">98,432 + 71,919</span> matters? Just compute <span class="font-mono">2 + 9 = 11 ≡ 1 (mod 10)</span>. Ignore everything else!
+                    </p>
+                </div>
+
+                <!-- Property 2 -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="w-9 h-9 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 font-mono font-bold flex items-center justify-center mb-4">×</div>
+                    <h3 class="font-bold text-lg mb-2">Multiplication & Powers</h3>
+                    <p class="font-mono text-xs bg-slate-100 dark:bg-slate-800 p-2.5 rounded-lg mb-3 text-slate-700 dark:text-slate-300">
+                        a<sup>k</sup> mod n ≡ (a mod n)<sup>k</sup> mod n
+                    </p>
+                    <p class="text-sm text-slate-600 dark:text-slate-400">
+                        Need <span class="font-mono">99<sup>100</sup> (mod 100)</span>? Since <span class="font-mono">99 ≡ -1 (mod 100)</span>, it becomes <span class="font-mono">(-1)<sup>100</sup> = 1</span>. Instant solution!
+                    </p>
+                </div>
+
+                <!-- Property 3 -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="w-9 h-9 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 font-mono font-bold flex items-center justify-center mb-4">≠</div>
+                    <h3 class="font-bold text-lg mb-2">The Impossibility Filter</h3>
+                    <p class="font-mono text-xs bg-slate-100 dark:bg-slate-800 p-2.5 rounded-lg mb-3 text-slate-700 dark:text-slate-300">
+                        If a = b, then a ≡ b (mod n) for ALL n.
+                    </p>
+                    <p class="text-sm text-slate-600 dark:text-slate-400">
+                        Contrapositive: If an equation fails in <em>just one</em> small modulus (like mod 3 or mod 4), <strong>no integer solution can ever exist!</strong>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Hidden Applications (Where it's NOT explicitly mentioned) -->
+        <section id="detective" class="scroll-mt-24">
+            <div class="mb-6">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Part 03 // Problem-Solving Mastery</span>
+                <h2 class="text-2xl sm:text-3xl font-bold mt-1">Spotting Modular Arithmetic in Disguise</h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-3xl">
+                    Real math problems and coding interviews rarely say <em>"Use mod 4."</em> Instead, they hide modular structure behind geometry, game rules, or giant equations. Select a scenario below to see how an enthusiast uncovers the hidden clock.
+                </p>
+            </div>
+
+            <!-- Interactive Case Study Tabs -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+                <!-- Tab Buttons -->
+                <div class="flex flex-wrap border-b border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-950/70 p-2 gap-2" id="caseTabs">
+                    <button onclick="selectCase(0)" class="case-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-indigo-600 text-white shadow">
+                        <span>1. Diophantine Equations</span>
+                    </button>
+                    <button onclick="selectCase(1)" class="case-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-slate-600 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800">
+                        <span>2. Winning Strategy Games</span>
+                    </button>
+                    <button onclick="selectCase(2)" class="case-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-slate-600 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800">
+                        <span>3. Grid & Tiling Puzzles</span>
+                    </button>
+                    <button onclick="selectCase(3)" class="case-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-slate-600 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800">
+                        <span>4. Algorithms & Cryptography</span>
+                    </button>
+                </div>
+
+                <!-- Case Content Display -->
+                <div id="caseContent" class="p-6 sm:p-8">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Cheat Sheet: Trigger Signals -->
+        <section class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-indigo-900 to-slate-900 text-white shadow-xl">
+            <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                <span>🧭</span> Mental Trigger Checklist: When to Reach for Modular Arithmetic
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+                <div class="p-4 rounded-xl bg-white/10 backdrop-blur-sm border border-white/10">
+                    <div class="font-bold text-indigo-300 mb-1">Trigger 1: Squares & Cubes</div>
+                    <p class="text-slate-200 text-xs leading-relaxed">Seeing <span class="font-mono">x²</span> or <span class="font-mono">y³</span> in an integer equation? Check <strong>mod 3, 4, or 8</strong>. Squares leave very few remainders (e.g., <span class="font-mono">x² ≡ 0 or 1 mod 4</span>).</p>
+                </div>
+                <div class="p-4 rounded-xl bg-white/10 backdrop-blur-sm border border-white/10">
+                    <div class="font-bold text-indigo-300 mb-1">Trigger 2: Fixed Step Moves</div>
+                    <p class="text-slate-200 text-xs leading-relaxed">A game or robot only moves by <span class="font-mono">+3</span> or <span class="font-mono">+5</span>, or takes <span class="font-mono">1 to k</span> stones? Look at <strong>mod (k + 1)</strong> for invariant states.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-white/10 backdrop-blur-sm border border-white/10">
+                    <div class="font-bold text-indigo-300 mb-1">Trigger 3: "Last Digits" or Huge Powers</div>
+                    <p class="text-slate-200 text-xs leading-relaxed">Asked for the units digit of <span class="font-mono">7<sup>2026</sup></span>? That's literally asking for <span class="font-mono">7<sup>2026</sup> (mod 10)</span>.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-white/10 backdrop-blur-sm border border-white/10">
+                    <div class="font-bold text-indigo-300 mb-1">Trigger 4: Cyclic Wrap-Around</div>
+                    <p class="text-slate-200 text-xs leading-relaxed">Circular arrays, ring buffers, hashing strings into buckets, or scheduling repeating shifts—all operate in <span class="font-mono">ℤ/nℤ</span>.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-8 text-center text-xs text-slate-500">
+        Built for curious minds exploring Number Theory & Problem Solving.
+    </footer>
+
+    <script>
+        // ==========================================
+        // PART 1: INTERACTIVE MODULAR CLOCK ENGINE
+        // ==========================================
+        const modInput = document.getElementById('modInput');
+        const numInput = document.getElementById('numInput');
+        const clockNodes = document.getElementById('clockNodes');
+        const spiralGroup = document.getElementById('spiralGroup');
+        const clockHand = document.getElementById('clockHand');
+
+        // Mathematical modulo (always returns 0 <= r < n, even for negative a)
+        function trueMod(a, n) {
+            return ((a % n) + n) % n;
+        }
+
+        function adjustNumber(delta) {
+            let nextVal = parseInt(numInput.value) + delta;
+            nextVal = Math.max(-36, Math.min(60, nextVal));
+            numInput.value = nextVal;
+            updateClock();
+        }
+
+        function updateClock() {
+            const n = parseInt(modInput.value);
+            const a = parseInt(numInput.value);
+            const rem = trueMod(a, n);
+            const laps = Math.floor(a / n);
+
+            // Update Text Readouts
+            document.getElementById('modValDisplay').textContent = n;
+            document.getElementById('lblModHint').textContent = n;
+            document.getElementById('eqNum').textContent = a;
+            document.getElementById('eqRem').textContent = rem;
+            document.getElementById('eqMod').textContent = n;
+
+            const directionText = a >= 0 ? 'clockwise' : 'counter-clockwise';
+            const absLaps = Math.abs(laps);
+            document.getElementById('eqExplanation').innerHTML = `
+                Walking <strong>${a}</strong> steps ${directionText} around a circle of size <strong>${n}</strong> 
+                completes <strong>${absLaps}</strong> full ${absLaps === 1 ? 'lap' : 'laps'} and lands cleanly on <strong>${rem}</strong>.
+                <br><span class="text-xs text-slate-400 font-mono mt-1 inline-block">Formula: ${a} = (${laps} × ${n}) + ${rem}</span>
+            `;
+
+            // Draw Clock Nodes (0 to n-1)
+            const cx = 160, cy = 160, radius = 120;
+            clockNodes.innerHTML = '';
+
+            for (let i = 0; i < n; i++) {
+                // Start 0 at top (-90 degrees)
+                const angle = (i / n) * 2 * Math.PI - Math.PI / 2;
+                const x = cx + radius * Math.cos(angle);
+                const y = cy + radius * Math.sin(angle);
+                const isSelected = (i === rem);
+
+                const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                
+                const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                circle.setAttribute('cx', x);
+                circle.setAttribute('cy', y);
+                circle.setAttribute('r', isSelected ? 18 : 13);
+                circle.setAttribute('fill', isSelected ? '#4f46e5' : '#1e293b');
+                circle.setAttribute('stroke', isSelected ? '#a5b4fc' : '#475569');
+                circle.setAttribute('stroke-width', isSelected ? '3' : '1.5');
+                circle.classList.add('clock-transition');
+
+                const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                text.setAttribute('x', x);
+                text.setAttribute('y', y + 4);
+                text.setAttribute('text-anchor', 'middle');
+                text.setAttribute('fill', isSelected ? '#ffffff' : '#cbd5e1');
+                text.setAttribute('font-size', isSelected ? '13' : '11');
+                text.setAttribute('font-weight', 'bold');
+                text.setAttribute('font-family', 'JetBrains Mono, monospace');
+                text.textContent = i;
+
+                g.appendChild(circle);
+                g.appendChild(text);
+                clockNodes.appendChild(g);
+            }
+
+            // Update Clock Hand Position
+            const targetAngle = (rem / n) * 2 * Math.PI - Math.PI / 2;
+            const handX = cx + (radius - 22) * Math.cos(targetAngle);
+            const handY = cy + (radius - 22) * Math.sin(targetAngle);
+            clockHand.setAttribute('x2', handX);
+            clockHand.setAttribute('y2', handY);
+
+            // Draw subtle spiral trail to visualize wrapping laps
+            spiralGroup.innerHTML = '';
+            const totalSteps = Math.min(Math.abs(a), 60);
+            if (totalSteps > 0) {
+                let pathData = '';
+                const dir = a >= 0 ? 1 : -1;
+                const segments = totalSteps * 6;
+                for (let s = 0; s <= segments; s++) {
+                    const stepFrac = (s / 6) * dir;
+                    const theta = (stepFrac / n) * 2 * Math.PI - Math.PI / 2;
+                    // Spiral slightly inward as laps increase so user sees multiple wraps
+                    const rOffset = 92 - (s / segments) * Math.min(absLaps * 10, 45);
+                    const px = cx + rOffset * Math.cos(theta);
+                    const py = cy + rOffset * Math.sin(theta);
+                    pathData += (s === 0 ? `M ${px} ${py}` : ` L ${px} ${py}`);
+                }
+                const spiralPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                spiralPath.setAttribute('d', pathData);
+                spiralPath.setAttribute('fill', 'none');
+                spiralPath.setAttribute('stroke', a >= 0 ? '#10b981' : '#f43f5e');
+                spiralPath.setAttribute('stroke-width', '2.5');
+                spiralPath.setAttribute('stroke-dasharray', '4 3');
+                spiralPath.setAttribute('opacity', '0.75');
+                spiralGroup.appendChild(spiralPath);
+            }
+        }
+
+        modInput.addEventListener('input', updateClock);
+        numInput.addEventListener('input', updateClock);
+
+        // ==========================================
+        // PART 2: HIDDEN APPLICATIONS CASE STUDIES
+        // ==========================================
+        const cases = [
+            {
+                badge: "Number Theory // Diophantine Equations",
+                title: "Prove there are NO integer solutions to:  x² + y² = 2027",
+                disguise: "Why is it disguised? There is no mention of remainders or division. You have infinitely many pairs (x, y) to test—brute force is impossible.",
+                insight: "Look at squares on a mod-4 clock! Any integer x is congruent to 0, 1, 2, or 3 (mod 4). When you square them: 0²≡0, 1²≡1, 2²=4≡0, 3²=9≡1. Every perfect square leaves a remainder of ONLY 0 or 1 when divided by 4!",
+                steps: [
+                    "Therefore, x² + y² (mod 4) can only be 0+0=0, 0+1=1, or 1+1=2.",
+                    "Now check the right-hand side on our mod-4 clock: 2027 = 4(506) + 3 ≡ 3 (mod 4).",
+                    "Since {0, 1, 2} can never equal 3, no integers x and y can EVER satisfy this equation. Proof complete in 3 lines!"
+                ],
+                interactiveHtml: `
+                    <div class="mt-4 p-4 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+                        <div class="text-xs font-bold uppercase text-indigo-600 dark:text-indigo-400 mb-2">Interactive Mod-4 Square Tester</div>
+                        <div class="flex flex-wrap items-center gap-3 text-sm">
+                            <span>Pick any integer x:</span>
+                            <input type="number" id="testX" value="19" oninput="testMod4()" class="w-20 px-2.5 py-1 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 font-mono">
+                            <span id="testXRes" class="font-mono text-emerald-600 dark:text-emerald-400 font-semibold">19² = 361 ≡ 1 (mod 4)</span>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                badge: "Game Theory // Invariant Strategy",
+                title: "The 21-Stone Subtraction Game",
+                disguise: "Why is it disguised? Two players take turns removing 1, 2, or 3 stones from a pile of 21. Whoever takes the last stone wins. It feels like a branching tree of choices.",
+                insight: "Notice that 1 + 3 = 4. No matter what your opponent takes (1, 2, or 3), you can ALWAYS respond with (4 - their move) so that together you remove a combined total of 4 stones per round!",
+                steps: [
+                    "Think on a mod-4 clock: Your goal is to leave your opponent on a multiple of 4 (0 mod 4).",
+                    "21 ≡ 1 (mod 4). As Player 1, take 1 stone on turn 1, leaving 20 stones (0 mod 4).",
+                    "Whatever your opponent takes (k), you take (4 - k). You hit 16, 12, 8, 4, and finally 0—guaranteeing victory!"
+                ],
+                interactiveHtml: `
+                    <div class="mt-4 p-4 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+                        <div class="text-xs font-bold uppercase text-indigo-600 dark:text-indigo-400 mb-2">Mini Simulator: Beat the AI (You Go First)</div>
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div class="text-sm">Stones left: <span id="stonesCount" class="font-mono font-bold text-lg text-indigo-600 dark:text-indigo-400">21</span> <span id="stonesMod" class="text-xs font-mono text-slate-500">(≡ 1 mod 4)</span></div>
+                            <div class="flex gap-2" id="stoneBtns">
+                                <button onclick="playStones(1)" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-500">Take 1</button>
+                                <button onclick="playStones(2)" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-500">Take 2</button>
+                                <button onclick="playStones(3)" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-500">Take 3</button>
+                                <button onclick="resetStones()" class="px-3 py-1.5 rounded-lg bg-slate-300 dark:bg-slate-700 text-xs font-bold">Reset</button>
+                            </div>
+                        </div>
+                        <p id="stoneLog" class="text-xs text-slate-600 dark:text-slate-300 mt-2 font-mono">Hint: Leave the AI on a multiple of 4!</p>
+                    </div>
+                `
+            },
+            {
+                badge: "Combinatorics // Coloring & Tilings",
+                title: "Can a 10 × 10 Chessboard be Tiled with 1 × 4 Straight Tetrominoes?",
+                disguise: "Why is it disguised? Pure geometry! 10 × 10 = 100 squares, and 100 is divisible by 4 (25 tiles). Area says yes, so why is it impossible?",
+                insight: "Assign coordinates (r, c) to each square and label each cell with (r + c) mod 4! Any 1 × 4 tile placed horizontally or vertically will cover 4 consecutive numbers—meaning it MUST cover exactly one 0, one 1, one 2, and one 3.",
+                steps: [
+                    "If a tiling exists, the 10 × 10 board must contain an equal number (25 each) of 0s, 1s, 2s, and 3s.",
+                    "Split the 10×10 board into an 8×8, two 8×2s, and a 2×2 corner. Everything divisible by 4 balances out EXCEPT the 2×2 corner!",
+                    "The 2×2 corner has sums {0, 1, 1, 2} mod 4—two 1s and zero 3s. Imbalance proven; tiling is impossible!"
+                ],
+                interactiveHtml: `
+                    <div class="mt-4 p-4 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300">
+                        <strong>Key Takeaway:</strong> Whenever a puzzle asks if a shape can tile a grid, color the grid using <span class="font-mono text-indigo-600 dark:text-indigo-400">(row + col) mod k</span> to turn geometry into pure arithmetic.
+                    </div>
+                `
+            },
+            {
+                badge: "Computer Science // Hashing & Cryptography",
+                title: "Why RSA Encryption & Hash Tables Depend on Clocks",
+                disguise: "Why is it disguised? You send a credit card number online or look up a username in O(1) time. Underneath the hood is modular exponentiation.",
+                insight: "In RSA encryption, your message M is raised to a public key power e on a giant clock of size N: Ciphertext C ≡ Mᵉ (mod N). Without the private key d, reversing a clock wrap across a 600-digit modulus is computationally impossible.",
+                steps: [
+                    "Encryption: C = Mᵉ mod N (easy to compute quickly via repeated squaring).",
+                    "Decryption: M = Cᵈ mod N (works because e·d ≡ 1 mod φ(N), completing an exact full lap back to M!).",
+                    "Hash Tables use the exact same idea on a smaller scale: index = hash(key) mod array_length."
+                ],
+                interactiveHtml: `
+                    <div class="mt-4 p-4 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs font-mono">
+                        Mini RSA Demo (N = 33, e = 3, d = 7):<br>
+                        Message M = 4 → Encrypt: 4³ mod 33 = 64 mod 33 = <span class="text-emerald-600 dark:text-emerald-400 font-bold">31</span><br>
+                        Decrypt: 31⁷ mod 33 = 27,512,614,111 mod 33 = <span class="text-indigo-600 dark:text-indigo-400 font-bold">4</span> (Original recovered!)
+                    </div>
+                `
+            }
+        ];
+
+        function selectCase(idx) {
+            const tabs = document.querySelectorAll('.case-tab');
+            tabs.forEach((tab, i) => {
+                if (i === idx) {
+                    tab.className = "case-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-indigo-600 text-white shadow";
+                } else {
+                    tab.className = "case-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-slate-600 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800";
+                }
+            });
+
+            const c = cases[idx];
+            document.getElementById('caseContent').innerHTML = `
+                <div class="space-y-4">
+                    <span class="inline-block text-xs font-mono font-semibold px-2.5 py-1 rounded-md bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+                        ${c.badge}
+                    </span>
+                    <h3 class="text-xl sm:text-2xl font-bold">${c.title}</h3>
+                    <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 text-sm text-amber-900 dark:text-amber-200">
+                        <strong>🕵️ The Disguise:</strong> ${c.disguise}
+                    </div>
+                    <div class="space-y-2 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <p><strong class="text-indigo-600 dark:text-indigo-400">💡 The Modular Breakthrough:</strong> ${c.insight}</p>
+                        <ul class="list-disc pl-5 space-y-1.5 pt-2 text-sm text-slate-600 dark:text-slate-400">
+                            ${c.steps.map(s => `<li>${s}</li>`).join('')}
+                        </ul>
+                    </div>
+                    ${c.interactiveHtml}
+                </div>
+            `;
+        }
+
+        // Interactive helper for Case 1
+        function testMod4() {
+            const val = parseInt(document.getElementById('testX').value) || 0;
+            const sq = val * val;
+            const r = trueMod(sq, 4);
+            document.getElementById('testXRes').textContent = `${val}² = ${sq} ≡ ${r} (mod 4)`;
+        }
+
+        // Interactive helper for Case 2 (21-Stone Game)
+        let stones = 21;
+        function playStones(take) {
+            if (stones <= 0) return;
+            stones -= take;
+            if (stones <= 0) {
+                stones = 0;
+                updateStoneUI("🎉 You took the last stone and WON!");
+                return;
+            }
+            // AI tries to leave you on a multiple of 4 if possible
+            let aiTake = stones % 4;
+            if (aiTake === 0) aiTake = Math.floor(Math.random() * 3) + 1;
+            aiTake = Math.min(aiTake, stones);
+            stones -= aiTake;
+
+            if (stones <= 0) {
+                stones = 0;
+                updateStoneUI(`AI took ${aiTake} and took the last stone. AI wins! (Notice AI kept hitting multiples of 4)`);
+            } else {
+                updateStoneUI(`You took ${take}. AI took ${aiTake}. Your turn!`);
+            }
+        }
+        function resetStones() {
+            stones = 21;
+            updateStoneUI("Game reset! Hint: Leave the AI on a multiple of 4.");
+        }
+        function updateStoneUI(msg) {
+            document.getElementById('stonesCount').textContent = stones;
+            document.getElementById('stonesMod').textContent = `(≡ ${stones % 4} mod 4)`;
+            document.getElementById('stoneLog').textContent = msg;
+        }
+
+        // Initialize on load
+        updateClock();
+        selectCase(0);
+    </script>
+</body>
+</html>

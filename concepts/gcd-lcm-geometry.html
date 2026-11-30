@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Hidden Geometry of GCD & LCM</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* Slate 900 */
+            color: #f8fafc;
+        }
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Custom Range Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #38bdf8;
+            cursor: pointer;
+            margin-top: -6px;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #334155;
+            border-radius: 4px;
+        }
+        .tab-active {
+            border-bottom: 2px solid #38bdf8;
+            color: #38bdf8;
+            background-color: rgba(56, 189, 248, 0.1);
+        }
+    </style>
+    <script src="../nav.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-slate-950 border-b border-slate-800 py-6 px-4 sm:px-8">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <div class="flex items-center gap-3">
+                    <span class="bg-sky-500/20 text-sky-400 p-2 rounded-lg border border-sky-500/30">
+                        <i class="fa-solid fa-shapes text-xl"></i>
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">The Hidden Geometry of <span class="text-sky-400">GCD</span> & <span class="text-emerald-400">LCM</span></h1>
+                </div>
+                <p class="text-slate-400 text-sm mt-1">From elementary arithmetic to lattice points, cryptography, and dynamical systems.</p>
+            </div>
+            
+            <!-- Global Number Controls -->
+            <div class="flex items-center gap-4 bg-slate-900 p-3 rounded-xl border border-slate-800 shadow-inner">
+                <div class="flex flex-col">
+                    <label for="numA" class="text-xs text-slate-400 uppercase font-semibold tracking-wider">Number A</label>
+                    <div class="flex items-center gap-2">
+                        <input type="number" id="numA" value="12" min="2" max="48" class="w-16 bg-slate-800 text-white font-bold mono text-center rounded p-1 border border-slate-700 focus:outline-none focus:border-sky-400">
+                    </div>
+                </div>
+                <div class="text-slate-600 font-bold text-xl">&</div>
+                <div class="flex flex-col">
+                    <label for="numB" class="text-xs text-slate-400 uppercase font-semibold tracking-wider">Number B</label>
+                    <div class="flex items-center gap-2">
+                        <input type="number" id="numB" value="18" min="2" max="48" class="w-16 bg-slate-800 text-white font-bold mono text-center rounded p-1 border border-slate-700 focus:outline-none focus:border-emerald-400">
+                    </div>
+                </div>
+                <div class="h-10 w-px bg-slate-800 mx-1"></div>
+                <div class="flex flex-col text-right">
+                    <span class="text-xs text-sky-400 font-semibold mono">GCD: <span id="globalGcd" class="text-base font-bold">6</span></span>
+                    <span class="text-xs text-emerald-400 font-semibold mono">LCM: <span id="globalLcm" class="text-base font-bold">36</span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-slate-900 border-b border-slate-800 sticky top-0 z-10 overflow-x-auto">
+        <div class="max-w-6xl mx-auto flex">
+            <button onclick="switchTab('tiling')" id="tab-tiling" class="tab-btn tab-active px-6 py-4 text-sm font-semibold whitespace-nowrap transition-colors flex items-center gap-2">
+                <i class="fa-solid fa-border-all"></i> 1. Geometric Tiling (Euclid)
+            </button>
+            <button onclick="switchTab('lattice')" id="tab-lattice" class="tab-btn text-slate-400 hover:text-white px-6 py-4 text-sm font-semibold whitespace-nowrap transition-colors flex items-center gap-2">
+                <i class="fa-solid fa-braille"></i> 2. Hidden Lattice Points
+            </button>
+            <button onclick="switchTab('billiards')" id="tab-billiards" class="tab-btn text-slate-400 hover:text-white px-6 py-4 text-sm font-semibold whitespace-nowrap transition-colors flex items-center gap-2">
+                <i class="fa-solid fa-table-tennis-paddle-ball"></i> 3. Arithmetic Billiards
+            </button>
+            <button onclick="switchTab('cryptography')" id="tab-cryptography" class="tab-btn text-slate-400 hover:text-white px-6 py-4 text-sm font-semibold whitespace-nowrap transition-colors flex items-center gap-2">
+                <i class="fa-solid fa-key"></i> 4. Bézout & Water Jugs
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-6xl w-full mx-auto p-4 sm:p-8">
+
+        <!-- ========================================== -->
+        <!-- TAB 1: GEOMETRIC TILING (GCD & LCM)        -->
+        <!-- ========================================== -->
+        <section id="view-tiling" class="view-section grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 space-y-6">
+                <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-xl">
+                    <span class="text-xs font-bold uppercase tracking-wider text-sky-400 bg-sky-400/10 px-2.5 py-1 rounded-full">Visualizing the Basics</span>
+                    <h2 class="text-2xl font-bold mt-3 text-white">Tiling Rectangles & Building Squares</h2>
+                    <p class="text-slate-300 text-sm leading-relaxed mt-3">
+                        Why do we call it the <strong>Greatest Common Divisor</strong> and <strong>Least Common Multiple</strong>? Geometrically, they solve two dual problems:
+                    </p>
+                    
+                    <div class="mt-4 space-y-4">
+                        <div class="p-4 rounded-xl bg-slate-950 border border-sky-500/30">
+                            <h3 class="text-sky-400 font-semibold text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-compress"></i> GCD: The Largest Square Tile
+                            </h3>
+                            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                                Imagine an <span class="mono text-white" id="txt-a1">12</span> × <span class="mono text-white" id="txt-b1">18</span> floor. What is the largest square tile that can cover it completely without cutting? The side length is <strong class="text-sky-400 mono">GCD(A, B)</strong>. Euclid's algorithm literally chops off the largest possible squares until none remain!
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-950 border border-emerald-500/30">
+                            <h3 class="text-emerald-400 font-semibold text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-expand"></i> LCM: The Smallest Combined Square
+                            </h3>
+                            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                                Now, take <span class="mono text-white" id="txt-a2">12</span> × <span class="mono text-white" id="txt-b2">18</span> bricks. How many bricks do you need to arrange side-by-side to form a giant perfect square? The side length of that giant square is <strong class="text-emerald-400 mono">LCM(A, B)</strong>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex gap-2">
+                        <button id="btn-mode-gcd" onclick="setTilingMode('gcd')" class="flex-1 py-2 px-3 rounded-lg bg-sky-500 text-slate-950 font-bold text-xs shadow-lg transition">Show GCD (Euclidean Chop)</button>
+                        <button id="btn-mode-lcm" onclick="setTilingMode('lcm')" class="flex-1 py-2 px-3 rounded-lg bg-slate-800 text-slate-300 font-bold text-xs hover:bg-slate-700 transition">Show LCM (Square Builder)</button>
+                    </div>
+                </div>
+
+                <!-- Hidden Math Identity Box -->
+                <div class="bg-gradient-to-br from-slate-900 to-slate-800 border border-slate-700 rounded-2xl p-5">
+                    <h4 class="text-xs font-bold uppercase text-amber-400 tracking-wider mb-2"><i class="fa-solid fa-lightbulb mr-1"></i> The Fundamental Identity</h4>
+                    <p class="text-sm text-slate-300">Notice how the area of the LCM square divided by the area of one brick equals the number of bricks needed, which reveals why:</p>
+                    <div class="mt-3 p-3 bg-slate-950 rounded-lg text-center mono text-sm sm:text-base text-amber-300 border border-amber-500/20">
+                        GCD(A, B) × LCM(A, B) = A × B
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col items-center justify-center min-h-[450px]">
+                <div class="w-full flex justify-between items-center mb-4">
+                    <span id="canvas1-title" class="text-sm font-semibold text-sky-400">Euclidean Algorithm: Tiling with Squares</span>
+                    <span id="canvas1-stats" class="text-xs mono text-slate-400 bg-slate-950 px-3 py-1 rounded-full border border-slate-800"></span>
+                </div>
+                <div class="w-full aspect-square max-w-[420px] bg-slate-950 rounded-xl border border-slate-800 p-4 flex items-center justify-center relative">
+                    <canvas id="tilingCanvas" class="w-full h-full"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB 2: HIDDEN LATTICE POINTS               -->
+        <!-- ========================================== -->
+        <section id="view-lattice" class="view-section hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 space-y-6">
+                <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-xl">
+                    <span class="text-xs font-bold uppercase tracking-wider text-purple-400 bg-purple-400/10 px-2.5 py-1 rounded-full">Hidden Usage #1: Coordinate Geometry</span>
+                    <h2 class="text-2xl font-bold mt-3 text-white">Counting Lattice Points on a Line</h2>
+                    <p class="text-slate-300 text-sm leading-relaxed mt-3">
+                        <strong>The Olympiad Problem:</strong> Draw a straight line segment from the origin <span class="mono text-white">(0, 0)</span> to <span class="mono text-white">(A, B)</span> on a grid. How many grid intersections (integer coordinates) does the line pass right through?
+                    </p>
+                    
+                    <div class="mt-4 p-4 rounded-xl bg-slate-950 border border-purple-500/30">
+                        <h3 class="text-purple-400 font-semibold text-sm">The Hidden GCD Secret</h3>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                            To step from <span class="mono">(0,0)</span> to <span class="mono">(A,B)</span> hitting exact grid points, you must divide the rise <span class="mono">B</span> and run <span class="mono">A</span> into equal irreducible steps!
+                        </p>
+                        <ul class="text-xs text-slate-300 mt-3 space-y-1.5 mono">
+                            <li>• Step size: <span class="text-sky-400">(A/GCD, B/GCD)</span></li>
+                            <li>• Number of segments: <span class="text-purple-400 font-bold" id="lat-gcd">6</span></li>
+                            <li>• Total grid points (inclusive): <span class="text-emerald-400 font-bold" id="lat-points">7</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-4 p-4 rounded-xl bg-slate-950 border border-slate-800">
+                        <h4 class="text-xs font-bold uppercase text-amber-400 tracking-wider">Bonus: Pick's Theorem Connection</h4>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                            In any polygon with integer vertices, finding the area requires counting boundary lattice points—which secretly relies on summing <span class="mono text-white">GCD(|x₂-x₁|, |y₂-y₁|)</span> along every edge!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col items-center justify-center min-h-[450px]">
+                <div class="w-full flex justify-between items-center mb-4">
+                    <span class="text-sm font-semibold text-purple-400">Segment from (0,0) to (<span id="lat-coord-a">12</span>, <span id="lat-coord-b">18</span>)</span>
+                    <span class="text-xs text-slate-400">Highlighted dots = Integer Intersections</span>
+                </div>
+                <div class="w-full aspect-square max-w-[420px] bg-slate-950 rounded-xl border border-slate-800 p-4 flex items-center justify-center">
+                    <canvas id="latticeCanvas" class="w-full h-full"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB 3: ARITHMETIC BILLIARDS                -->
+        <!-- ========================================== -->
+        <section id="view-billiards" class="view-section hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 space-y-6">
+                <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-xl">
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-400 bg-amber-400/10 px-2.5 py-1 rounded-full">Hidden Usage #2: Dynamical Systems</span>
+                    <h2 class="text-2xl font-bold mt-3 text-white">Arithmetic Billiards</h2>
+                    <p class="text-slate-300 text-sm leading-relaxed mt-3">
+                        Imagine a billiard table of size <span class="mono text-white">A × B</span> with pockets <em>only</em> at the 4 corners. Shoot a ball from the bottom-left corner at a <strong>45° angle</strong>.
+                    </p>
+                    
+                    <div class="mt-4 space-y-3">
+                        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex justify-between items-center">
+                            <div>
+                                <div class="text-xs text-slate-400">Total Path Length Traveled</div>
+                                <div class="text-xs text-slate-500">Formula: <span class="mono">LCM(A, B) × √2</span></div>
+                            </div>
+                            <div class="text-lg font-bold mono text-emerald-400" id="bil-length">36√2</div>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex justify-between items-center">
+                            <div>
+                                <div class="text-xs text-slate-400">Total Wall Bounces</div>
+                                <div class="text-xs text-slate-500">Formula: <span class="mono">(A + B)/GCD(A,B) - 2</span></div>
+                            </div>
+                            <div class="text-lg font-bold mono text-amber-400" id="bil-bounces">3</div>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex justify-between items-center">
+                            <div>
+                                <div class="text-xs text-slate-400">Destination Pocket</div>
+                                <div class="text-xs text-slate-500">Determined by parity of <span class="mono">A/GCD</span> & <span class="mono">B/GCD</span></div>
+                            </div>
+                            <div class="text-sm font-bold text-sky-400" id="bil-pocket">Top-Left</div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 flex items-center gap-3">
+                        <button onclick="restartBilliards()" class="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-rotate-right"></i> Replay Shot
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col items-center justify-center min-h-[450px]">
+                <div class="w-full flex justify-between items-center mb-4">
+                    <span class="text-sm font-semibold text-amber-400">45° Trajectory Simulation</span>
+                    <span class="text-xs text-slate-400">Unfolding the table reveals why it equals LCM!</span>
+                </div>
+                <div class="w-full aspect-square max-w-[420px] bg-slate-950 rounded-xl border border-slate-800 p-4 flex items-center justify-center">
+                    <canvas id="billiardsCanvas" class="w-full h-full"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB 4: BÉZOUT'S IDENTITY & WATER JUGS      -->
+        <!-- ========================================== -->
+        <section id="view-cryptography" class="view-section hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 space-y-6">
+                <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-xl">
+                    <span class="text-xs font-bold uppercase tracking-wider text-rose-400 bg-rose-400/10 px-2.5 py-1 rounded-full">Hidden Usage #3: Number Theory & RSA</span>
+                    <h2 class="text-2xl font-bold mt-3 text-white">Bézout's Identity & Linear Combinations</h2>
+                    <p class="text-slate-300 text-sm leading-relaxed mt-3">
+                        <strong>The Die Hard Water Jug Riddle:</strong> You have two unmarked jugs of size <span class="mono text-white">A</span> and <span class="mono text-white">B</span>. What amounts of water can you measure?
+                    </p>
+                    
+                    <div class="mt-4 p-4 rounded-xl bg-slate-950 border border-rose-500/30">
+                        <h3 class="text-rose-400 font-semibold text-sm">Bézout's Theorem</h3>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                            You can <strong>only</strong> measure multiples of <span class="mono text-sky-400 font-bold">GCD(A, B)</span>! Specifically, there always exist integers <span class="mono text-white">x</span> and <span class="mono text-white">y</span> such that:
+                        </p>
+                        <div class="mt-3 p-2.5 bg-slate-900 rounded text-center mono text-sm text-rose-300 border border-slate-800" id="bezout-eq">
+                            12(-1) + 18(1) = 6
+                        </div>
+                    </div>
+
+                    <div class="mt-4 p-4 rounded-xl bg-slate-950 border border-slate-800">
+                        <h4 class="text-xs font-bold uppercase text-sky-400 tracking-wider">Why This Powers the Internet (RSA)</h4>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                            When <span class="mono text-white">GCD(A, B) = 1</span> (coprime), Bézout guarantees <span class="mono text-white">Ax + By = 1</span>. In modular arithmetic, this means <span class="mono text-emerald-400">Ax ≡ 1 (mod B)</span>. Finding <span class="mono">x</span> (the modular inverse) is literally how RSA encryption generates your private decryption key from your public key!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between min-h-[450px]">
+                <div>
+                    <h3 class="text-base font-bold text-white">Reachable Targets on the Number Line</h3>
+                    <p class="text-xs text-slate-400 mt-1">Only numbers highlighted in <span class="text-sky-400 font-semibold">blue (multiples of GCD)</span> can ever be formed by adding/subtracting A and B.</p>
+                </div>
+
+                <!-- Visual Number Line Grid -->
+                <div id="number-line-grid" class="grid grid-cols-6 sm:grid-cols-8 gap-2 my-6">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Interactive Linear Combination Builder -->
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                    <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Interactive Combination Tester</div>
+                    <div class="flex flex-wrap items-center justify-center gap-3 mono text-sm sm:text-base">
+                        <span class="text-sky-400 font-bold" id="comb-a">12</span>
+                        <span>×</span>
+                        <input type="number" id="mult-x" value="-1" min="-20" max="20" class="w-16 bg-slate-900 border border-slate-700 rounded p-1 text-center text-white">
+                        <span>+</span>
+                        <span class="text-emerald-400 font-bold" id="comb-b">18</span>
+                        <span>×</span>
+                        <input type="number" id="mult-y" value="1" min="-20" max="20" class="w-16 bg-slate-900 border border-slate-700 rounded p-1 text-center text-white">
+                        <span>=</span>
+                        <span id="comb-result" class="px-3 py-1 rounded bg-sky-500/20 text-sky-300 font-bold border border-sky-500/40">6</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- STATE MANAGEMENT ---
+        let state = {
+            a: 12,
+            b: 18,
+            activeTab: 'tiling',
+            tilingMode: 'gcd', // 'gcd' or 'lcm'
+            billiardAnimId: null,
+            billiardProgress: 0
+        };
+
+        // --- MATH HELPERS ---
+        function gcd(a, b) {
+            a = Math.abs(a);
+            b = Math.abs(b);
+            while (b !== 0) {
+                let t = b;
+                b = a % b;
+                a = t;
+            }
+            return a;
+        }
+
+        function lcm(a, b) {
+            if (a === 0 || b === 0) return 0;
+            return Math.abs(a * b) / gcd(a, b);
+        }
+
+        // Extended Euclidean Algorithm for Bézout's Identity: ax + by = gcd(a, b)
+        function extendedGcd(a, b) {
+            if (a === 0) return { g: b, x: 0, y: 1 };
+            let res = extendedGcd(b % a, a);
+            let x = res.y - Math.floor(b / a) * res.x;
+            let y = res.x;
+            return { g: res.g, x: x, y: y };
+        }
+
+        // --- UI & NAVIGATION ---
+        function switchTab(tabId) {
+            state.activeTab = tabId;
+            
+            // Update Tab Buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active', 'text-sky-400');
+                btn.classList.add('text-slate-400');
+            });
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            activeBtn.classList.add('tab-active');
+            activeBtn.classList.remove('text-slate-400');
+
+            // Update Views
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`view-${tabId}`).classList.remove('hidden');
+
+            // Trigger specific renders
+            renderAll();
+            if (tabId === 'billiards') {
+                restartBilliards();
+            }
+        }
+
+        function setTilingMode(mode) {
+            state.tilingMode = mode;
+            const btnGcd = document.getElementById('btn-mode-gcd');
+            const btnLcm = document.getElementById('btn-mode-lcm');
+
+            if (mode === 'gcd') {
+                btnGcd.className = "flex-1 py-2 px-3 rounded-lg bg-sky-500 text-slate-950 font-bold text-xs shadow-lg transition";
+                btnLcm.className = "flex-1 py-2 px-3 rounded-lg bg-slate-800 text-slate-300 font-bold text-xs hover:bg-slate-700 transition";
+            } else {
+                btnLcm.className = "flex-1 py-2 px-3 rounded-lg bg-emerald-500 text-slate-950 font-bold text-xs shadow-lg transition";
+                btnGcd.className = "flex-1 py-2 px-3 rounded-lg bg-slate-800 text-slate-300 font-bold text-xs hover:bg-slate-700 transition";
+            }
+            drawTilingCanvas();
+        }
+
+        // --- CANVAS RESIZING HELPER ---
+        function setupCanvas(canvas) {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            const size = Math.min(rect.width - 32, rect.height - 32);
+            canvas.width = size * dpr;
+            canvas.height = size * dpr;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+            return { ctx, size };
+        }
+
+        // --- TAB 1: TILING CANVAS ---
+        function drawTilingCanvas() {
+            const canvas = document.getElementById('tilingCanvas');
+            if (!canvas || state.activeTab !== 'tiling') return;
+            const { ctx, size } = setupCanvas(canvas);
+            ctx.clearRect(0, 0, size, size);
+
+            const a = state.a;
+            const b = state.b;
+            const g = gcd(a, b);
+            const l = lcm(a, b);
+
+            const titleEl = document.getElementById('canvas1-title');
+            const statsEl = document.getElementById('canvas1-stats');
+
+            if (state.tilingMode === 'gcd') {
+                titleEl.textContent = `Euclidean Chop: Covering ${a}×${b} with ${g}×${g} squares`;
+                titleEl.className = "text-sm font-semibold text-sky-400";
+                statsEl.textContent = `${(a/g)*(b/g)} tiles of size ${g}×${g}`;
+
+                // Scale to fit A x B
+                const scale = (size - 20) / Math.max(a, b);
+                const w = a * scale;
+                const h = b * scale;
+                const offsetX = (size - w) / 2;
+                const offsetY = (size - h) / 2;
+
+                // Draw Euclidean Algorithm steps visually
+                let remA = a, remB = b;
+                let curX = offsetX, curY = offsetY;
+                const colors = ['rgba(56, 189, 248, 0.25)', 'rgba(168, 85, 247, 0.25)', 'rgba(245, 158, 11, 0.25)', 'rgba(244, 63, 94, 0.25)'];
+                let step = 0;
+
+                while (remA > 0 && remB > 0) {
+                    ctx.fillStyle = colors[step % colors.length];
+                    ctx.strokeStyle = '#38bdf8';
+                    ctx.lineWidth = 1.5;
+
+                    if (remA >= remB) {
+                        let sq = remB * scale;
+                        ctx.fillRect(curX, curY, sq, sq);
+                        ctx.strokeRect(curX, curY, sq, sq);
+                        curX += sq;
+                        remA -= remB;
+                    } else {
+                        let sq = remA * scale;
+                        ctx.fillRect(curX, curY, sq, sq);
+                        ctx.strokeRect(curX, curY, sq, sq);
+                        curY += sq;
+                        remB -= remA;
+                    }
+                    step++;
+                }
+
+                // Overlay fine GCD grid
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+                ctx.lineWidth = 1;
+                const tilePx = g * scale;
+                for (let x = 0; x <= a; x += g) {
+                    ctx.beginPath();
+                    ctx.moveTo(offsetX + x * scale, offsetY);
+                    ctx.lineTo(offsetX + x * scale, offsetY + h);
+                    ctx.stroke();
+                }
+                for (let y = 0; y <= b; y += g) {
+                    ctx.beginPath();
+                    ctx.moveTo(offsetX, offsetY + y * scale);
+                    ctx.lineTo(offsetX + w, offsetY + y * scale);
+                    ctx.stroke();
+                }
+
+            } else {
+                // LCM Mode: Building an L x L square out of A x B bricks
+                titleEl.textContent = `Square Builder: Stacking ${a}×${b} bricks into a ${l}×${l} square`;
+                titleEl.className = "text-sm font-semibold text-emerald-400";
+                const cols = l / a;
+                const rows = l / b;
+                statsEl.textContent = `${cols}×${rows} = ${cols*rows} bricks`;
+
+                const scale = (size - 20) / l;
+                const totalPx = l * scale;
+                const offsetX = (size - totalPx) / 2;
+                const offsetY = (size - totalPx) / 2;
+
+                const brickW = a * scale;
+                const brickH = b * scale;
+
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        ctx.fillStyle = (r + c) % 2 === 0 ? 'rgba(16, 185, 129, 0.2)' : 'rgba(56, 189, 248, 0.15)';
+                        ctx.strokeStyle = '#10b981';
+                        ctx.lineWidth = 1.5;
+                        ctx.fillRect(offsetX + c * brickW, offsetY + r * brickH, brickW, brickH);
+                        ctx.strokeRect(offsetX + c * brickW, offsetY + r * brickH, brickW, brickH);
+                    }
+                }
+            }
+        }
+
+        // --- TAB 2: LATTICE CANVAS ---
+        function drawLatticeCanvas() {
+            const canvas = document.getElementById('latticeCanvas');
+            if (!canvas || state.activeTab !== 'lattice') return;
+            const { ctx, size } = setupCanvas(canvas);
+            ctx.clearRect(0, 0, size, size);
+
+            const a = state.a;
+            const b = state.b;
+            const g = gcd(a, b);
+            const maxDim = Math.max(a, b);
+            const pad = 24;
+            const gridSize = size - pad * 2;
+            const step = gridSize / maxDim;
+
+            // Draw Grid Lines
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= maxDim; i++) {
+                // Vertical
+                ctx.beginPath();
+                ctx.moveTo(pad + i * step, pad);
+                ctx.lineTo(pad + i * step, pad + gridSize);
+                ctx.stroke();
+                // Horizontal
+                ctx.beginPath();
+                ctx.moveTo(pad, pad + gridSize - i * step);
+                ctx.lineTo(pad + gridSize, pad + gridSize - i * step);
+                ctx.stroke();
+            }
+
+            // Draw Line Segment from (0,0) to (A,B)
+            const startX = pad;
+            const startY = pad + gridSize;
+            const endX = pad + a * step;
+            const endY = pad + gridSize - b * step;
+
+            ctx.strokeStyle = '#c084fc';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(startX, startY);
+            ctx.lineTo(endX, endY);
+            ctx.stroke();
+
+            // Highlight Lattice Points on the Segment
+            const stepX = a / g;
+            const stepY = b / g;
+
+            for (let k = 0; k <= g; k++) {
+                const lx = k * stepX;
+                const ly = k * stepY;
+                const px = pad + lx * step;
+                const py = pad + gridSize - ly * step;
+
+                ctx.fillStyle = '#38bdf8';
+                ctx.beginPath();
+                ctx.arc(px, py, 5, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.strokeStyle = '#0f172a';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+            }
+        }
+
+        // --- TAB 3: ARITHMETIC BILLIARDS ---
+        function restartBilliards() {
+            if (state.billiardAnimId) cancelAnimationFrame(state.billiardAnimId);
+            state.billiardProgress = 0;
+            animateBilliards();
+        }
+
+        function animateBilliards() {
+            const canvas = document.getElementById('billiardsCanvas');
+            if (!canvas || state.activeTab !== 'billiards') return;
+            const { ctx, size } = setupCanvas(canvas);
+            
+            const a = state.a;
+            const b = state.b;
+            const g = gcd(a, b);
+            const l = lcm(a, b);
+
+            const pad = 25;
+            const scale = (size - pad * 2) / Math.max(a, b);
+            const w = a * scale;
+            const h = b * scale;
+            const ox = (size - w) / 2;
+            const oy = (size - h) / 2;
+
+            ctx.clearRect(0, 0, size, size);
+
+            // Draw Table Felt
+            ctx.fillStyle = '#064e3b'; // Deep emerald felt
+            ctx.fillRect(ox, oy, w, h);
+
+            // Draw Subtle Unit Grid
+            ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+            ctx.lineWidth = 1;
+            for (let x = 1; x < a; x++) {
+                ctx.beginPath();
+                ctx.moveTo(ox + x * scale, oy);
+                ctx.lineTo(ox + x * scale, oy + h);
+                ctx.stroke();
+            }
+            for (let y = 1; y < b; y++) {
+                ctx.beginPath();
+                ctx.moveTo(ox, oy + y * scale);
+                ctx.lineTo(ox + w, oy + y * scale);
+                ctx.stroke();
+            }
+
+            // Draw Table Border
+            ctx.strokeStyle = '#f59e0b';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(ox, oy, w, h);
+
+            // Draw Corner Pockets
+            const corners = [[ox, oy], [ox + w, oy], [ox, oy + h], [ox + w, oy + h]];
+            corners.forEach(([cx, cy]) => {
+                ctx.fillStyle = '#0f172a';
+                ctx.beginPath();
+                ctx.arc(cx, cy, 7, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#fbbf24';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+            });
+
+            // Calculate Trajectory Points (in grid units from bottom-left (0,0))
+            // Ball moves at 45 deg: dx = ±1, dy = ±1 per unit time until t = LCM(a, b)
+            const totalSteps = l;
+            const currentSteps = Math.min(state.billiardProgress, totalSteps);
+
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+
+            let x = 0, y = 0;
+            let vx = 1, vy = 1;
+            ctx.moveTo(ox, oy + h);
+
+            // Step unit by unit for exact bounce precision
+            const wholeSteps = Math.floor(currentSteps);
+            for (let s = 0; s < wholeSteps; s++) {
+                x += vx;
+                y += vy;
+                ctx.lineTo(ox + x * scale, oy + h - y * scale);
+                if (x === 0 || x === a) vx = -vx;
+                if (y === 0 || y === b) vy = -vy;
+            }
+
+            // Fractional step for smooth animation
+            const frac = currentSteps - wholeSteps;
+            let ballX = x + vx * frac;
+            let ballY = y + vy * frac;
+            ctx.lineTo(ox + ballX * scale, oy + h - ballY * scale);
+            ctx.stroke();
+
+            // Draw Ball
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(ox + ballX * scale, oy + h - ballY * scale, 5, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (state.billiardProgress < totalSteps) {
+                // Speed proportional to LCM so animation finishes in ~3 seconds
+                state.billiardProgress += Math.max(0.2, totalSteps / 150);
+                state.billiardAnimId = requestAnimationFrame(animateBilliards);
+            }
+        }
+
+        // --- TAB 4: BÉZOUT & NUMBER LINE ---
+        function updateBezoutView() {
+            const a = state.a;
+            const b = state.b;
+            const g = gcd(a, b);
+            const bez = extendedGcd(a, b);
+
+            document.getElementById('bezout-eq').textContent = `${a}(${bez.x}) + ${b}(${bez.y}) = ${g}`;
+            document.getElementById('comb-a').textContent = a;
+            document.getElementById('comb-b').textContent = b;
+
+            // Update interactive tester default values to Bézout's solution
+            const multX = document.getElementById('mult-x');
+            const multY = document.getElementById('mult-y');
+            if (document.activeElement !== multX && document.activeElement !== multY) {
+                multX.value = bez.x;
+                multY.value = bez.y;
+            }
+            updateCombinationResult();
+
+            // Render Number Line Grid (1 to 32)
+            const grid = document.getElementById('number-line-grid');
+            grid.innerHTML = '';
+            for (let n = 1; n <= 32; n++) {
+                const isMultiple = (n % g === 0);
+                const cell = document.createElement('div');
+                cell.className = isMultiple 
+                    ? 'p-2 rounded-lg bg-sky-500/20 border border-sky-500/50 text-sky-300 font-bold mono text-center text-xs shadow-sm'
+                    : 'p-2 rounded-lg bg-slate-950 border border-slate-800/80 text-slate-600 mono text-center text-xs';
+                cell.textContent = n;
+                if (isMultiple) {
+                    cell.title = `Reachable! ${n} is a multiple of GCD(${a},${b}) = ${g}`;
+                }
+                grid.appendChild(cell);
+            }
+        }
+
+        function updateCombinationResult() {
+            const x = parseInt(document.getElementById('mult-x').value) || 0;
+            const y = parseInt(document.getElementById('mult-y').value) || 0;
+            const res = state.a * x + state.b * y;
+            const resEl = document.getElementById('comb-result');
+            resEl.textContent = res;
+        }
+
+        // --- MASTER UPDATE FUNCTION ---
+        function renderAll() {
+            const a = state.a;
+            const b = state.b;
+            const g = gcd(a, b);
+            const l = lcm(a, b);
+
+            // Global Header Stats
+            document.getElementById('globalGcd').textContent = g;
+            document.getElementById('globalLcm').textContent = l;
+
+            // Tab 1 Text
+            document.getElementById('txt-a1').textContent = a;
+            document.getElementById('txt-b1').textContent = b;
+            document.getElementById('txt-a2').textContent = a;
+            document.getElementById('txt-b2').textContent = b;
+            drawTilingCanvas();
+
+            // Tab 2 Text & Canvas
+            document.getElementById('lat-gcd').textContent = g;
+            document.getElementById('lat-points').textContent = g + 1;
+            document.getElementById('lat-coord-a').textContent = a;
+            document.getElementById('lat-coord-b').textContent = b;
+            drawLatticeCanvas();
+
+            // Tab 3 Text
+            document.getElementById('bil-length').textContent = `${l}√2`;
+            const bounces = (a / g) + (b / g) - 2;
+            document.getElementById('bil-bounces').textContent = bounces;
+            
+            const pA = (a / g) % 2;
+            const pB = (b / g) % 2;
+            let pocket = "Top-Right";
+            if (pA === 1 && pB === 0) pocket = "Bottom-Right";
+            if (pA === 0 && pB === 1) pocket = "Top-Left";
+            document.getElementById('bil-pocket').textContent = pocket;
+
+            // Tab 4
+            updateBezoutView();
+        }
+
+        // --- EVENT LISTENERS ---
+        document.getElementById('numA').addEventListener('input', (e) => {
+            let val = parseInt(e.target.value);
+            if (val >= 1 && val <= 60) {
+                state.a = val;
+                renderAll();
+                if (state.activeTab === 'billiards') restartBilliards();
+            }
+        });
+
+        document.getElementById('numB').addEventListener('input', (e) => {
+            let val = parseInt(e.target.value);
+            if (val >= 1 && val <= 60) {
+                state.b = val;
+                renderAll();
+                if (state.activeTab === 'billiards') restartBilliards();
+            }
+        });
+
+        document.getElementById('mult-x').addEventListener('input', updateCombinationResult);
+        document.getElementById('mult-y').addEventListener('input', updateCombinationResult);
+
+        window.addEventListener('resize', () => {
+            drawTilingCanvas();
+            drawLatticeCanvas();
+        });
+
+        // Initial Render
+        window.onload = () => {
+            renderAll();
+        };
+    </script>
+</body>
+</html>

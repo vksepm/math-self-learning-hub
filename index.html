@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Self-Learning Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .card { transition: transform .18s ease, box-shadow .18s ease; }
+    .card:hover { transform: translateY(-4px); }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50/40 to-slate-100 text-slate-900">
+
+  <header class="border-b border-slate-200 bg-white/80 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-indigo-600 flex items-center justify-center text-white text-xl font-mono font-bold shadow-lg shadow-indigo-500/30">
+          ∑
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Math Self-Learning Hub</h1>
+          <p class="text-xs text-slate-500">Self-hosted interactive concept explorer</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-xs text-slate-500 bg-slate-100 px-3 py-1.5 rounded-lg">
+        <i class="fa-solid fa-folder-open"></i>
+        <span>Standalone · open <span class="mono font-semibold text-indigo-600">index.html</span> in any browser</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-10">
+
+    <section class="text-center space-y-3">
+      <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-100 px-3 py-1 rounded-full">Interactive Concepts</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Pick a concept and explore</h2>
+      <p class="text-slate-600 max-w-2xl mx-auto leading-relaxed">
+        Each page is a self-contained, interactive lesson. Use the floating navigation dock at the bottom of any page to jump between concepts, or use the cards below.
+      </p>
+    </section>
+
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Card 1 -->
+      <a href="concepts/modular-arithmetic.html" class="card group block bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl overflow-hidden">
+        <div class="h-2 bg-gradient-to-r from-indigo-500 to-violet-500"></div>
+        <div class="p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl font-mono font-bold">≡</div>
+            <span class="text-xs font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">Number Theory</span>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold group-hover:text-indigo-600 transition">Modular Arithmetic</h3>
+            <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+              Visual clock, congruence, superpowers, and hidden applications — Diophantine equations, games, tilings, cryptography.
+            </p>
+          </div>
+          <div class="flex items-center justify-between text-xs text-slate-500">
+            <span><i class="fa-solid fa-circle-play mr-1"></i> Interactive SVG clock</span>
+            <span class="font-semibold text-indigo-600 group-hover:translate-x-1 transition inline-block">Open <i class="fa-solid fa-arrow-right ml-1"></i></span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 2 -->
+      <a href="concepts/gcd-lcm-geometry.html" class="card group block bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl overflow-hidden">
+        <div class="h-2 bg-gradient-to-r from-sky-500 to-emerald-500"></div>
+        <div class="p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-shapes"></i>
+            </div>
+            <span class="text-xs font-semibold text-sky-600 bg-sky-50 px-2.5 py-1 rounded-full">Geometry</span>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold group-hover:text-sky-600 transition">Hidden Geometry of GCD &amp; LCM</h3>
+            <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+              Tiling rectangles, lattice points, arithmetic billiards, Bézout identity and water jugs — with live canvases.
+            </p>
+          </div>
+          <div class="flex items-center justify-between text-xs text-slate-500">
+            <span><i class="fa-solid fa-border-all mr-1"></i> 4 interactive tabs</span>
+            <span class="font-semibold text-sky-600 group-hover:translate-x-1 transition inline-block">Open <i class="fa-solid fa-arrow-right ml-1"></i></span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 3 -->
+      <a href="concepts/gcd-lcm-state-machine.html" class="card group block bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl overflow-hidden">
+        <div class="h-2 bg-gradient-to-r from-blue-600 to-indigo-600"></div>
+        <div class="p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center">
+              <i class="fa-solid fa-cpu"></i>
+            </div>
+            <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full">State Machine</span>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold group-hover:text-blue-600 transition">GCD &amp; LCM Modular Machine</h3>
+            <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+              Prime dichotomy, mod-p countdown, bridge to p², doubling mod p, practice problem and full walkthrough.
+            </p>
+          </div>
+          <div class="flex items-center justify-between text-xs text-slate-500">
+            <span><i class="fa-solid fa-list-ol mr-1"></i> 6-step guided path</span>
+            <span class="font-semibold text-blue-600 group-hover:translate-x-1 transition inline-block">Open <i class="fa-solid fa-arrow-right ml-1"></i></span>
+          </div>
+        </div>
+      </a>
+
+    </section>
+
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+      <h3 class="text-lg font-bold">How to use (no install required)</h3>
+      <p class="text-sm text-slate-600 mt-1">Everything is plain HTML. No npm, no build step, no server.</p>
+      <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-600">
+        <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+          <div class="font-bold text-slate-800 mb-0.5">1. Open</div>
+          <div>Double-click <span class="mono">index.html</span> in your file manager (or drag it into a browser).</div>
+        </div>
+        <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+          <div class="font-bold text-slate-800 mb-0.5">2. Navigate</div>
+          <div>Use the cards above or the floating dock at the bottom of every page.</div>
+        </div>
+        <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+          <div class="font-bold text-slate-800 mb-0.5">3. Share</div>
+          <div>Copy the whole folder — it works anywhere, online or offline (CDN assets need internet).</div>
+        </div>
+      </div>
+      <p class="text-xs text-slate-400 mt-4">
+        Optional: a <span class="mono">server.js</span> is still included if you ever want <span class="mono">npm start</span>, but it is not required.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 py-6 text-center text-xs text-slate-500">
+    Math Self-Learning Hub · self-hosted · all concept pages are offline-capable except CDN assets
+  </footer>
+
+  <script src="nav.js" defer></script>
+</body>
+</html>

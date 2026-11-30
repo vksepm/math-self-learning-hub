@@ -1,0 +1,21 @@
+# Math Self-Learning Hub
+
+A standalone, self-contained webapp bundling interactive math concept pages behind a single index for easy navigation. **No install, no build, no server required.**
+
+## How to use
+
+1. Open `index.html` in any browser (double-click it, or drag it into a browser window).
+2. Use the cards on the index page, or the floating navigation dock at the bottom of every page, to move between concepts.
+3. Copy/share the whole folder — it works anywhere (CDN assets need internet; everything else is offline-capable).
+
+## Contents
+
+- `index.html` — landing page with cards linking to each concept
+- `concepts/modular-arithmetic.html` — Modular Arithmetic visual guide
+- `concepts/gcd-lcm-geometry.html` — Hidden Geometry of GCD & LCM
+- `concepts/gcd-lcm-state-machine.html` — GCD & LCM Modular State Machine
+- `nav.js` — shared floating navigation dock injected into every page
+
+## Notes
+
+No server, no npm, no build step. The app is pure HTML/CSS/JS and works offline (CDN assets need internet).

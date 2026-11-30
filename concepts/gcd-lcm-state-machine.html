@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Concept Explorer — GCD/LCM Modular Machine</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap');
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .tab-btn.active {
+      background-color: #1e293b;
+      color: #ffffff;
+      border-color: #1e293b;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    input[type="range"] {
+      accent-color: #2563eb;
+    }
+  </style>
+    <script src="../nav.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center shadow-inner">
+          <i data-lucide="cpu" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-blue-400">Math Concept Explorer</span>
+          <h1 class="text-lg sm:text-xl font-bold leading-tight">GCD &amp; LCM Modular State Machine</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-xs text-slate-300 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700">
+        <i data-lucide="layers" class="w-4 h-4 text-blue-400"></i>
+        <span>4 Core Concepts &rarr; Practice Problem &rarr; Full Walkthrough</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Stepper -->
+  <nav class="bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 overflow-x-auto">
+      <div class="flex items-center gap-2 min-w-max" id="nav-tabs">
+        <button data-tab="0" class="tab-btn active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-200 text-slate-700 hover:bg-slate-100 transition flex items-center gap-2">
+          <span class="w-5 h-5 rounded-full bg-blue-500/20 text-blue-600 flex items-center justify-center text-xs font-bold">1</span>
+          Prime Dichotomy
+        </button>
+        <button data-tab="1" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-200 text-slate-700 hover:bg-slate-100 transition flex items-center gap-2">
+          <span class="w-5 h-5 rounded-full bg-blue-500/20 text-blue-600 flex items-center justify-center text-xs font-bold">2</span>
+          Phase 1: Mod $p$ Countdown
+        </button>
+        <button data-tab="2" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-200 text-slate-700 hover:bg-slate-100 transition flex items-center gap-2">
+          <span class="w-5 h-5 rounded-full bg-blue-500/20 text-blue-600 flex items-center justify-center text-xs font-bold">3</span>
+          Bridge to $p^2$
+        </button>
+        <button data-tab="3" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-200 text-slate-700 hover:bg-slate-100 transition flex items-center gap-2">
+          <span class="w-5 h-5 rounded-full bg-blue-500/20 text-blue-600 flex items-center justify-center text-xs font-bold">4</span>
+          Phase 2: Doubling Mod $p$
+        </button>
+        <div class="h-6 w-px bg-slate-200 mx-1"></div>
+        <button data-tab="4" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-emerald-200 bg-emerald-50/60 text-emerald-800 hover:bg-emerald-100 transition flex items-center gap-2">
+          <i data-lucide="target" class="w-4 h-4 text-emerald-600"></i>
+          Practice Problem
+        </button>
+        <button data-tab="5" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-indigo-200 bg-indigo-50/60 text-indigo-800 hover:bg-indigo-100 transition flex items-center gap-2">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-600"></i>
+          Original Problem Solution
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Problem Statement Banner -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 mb-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <span class="px-2 py-0.5 text-xs font-bold rounded bg-slate-100 text-slate-700">Target Problem</span>
+          <span class="text-xs text-slate-500">Note: $289 = 17^2$</span>
+        </div>
+        <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
+          A machine initially displays $1$. Each press replaces $n$ with
+          <span class="font-semibold text-blue-700">$n + \gcd(n, 17) + \operatorname{lcm}(n, 17)$</span>.
+          How many presses are needed for the displayed number to be divisible by $289$ for the first time?
+        </p>
+      </div>
+      <div class="shrink-0 flex items-center gap-2 text-xs font-mono bg-slate-50 border border-slate-200 px-3 py-2 rounded-xl">
+        <span>Options:</span>
+        <span class="font-semibold text-slate-700">16, 20, 23, 24, 32</span>
+      </div>
+    </div>
+
+    <!-- TAB 0: CONCEPT 1 -->
+    <section id="tab-0" class="tab-panel fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-6 sm:p-8 border-b border-slate-100">
+          <div class="flex items-center gap-2 text-blue-600 font-semibold text-sm mb-2">
+            <span>Concept 1 of 4</span>
+            <span>&bull;</span>
+            <span>Simplifying the Update Rule</span>
+          </div>
+          <h2 class="text-2xl font-bold text-slate-900 mb-3">The Prime Divisibility Dichotomy</h2>
+          <p class="text-slate-600 leading-relaxed mb-4">
+            Because $p = 17$ is a <strong>prime number</strong>, any positive integer $n$ falls into one of only two mutually exclusive cases with respect to $p$:
+          </p>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+              <div class="font-bold text-amber-900 mb-1">Case A: $p \nmid n$ ($n$ is NOT a multiple of $p$)</div>
+              <ul class="text-sm text-amber-900/90 space-y-1.5 list-disc list-inside">
+                <li>$\gcd(n, p) = 1$</li>
+                <li>$\operatorname{lcm}(n, p) = p \cdot n$</li>
+                <li>New value: $f(n) = n + 1 + pn = \mathbf{(p+1)n + 1}$</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200">
+              <div class="font-bold text-indigo-900 mb-1">Case B: $p \mid n$ ($n$ IS a multiple of $p$)</div>
+              <ul class="text-sm text-indigo-900/90 space-y-1.5 list-disc list-inside">
+                <li>$\gcd(n, p) = p$</li>
+                <li>$\operatorname{lcm}(n, p) = n$</li>
+                <li>New value: $f(n) = n + p + n = \mathbf{2n + p}$</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Rule Tester -->
+        <div class="p-6 sm:p-8 bg-slate-50">
+          <h3 class="text-base font-bold text-slate-800 mb-1 flex items-center gap-2">
+            <i data-lucide="sliders" class="w-4 h-4 text-blue-600"></i>
+            Interactive Rule Branch Inspector
+          </h3>
+          <p class="text-sm text-slate-600 mb-4">Pick a prime $p$ and test any starting integer $n$ to see which branch fires and how the formula collapses.</p>
+
+          <div class="grid sm:grid-cols-3 gap-4 mb-5">
+            <div class="bg-white p-4 rounded-xl border border-slate-200">
+              <label class="block text-xs font-semibold text-slate-500 uppercase mb-1.5">Prime $p$</label>
+              <select id="c1-prime" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono text-sm font-semibold">
+                <option value="5">p = 5</option>
+                <option value="7">p = 7</option>
+                <option value="11">p = 11</option>
+                <option value="17" selected>p = 17 (Problem)</option>
+              </select>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-slate-200 sm:col-span-2">
+              <div class="flex justify-between items-center mb-1.5">
+                <label class="text-xs font-semibold text-slate-500 uppercase">Input Integer $n$</label>
+                <span id="c1-n-display" class="font-mono font-bold text-blue-700 text-base">n = 1</span>
+              </div>
+              <input id="c1-n-slider" type="range" min="1" max="68" value="1" class="w-full cursor-pointer" />
+              <div class="flex justify-between text-xs text-slate-400 mt-1">
+                <span>1</span>
+                <span>Try multiples like 17, 34, 51!</span>
+                <span>68</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="c1-output" class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="mt-6 flex justify-end">
+            <button onclick="switchTab(1)" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm flex items-center gap-2 transition shadow-sm">
+              Next: Phase 1 (Mod $p$ Countdown)
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: CONCEPT 2 -->
+    <section id="tab-1" class="tab-panel hidden fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-6 sm:p-8 border-b border-slate-100">
+          <div class="flex items-center gap-2 text-blue-600 font-semibold text-sm mb-2">
+            <span>Concept 2 of 4</span>
+            <span>&bull;</span>
+            <span>Phase 1 Dynamics</span>
+          </div>
+          <h2 class="text-2xl font-bold text-slate-900 mb-3">Modular Arithmetic Reveals a +1 Counter</h2>
+          <p class="text-slate-600 leading-relaxed mb-4">
+            The numbers generated by $n \mapsto 18n + 1$ grow exponentially huge ($1 \to 19 \to 343 \to 6175 \dots$). Instead of computing the exact integers, look at their remainders modulo $p$:
+          </p>
+          <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 text-slate-800 text-sm sm:text-base">
+            When $p \nmid n$, we have $f(n) = (p+1)n + 1$. Taking $\pmod p$:
+            <div class="my-2 text-center font-bold text-blue-900 text-lg">
+              $(p+1)n + 1 \equiv 1 \cdot n + 1 \equiv n + 1 \pmod p$
+            </div>
+            Every press simply <strong>adds $1$ to the remainder mod $p$</strong>! Starting at $n_0 = 1 \equiv 1 \pmod p$, after $k$ presses ($1 \le k \le p-1$):
+            <div class="mt-1 text-center font-semibold">
+              $n_k \equiv k + 1 \pmod p$
+            </div>
+            Therefore, $n_k$ reaches a multiple of $p$ ($n_k \equiv 0 \pmod p$) for the very first time at <strong>$k = p - 1$ presses</strong>!
+          </div>
+        </div>
+
+        <!-- Interactive Mod p Clock Stepper -->
+        <div class="p-6 sm:p-8 bg-slate-50">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                <i data-lucide="rotate-cw" class="w-4 h-4 text-blue-600"></i>
+                Interactive Phase 1 Stepper (Mod $p$ Orbit)
+              </h3>
+              <p class="text-sm text-slate-600">Step press-by-press from $k=0$ until $n_k$ becomes divisible by $p$.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="c2-prime" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white font-mono text-sm font-semibold">
+                <option value="5">p = 5</option>
+                <option value="7">p = 7</option>
+                <option value="11">p = 11</option>
+                <option value="17" selected>p = 17</option>
+              </select>
+              <button id="c2-step-btn" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">
+                +1 Press
+              </button>
+              <button id="c2-reset-btn" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-sm font-semibold transition">
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <!-- Visual Residue Pills -->
+          <div id="c2-pills" class="flex flex-wrap gap-2 mb-5"></div>
+
+          <!-- Current State Card -->
+          <div id="c2-status" class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm"></div>
+
+          <div class="mt-6 flex justify-between">
+            <button onclick="switchTab(0)" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-sm flex items-center gap-2 transition">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              Previous
+            </button>
+            <button onclick="switchTab(2)" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm flex items-center gap-2 transition shadow-sm">
+              Next: Bridge to $p^2$
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CONCEPT 3 -->
+    <section id="tab-2" class="tab-panel hidden fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-6 sm:p-8 border-b border-slate-100">
+          <div class="flex items-center gap-2 text-blue-600 font-semibold text-sm mb-2">
+            <span>Concept 3 of 4</span>
+            <span>&bull;</span>
+            <span>Crucial Checkpoint</span>
+          </div>
+          <h2 class="text-2xl font-bold text-slate-900 mb-3">Why Doesn't $n_{p-1}$ Hit $p^2$ Right Away?</h2>
+          <p class="text-slate-600 leading-relaxed mb-4">
+            A common trap is thinking $n_{p-1}$ might already be divisible by $p^2$ (or wondering what its remainder modulo $p^2$ is). Let's compute $n_{p-1} \pmod{p^2}$!
+          </p>
+          <div class="p-4 rounded-xl bg-purple-50 border border-purple-200 text-slate-800 text-sm sm:text-base space-y-2">
+            <p>
+              In Phase 1, the recurrence is $n_k = (p+1)n_{k-1} + 1$. Since $(p+1) - 1 = p$, we can write:
+              $$n_k + \frac{1}{p} = (p+1)\left(n_{k-1} + \frac{1}{p}\right) \implies p \cdot n_k + 1 = (p+1)^k (p \cdot 1 + 1) = (p+1)^{k+1}$$
+            </p>
+            <p>
+              Expanding $(p+1)^{k+1}$ using the Binomial Theorem modulo $p^3$:
+              $$(p+1)^{k+1} \equiv 1 + (k+1)p + \binom{k+1}{2}p^2 \pmod{p^3}$$
+            </p>
+            <p>
+              Subtract $1$ and divide by $p$ to get $n_k \pmod{p^2}$:
+              $$n_k \equiv (k+1) + \frac{k(k+1)}{2}p \pmod{p^2}$$
+            </p>
+            <div class="p-3 rounded-lg bg-white border border-purple-200 font-semibold text-purple-950">
+              Plug in $k = p - 1$:
+              $$n_{p-1} \equiv p + \frac{(p-1)p}{2}p = p + \frac{p-1}{2}p^2 \equiv \mathbf{p \pmod{p^2}}$$
+              (for any odd prime $p$). That means $n_{p-1} = p \cdot m$ where $m \equiv \mathbf{1 \pmod p}$!
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Binomial Check -->
+        <div class="p-6 sm:p-8 bg-slate-50">
+          <h3 class="text-base font-bold text-slate-800 mb-1 flex items-center gap-2">
+            <i data-lucide="search-check" class="w-4 h-4 text-purple-600"></i>
+            Interactive Verification at $k = p - 1$
+          </h3>
+          <p class="text-sm text-slate-600 mb-4">Compare the exact value of $n_{p-1}$ with its remainders modulo $p$ and modulo $p^2$ across different odd primes.</p>
+
+          <div class="flex flex-wrap gap-2 mb-4" id="c3-prime-btns">
+            <button data-p="3" class="c3-p-btn px-4 py-2 rounded-lg border border-slate-300 bg-white font-mono text-sm font-semibold hover:bg-slate-100">p = 3 (p&sup2; = 9)</button>
+            <button data-p="5" class="c3-p-btn px-4 py-2 rounded-lg border border-slate-300 bg-white font-mono text-sm font-semibold hover:bg-slate-100">p = 5 (p&sup2; = 25)</button>
+            <button data-p="7" class="c3-p-btn px-4 py-2 rounded-lg border border-slate-300 bg-white font-mono text-sm font-semibold hover:bg-slate-100">p = 7 (p&sup2; = 49)</button>
+            <button data-p="11" class="c3-p-btn px-4 py-2 rounded-lg border border-slate-300 bg-white font-mono text-sm font-semibold hover:bg-slate-100">p = 11 (p&sup2; = 121)</button>
+            <button data-p="17" class="c3-p-btn px-4 py-2 rounded-lg border border-purple-600 bg-purple-600 text-white font-mono text-sm font-semibold">p = 17 (p&sup2; = 289)</button>
+          </div>
+
+          <div id="c3-card" class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm"></div>
+
+          <div class="mt-6 flex justify-between">
+            <button onclick="switchTab(1)" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-sm flex items-center gap-2 transition">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              Previous
+            </button>
+            <button onclick="switchTab(3)" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm flex items-center gap-2 transition shadow-sm">
+              Next: Phase 2 (Doubling Mod $p$)
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CONCEPT 4 -->
+    <section id="tab-3" class="tab-panel hidden fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-6 sm:p-8 border-b border-slate-100">
+          <div class="flex items-center gap-2 text-blue-600 font-semibold text-sm mb-2">
+            <span>Concept 4 of 4</span>
+            <span>&bull;</span>
+            <span>Phase 2 Dynamics</span>
+          </div>
+          <h2 class="text-2xl font-bold text-slate-900 mb-3">Quotient Doubling &amp; Multiplicative Order</h2>
+          <p class="text-slate-600 leading-relaxed mb-4">
+            Once $p \mid n$, Case B takes over permanently! Since $n = p \cdot m$ is a multiple of $p$:
+          </p>
+          <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200 text-slate-800 text-sm sm:text-base space-y-2">
+            <p>
+              $$f(p \cdot m) = 2(p \cdot m) + p = p(2m + 1)$$
+            </p>
+            <p>
+              Notice two things:
+              <br />1. The new number is <strong>still a multiple of $p$</strong>, so Case B applies forever after!
+              <br />2. $p^2 \mid p \cdot m$ if and only if $p \mid m$, i.e., $m \equiv 0 \pmod p$.
+            </p>
+            <p>
+              Look at how the quotient $m$ evolves modulo $p$ after $j$ additional presses (starting from $m_0 \equiv 1 \pmod p$):
+              $$m_j = 2m_{j-1} + 1 \implies m_j + 1 = 2(m_{j-1} + 1) \implies m_j + 1 = 2^j(m_0 + 1) \equiv 2^{j+1} \pmod p$$
+              So $m_j \equiv 0 \pmod p \iff 2^{j+1} \equiv 1 \pmod p$!
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Phase 2 Doubling Explorer -->
+        <div class="p-6 sm:p-8 bg-slate-50">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                <i data-lucide="trending-up" class="w-4 h-4 text-indigo-600"></i>
+                Interactive Phase 2 Explorer ($m_j \equiv 2^{j+1} - 1 \pmod p$)
+              </h3>
+              <p class="text-sm text-slate-600">Step through Phase 2 presses ($j$) to see when $m_j \equiv 0 \pmod p$.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="c4-prime" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white font-mono text-sm font-semibold">
+                <option value="5">p = 5 (ord = 4)</option>
+                <option value="7">p = 7 (ord = 3)</option>
+                <option value="11">p = 11 (ord = 10)</option>
+                <option value="17" selected>p = 17 (ord = 8)</option>
+              </select>
+              <button id="c4-step-btn" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">
+                +1 Phase 2 Press
+              </button>
+              <button id="c4-reset-btn" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-sm font-semibold transition">
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div id="c4-chain" class="flex flex-wrap items-center gap-2 mb-5"></div>
+          <div id="c4-summary" class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm"></div>
+
+          <div class="mt-6 flex justify-between">
+            <button onclick="switchTab(2)" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-sm flex items-center gap-2 transition">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              Previous
+            </button>
+            <button onclick="switchTab(4)" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center gap-2 transition shadow-sm">
+              Try the Practice Problem
+              <i data-lucide="target" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PRACTICE PROBLEM -->
+    <section id="tab-4" class="tab-panel hidden fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-6 sm:p-8 border-b border-slate-100 bg-emerald-50/40">
+          <div class="flex items-center gap-2 text-emerald-700 font-semibold text-sm mb-2">
+            <i data-lucide="target" class="w-4 h-4"></i>
+            <span>Apply What You Learned</span>
+          </div>
+          <h2 class="text-2xl font-bold text-slate-900 mb-3">Practice Problem: Prime $p = 11$</h2>
+          <div class="p-5 rounded-xl bg-white border border-emerald-200 shadow-sm text-slate-800 text-base leading-relaxed">
+            A machine initially displays $1$. Each press of a button replaces the displayed integer $n$ with
+            $$n + \gcd(n, 11) + \operatorname{lcm}(n, 11).$$
+            How many presses are needed for the displayed number to be divisible by <strong>$121$</strong> ($= 11^2$) for the first time?
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8">
+          <div class="max-w-xl">
+            <label for="practice-input" class="block text-sm font-bold text-slate-700 mb-2">Your Answer (total number of presses):</label>
+            <div class="flex gap-3">
+              <input id="practice-input" type="number" min="1" placeholder="Enter integer..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 font-mono text-base focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <button id="practice-check-btn" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition shadow-sm">
+                Check Answer
+              </button>
+            </div>
+            <div id="practice-feedback" class="mt-4 hidden"></div>
+          </div>
+
+          <!-- Progressive Hints -->
+          <div class="mt-8 border-t border-slate-200 pt-6">
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+              <button id="hint-1-btn" class="px-4 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs sm:text-sm font-semibold transition">
+                Hint 1: Phase 1 Presses
+              </button>
+              <button id="hint-2-btn" class="px-4 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs sm:text-sm font-semibold transition">
+                Hint 2: Phase 2 Order of $2 \pmod{11}$
+              </button>
+              <button id="sol-reveal-btn" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold transition">
+                Reveal Full Practice Solution
+              </button>
+            </div>
+
+            <div id="hint-1-box" class="hidden p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm text-slate-800 mb-3">
+              <strong>Hint 1:</strong> While $11 \nmid n$, each press maps $n \mapsto 12n + 1 \equiv n + 1 \pmod{11}$. Starting from $1$, it takes $p - 1 = 11 - 1 = 10$ presses to reach the first multiple of $11$, where $n_{10} \equiv 11 \pmod{121}$.
+            </div>
+            <div id="hint-2-box" class="hidden p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm text-slate-800 mb-3">
+              <strong>Hint 2:</strong> Write $n_{10} = 11 m_0$ with $m_0 \equiv 1 \pmod{11}$. Each additional press maps $m \mapsto 2m + 1$, so $m_j \equiv 2^{j+1} - 1 \pmod{11}$. Find the smallest $j \ge 1$ such that $2^{j+1} \equiv 1 \pmod{11}$.
+            </div>
+            <div id="practice-solution-box" class="hidden p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 space-y-2">
+              <div class="font-bold text-base text-slate-900">Step-by-Step Practice Solution</div>
+              <p><strong>1. Phase 1 ($11 \nmid n$):</strong> $\gcd(n, 11) = 1$ and $\operatorname{lcm}(n, 11) = 11n$, so $f(n) = 12n + 1 \equiv n + 1 \pmod{11}$. Starting at $n_0 = 1$, after $k = 10$ presses we hit the first multiple of $11$: $n_{10} \equiv 11 \pmod{121}$.</p>
+              <p><strong>2. Phase 2 ($11 \mid n$):</strong> Write $n = 11m$, starting with $m_0 \equiv 1 \pmod{11}$. Each press gives $f(11m) = 11m + 11 + 11m = 11(2m + 1)$, so $m_j \equiv 2^{j+1} - 1 \pmod{11}$.</p>
+              <p><strong>3. Order of $2 \pmod{11}$:</strong> Checking powers of $2 \pmod{11}$: $2^1=2, 2^2=4, 2^3=8, 2^4=5, 2^5=10 \equiv -1$, so $2^{10} \equiv 1 \pmod{11}$. Thus $j + 1 = 10 \implies j = 9$ additional presses.</p>
+              <p class="font-bold text-emerald-800 pt-1">Total Presses = $10 + 9 = 19$ presses.</p>
+            </div>
+          </div>
+
+          <div class="mt-6 flex justify-between">
+            <button onclick="switchTab(3)" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-sm flex items-center gap-2 transition">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              Previous
+            </button>
+            <button onclick="switchTab(5)" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm flex items-center gap-2 transition shadow-sm">
+              View Original Problem Solution
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ORIGINAL PROBLEM WALKTHROUGH -->
+    <section id="tab-5" class="tab-panel hidden fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-6 sm:p-8 border-b border-slate-100 bg-indigo-50/40">
+          <div class="flex items-center gap-2 text-indigo-700 font-semibold text-sm mb-2">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>Complete Synthesis</span>
+          </div>
+          <h2 class="text-2xl font-bold text-slate-900">Guided Walkthrough: Original Problem ($p = 17, 289 = 17^2$)</h2>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6 text-slate-800">
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+              <div class="text-xs font-bold uppercase text-amber-800 mb-1">Step 1 &bull; Phase 1</div>
+              <div class="text-xl font-bold text-slate-900 mb-1">16 Presses</div>
+              <p class="text-xs text-slate-700">Moves $n \pmod{17}$ from $1 \to 2 \to \dots \to 16 \to 0$. Reaches $n_{16} \equiv 17 \pmod{289}$.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200">
+              <div class="text-xs font-bold uppercase text-indigo-800 mb-1">Step 2 &bull; Phase 2</div>
+              <div class="text-xl font-bold text-slate-900 mb-1">7 Presses</div>
+              <p class="text-xs text-slate-700">Doubles $m+1 \equiv 2^{j+1} \pmod{17}$. Since $\operatorname{ord}_{17}(2) = 8$, $j + 1 = 8 \implies j = 7$.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-300">
+              <div class="text-xs font-bold uppercase text-emerald-800 mb-1">Final Answer</div>
+              <div class="text-xl font-bold text-emerald-900 mb-1">23 Presses (Option C)</div>
+              <p class="text-xs text-emerald-800">$16 + 7 = 23$ presses produces the first multiple of $289$.</p>
+            </div>
+          </div>
+
+          <div class="space-y-4 text-sm sm:text-base leading-relaxed">
+            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="font-bold text-slate-900 mb-2">1. Splitting the Transition Rule ($p = 17$)</h3>
+              <p>
+                Since $17$ is prime, every press $f(n) = n + \gcd(n, 17) + \operatorname{lcm}(n, 17)$ simplifies to:
+                $$f(n) = \begin{cases} 18n + 1 & \text{if } 17 \nmid n, \\ 2n + 17 & \text{if } 17 \mid n. \end{cases}$$
+              </p>
+            </div>
+
+            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="font-bold text-slate-900 mb-2">2. Phase 1: Reaching the First Multiple of $17$ ($16$ presses)</h3>
+              <p>
+                While $17 \nmid n$, $f(n) = 18n + 1 \equiv n + 1 \pmod{17}$. Starting at $n_0 = 1$, after $k$ presses ($1 \le k \le 16$) we have $n_k \equiv k + 1 \pmod{17}$.
+                Thus $n_{16}$ is the very first multiple of $17$. Using $n_k = \frac{18^{k+1} - 1}{17}$ and $(17+1)^{17} \equiv 1 + 17^2 \pmod{17^3}$, we obtain:
+                $$n_{16} \equiv 17 \pmod{289}.$$
+              </p>
+            </div>
+
+            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="font-bold text-slate-900 mb-2">3. Phase 2: Reaching a Multiple of $289 = 17^2$ ($7$ more presses)</h3>
+              <p>
+                Write $n_{16} = 17 m_0$, where $m_0 \equiv 1 \pmod{17}$. For every subsequent press $j \ge 1$, $f(17m) = 17(2m + 1)$, so $m_j = 2m_{j-1} + 1$, giving:
+                $$m_j + 1 = 2^j(m_0 + 1) \equiv 2^{j+1} \pmod{17}.$$
+                We need $289 \mid n_{16+j}$, which is equivalent to $17 \mid m_j$, or $2^{j+1} \equiv 1 \pmod{17}$.
+                Checking powers of $2 \pmod{17}$:
+                $$2^1 = 2, \quad 2^2 = 4, \quad 2^3 = 8, \quad 2^4 = 16 \equiv -1 \implies 2^8 \equiv 1 \pmod{17}.$$
+                The multiplicative order of $2$ modulo $17$ is $8$, so $j + 1 = 8 \implies j = 7$ additional presses.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-xl bg-emerald-50 border border-emerald-200 font-semibold text-emerald-950">
+              Combining both phases: $16 + 7 = \mathbf{23}$ presses (Choice <strong>C</strong>).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Render KaTeX helper
+    function renderMath(el = document.body) {
+      if (window.renderMathInElement) {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    // Tab switching
+    function switchTab(idx) {
+      document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === idx);
+      });
+      document.querySelectorAll('.tab-panel').forEach((panel, i) => {
+        panel.classList.toggle('hidden', i !== idx);
+      });
+      renderMath();
+    }
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(Number(btn.dataset.tab)));
+    });
+
+    // --- CONCEPT 1 LOGIC ---
+    const c1Prime = document.getElementById('c1-prime');
+    const c1Slider = document.getElementById('c1-n-slider');
+    const c1NDisplay = document.getElementById('c1-n-display');
+    const c1Output = document.getElementById('c1-output');
+
+    function updateConcept1() {
+      const p = Number(c1Prime.value);
+      const n = Number(c1Slider.value);
+      c1NDisplay.textContent = `n = ${n}`;
+      const divides = (n % p === 0);
+      const gcdVal = divides ? p : 1;
+      const lcmVal = divides ? n : p * n;
+      const nextVal = n + gcdVal + lcmVal;
+
+      c1Output.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold ${divides ? 'bg-indigo-100 text-indigo-800' : 'bg-amber-100 text-amber-800'}">
+            ${divides ? `Case B Active: ${p} divides ${n}` : `Case A Active: ${p} does NOT divide ${n}`}
+          </span>
+          <span class="font-mono text-xs text-slate-500">${n} mod ${p} = ${n % p}</span>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-3 text-center">
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="text-xs text-slate-500 mb-1">$\\gcd(${n}, ${p})$</div>
+            <div class="font-mono font-bold text-lg text-slate-900">${gcdVal}</div>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="text-xs text-slate-500 mb-1">$\\operatorname{lcm}(${n}, ${p})$</div>
+            <div class="font-mono font-bold text-lg text-slate-900">${lcmVal}</div>
+          </div>
+          <div class="p-3 rounded-lg ${divides ? 'bg-indigo-50 border-indigo-200' : 'bg-amber-50 border-amber-200'} border">
+            <div class="text-xs text-slate-600 mb-1">Next Value $f(${n})$</div>
+            <div class="font-mono font-bold text-lg ${divides ? 'text-indigo-800' : 'text-amber-800'}">${nextVal}</div>
+          </div>
+        </div>
+        <div class="mt-3 text-xs sm:text-sm text-slate-600 font-mono bg-slate-50 px-3 py-2 rounded-lg">
+          Formula check: ${divides
+            ? `2(${n}) + ${p} = ${2 * n + p}`
+            : `(${p}+1)(${n}) + 1 = ${(p + 1) * n + 1}`}
+        </div>
+      `;
+      renderMath(c1Output);
+    }
+
+    c1Prime.addEventListener('change', updateConcept1);
+    c1Slider.addEventListener('input', updateConcept1);
+
+    // --- CONCEPT 2 LOGIC ---
+    let c2Step = 0;
+    const c2Prime = document.getElementById('c2-prime');
+    const c2Pills = document.getElementById('c2-pills');
+    const c2Status = document.getElementById('c2-status');
+
+    function updateConcept2() {
+      const p = Number(c2Prime.value);
+      if (c2Step > p - 1) c2Step = p - 1;
+
+      let pillsHtml = '';
+      for (let k = 0; k <= p - 1; k++) {
+        const rem = (k + 1) % p;
+        const isCurrent = (k === c2Step);
+        const isPast = (k < c2Step);
+        const isGoal = (k === p - 1);
+        let cls = 'bg-white border-slate-200 text-slate-500';
+        if (isCurrent) {
+          cls = isGoal
+            ? 'bg-emerald-600 border-emerald-600 text-white ring-4 ring-emerald-200'
+            : 'bg-blue-600 border-blue-600 text-white ring-4 ring-blue-200';
+        } else if (isPast) {
+          cls = 'bg-blue-50 border-blue-200 text-blue-800';
+        }
+        pillsHtml += `
+          <div class="px-3 py-2 rounded-xl border text-center min-w-[68px] transition ${cls}">
+            <div class="text-[10px] uppercase font-bold opacity-80">Press ${k}</div>
+            <div class="font-mono font-bold text-sm">≡ ${rem}</div>
+          </div>
+        `;
+      }
+      c2Pills.innerHTML = pillsHtml;
+
+      const currentRem = (c2Step + 1) % p;
+      const done = (c2Step === p - 1);
+      c2Status.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider ${done ? 'text-emerald-700' : 'text-blue-700'}">
+              ${done ? `Phase 1 Complete at k = ${c2Step} presses!` : `In Phase 1: Press k = ${c2Step} of ${p - 1}`}
+            </span>
+            <p class="text-sm text-slate-800 mt-1">
+              Current residue: $n_{${c2Step}} \\equiv ${currentRem} \\pmod{${p}}$.
+              ${done
+                ? `Since $n_{${c2Step}} \\equiv 0 \\pmod{${p}}$, ${p} divides $n_{${c2Step}}$ for the very first time!`
+                : `Next press adds $1 \\pmod{${p}}$, moving residue from $${currentRem}$ to $${(currentRem + 1) % p}$.`}
+            </p>
+          </div>
+          <div class="font-mono text-xs bg-slate-100 px-3 py-2 rounded-lg text-slate-700 shrink-0">
+            Formula: $n_k \\equiv k + 1 \\pmod{${p}}$
+          </div>
+        </div>
+      `;
+      renderMath(c2Status);
+    }
+
+    document.getElementById('c2-step-btn').addEventListener('click', () => {
+      const p = Number(c2Prime.value);
+      if (c2Step < p - 1) c2Step++;
+      updateConcept2();
+    });
+    document.getElementById('c2-reset-btn').addEventListener('click', () => {
+      c2Step = 0;
+      updateConcept2();
+    });
+    c2Prime.addEventListener('change', () => {
+      c2Step = 0;
+      updateConcept2();
+    });
+
+    // --- CONCEPT 3 LOGIC ---
+    let c3P = 17;
+    const c3Card = document.getElementById('c3-card');
+
+    function computeExactNk(p, k) {
+      let n = 1n;
+      const bp = BigInt(p);
+      for (let i = 0; i < k; i++) {
+        n = (bp + 1n) * n + 1n;
+      }
+      return n;
+    }
+
+    function updateConcept3() {
+      document.querySelectorAll('.c3-p-btn').forEach((btn) => {
+        const active = Number(btn.dataset.p) === c3P;
+        btn.className = active
+          ? 'c3-p-btn px-4 py-2 rounded-lg border border-purple-600 bg-purple-600 text-white font-mono text-sm font-semibold'
+          : 'c3-p-btn px-4 py-2 rounded-lg border border-slate-300 bg-white font-mono text-sm font-semibold hover:bg-slate-100';
+      });
+
+      const k = c3P - 1;
+      const exact = computeExactNk(c3P, k);
+      const exactStr = exact.toString();
+      const displayStr = exactStr.length > 26
+        ? `${exactStr.slice(0, 12)}...${exactStr.slice(-10)} (${exactStr.length} digits)`
+        : exactStr;
+      const pSq = BigInt(c3P * c3P);
+      const modPSq = exact % pSq;
+      const quotientM = exact / BigInt(c3P);
+      const mModP = quotientM % BigInt(c3P);
+
+      c3Card.innerHTML = `
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-semibold text-slate-500 uppercase mb-1">Exact Value $n_{${k}}$</div>
+            <div class="font-mono font-bold text-sm text-slate-900 break-all">${displayStr}</div>
+          </div>
+          <div class="p-4 rounded-xl bg-purple-50 border border-purple-200">
+            <div class="text-xs font-semibold text-purple-800 uppercase mb-1">Remainder $\\pmod{${c3P}^2 = ${pSq}}$</div>
+            <div class="font-mono font-bold text-lg text-purple-950">$n_{${k}} \\equiv ${modPSq} \\pmod{${pSq}}$</div>
+          </div>
+        </div>
+        <div class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700">
+          Writing $n_{${k}} = ${c3P} \\cdot m_0$, the quotient satisfies $m_0 \\equiv ${mModP} \\pmod{${c3P}}$.
+          Because $m_0 \\not\\equiv 0 \\pmod{${c3P}}$, $n_{${k}}$ is divisible by $${c3P}$ <strong>but NOT by $${pSq}$</strong>!
+        </div>
+      `;
+      renderMath(c3Card);
+    }
+
+    document.querySelectorAll('.c3-p-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        c3P = Number(btn.dataset.p);
+        updateConcept3();
+      });
+    });
+
+    // --- CONCEPT 4 LOGIC ---
+    let c4J = 0;
+    const c4Prime = document.getElementById('c4-prime');
+    const c4Chain = document.getElementById('c4-chain');
+    const c4Summary = document.getElementById('c4-summary');
+
+    function multOrder(a, p) {
+      let cur = a % p;
+      let ord = 1;
+      while (cur !== 1 && ord <= p) {
+        cur = (cur * a) % p;
+        ord++;
+      }
+      return ord;
+    }
+
+    function updateConcept4() {
+      const p = Number(c4Prime.value);
+      const ord = multOrder(2, p);
+      const maxJ = ord - 1;
+      if (c4J > maxJ) c4J = maxJ;
+
+      let html = '';
+      let m = 1;
+      for (let j = 0; j <= maxJ; j++) {
+        if (j > 0) m = (2 * m + 1) % p;
+        const isCurrent = (j === c4J);
+        const isPast = (j < c4J);
+        const isGoal = (m === 0);
+        let cls = 'bg-white border-slate-200 text-slate-500';
+        if (isCurrent) {
+          cls = isGoal
+            ? 'bg-emerald-600 border-emerald-600 text-white ring-4 ring-emerald-200'
+            : 'bg-indigo-600 border-indigo-600 text-white ring-4 ring-indigo-200';
+        } else if (isPast) {
+          cls = 'bg-indigo-50 border-indigo-200 text-indigo-800';
+        }
+        html += `
+          <div class="px-3 py-2 rounded-xl border text-center min-w-[82px] transition ${cls}">
+            <div class="text-[10px] uppercase font-bold opacity-80">j = ${j}</div>
+            <div class="font-mono font-bold text-sm">m ≡ ${m}</div>
+            <div class="text-[10px] font-mono opacity-75">2^${j + 1}≡${(m + 1) % p}</div>
+          </div>
+        `;
+        if (j < maxJ) {
+          html += `<i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 shrink-0"></i>`;
+        }
+      }
+      c4Chain.innerHTML = html;
+      if (window.lucide) lucide.createIcons();
+
+      // Compute current m
+      let curM = 1;
+      for (let j = 1; j <= c4J; j++) curM = (2 * curM + 1) % p;
+      const hit = (curM === 0);
+
+      c4Summary.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider ${hit ? 'text-emerald-700' : 'text-indigo-700'}">
+              ${hit ? `Target Reached! $p^2 = ${p * p}$ divides $n$!` : `Phase 2 Step j = ${c4J} (Total presses = ${p - 1 + c4J})`}
+            </div>
+            <p class="text-sm text-slate-800 mt-1">
+              $m_{${c4J}} \\equiv 2^{${c4J + 1}} - 1 \\equiv ${curM} \\pmod{${p}}$.
+              ${hit
+                ? `Since $\\operatorname{ord}_{${p}}(2) = ${ord}$, we needed $j + 1 = ${ord} \\implies j = ${maxJ}$ Phase 2 presses. Total = $(${p}-1) + ${maxJ} = ${p - 1 + maxJ}$ presses!`
+                : `Not $0 \\pmod{${p}}$ yet. Next press maps $m \\mapsto 2(${curM}) + 1 \\equiv ${(2 * curM + 1) % p} \\pmod{${p}}$.`}
+            </p>
+          </div>
+          <div class="font-mono text-xs bg-slate-100 px-3 py-2 rounded-lg text-slate-700 shrink-0">
+            Total = (${p} - 1) + (${ord} - 1) = ${p + ord - 2}
+          </div>
+        </div>
+      `;
+      renderMath(c4Summary);
+    }
+
+    document.getElementById('c4-step-btn').addEventListener('click', () => {
+      const p = Number(c4Prime.value);
+      const maxJ = multOrder(2, p) - 1;
+      if (c4J < maxJ) c4J++;
+      updateConcept4();
+    });
+    document.getElementById('c4-reset-btn').addEventListener('click', () => {
+      c4J = 0;
+      updateConcept4();
+    });
+    c4Prime.addEventListener('change', () => {
+      c4J = 0;
+      updateConcept4();
+    });
+
+    // --- PRACTICE PROBLEM LOGIC ---
+    const practiceInput = document.getElementById('practice-input');
+    const practiceFeedback = document.getElementById('practice-feedback');
+
+    document.getElementById('practice-check-btn').addEventListener('click', () => {
+      const val = Number(practiceInput.value);
+      practiceFeedback.classList.remove('hidden');
+      if (!val || !Number.isInteger(val)) {
+        practiceFeedback.className = 'mt-4 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm';
+        practiceFeedback.textContent = 'Please enter a valid positive integer.';
+        return;
+      }
+      if (val === 19) {
+        practiceFeedback.className = 'mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-950 text-sm font-semibold';
+        practiceFeedback.innerHTML = 'Correct! It takes 10 presses to reach the first multiple of 11, plus 9 presses (since ord<sub>11</sub>(2) = 10) to reach the first multiple of 121. Total = 19 presses.';
+      } else if (val === 10) {
+        practiceFeedback.className = 'mt-4 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-sm';
+        practiceFeedback.textContent = 'Close! 10 presses reaches the first multiple of 11 (where n ≡ 11 mod 121), not 121. Now apply Phase 2!';
+      } else if (val === 20) {
+        practiceFeedback.className = 'mt-4 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-sm';
+        practiceFeedback.textContent = 'Off by 1! Remember m_0 starts at 1 (not 0), so m_j + 1 ≡ 2^(j+1) mod 11. Since ord_11(2) = 10, j + 1 = 10 gives j = 9 additional presses (10 + 9 = 19).';
+      } else {
+        practiceFeedback.className = 'mt-4 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-sm';
+        practiceFeedback.textContent = `Not quite (${val}). Break it into Phase 1 (p - 1 presses to divide by 11) and Phase 2 (ord_11(2) - 1 presses to divide by 121).`;
+      }
+    });
+
+    document.getElementById('hint-1-btn').addEventListener('click', () => {
+      document.getElementById('hint-1-box').classList.toggle('hidden');
+      renderMath(document.getElementById('hint-1-box'));
+    });
+    document.getElementById('hint-2-btn').addEventListener('click', () => {
+      document.getElementById('hint-2-box').classList.toggle('hidden');
+      renderMath(document.getElementById('hint-2-box'));
+    });
+    document.getElementById('sol-reveal-btn').addEventListener('click', () => {
+      document.getElementById('practice-solution-box').classList.toggle('hidden');
+      renderMath(document.getElementById('practice-solution-box'));
+    });
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+      updateConcept1();
+      updateConcept2();
+      updateConcept3();
+      updateConcept4();
+      renderMath();
+    });
+  </script>
+</body>
+</html>
