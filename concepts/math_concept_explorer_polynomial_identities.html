@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Concept Explorer: Polynomial Identities & Strategic Evaluation</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Smooth custom range slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -6px;
+      background-color: #4f46e5;
+      height: 20px;
+      width: 20px;
+      border-radius: 999px;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.45);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      background-color: #4338ca;
+    }
+    input[type="range"]::-moz-range-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+    }
+    input[type="range"]::-moz-range-thumb {
+      background-color: #4f46e5;
+      height: 20px;
+      width: 20px;
+      border-radius: 999px;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.45);
+    }
+    .tab-fade {
+      animation: fadeSlideIn 0.25s ease-out;
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .katex {
+      font-size: 1.06em;
+    }
+  </style>
+    <script src="../nav.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Sticky Top Header & Navigation -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <!-- Top Title & Progress Bar -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-3 gap-2">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <!-- Inline SVG: Polynomial Function Icon -->
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 17c3.5-8 6.5-8 9 0s5.5 8 9 0" />
+              <circle cx="12" cy="17" r="1.5" fill="currentColor" />
+              <path d="M3 7h4M5 5v4" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Math Concept Explorer</span>
+              <span class="hidden sm:inline-block text-slate-300">•</span>
+              <span class="hidden sm:inline-block text-xs font-medium text-slate-500">Algebra &amp; Polynomials</span>
+            </div>
+            <h1 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-snug">
+              Polynomial Identities &amp; Strategic Evaluation
+            </h1>
+          </div>
+        </div>
+
+        <!-- Step Progress Indicator -->
+        <div class="flex items-center gap-3 self-start sm:self-center">
+          <span id="step-counter-label" class="text-xs font-semibold text-slate-600 whitespace-nowrap">
+            Step 1 of 5
+          </span>
+          <div class="w-28 sm:w-36 h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div id="progress-bar-fill" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 20%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Sequential Navigation Tabs -->
+      <nav aria-label="Learning Modules" class="flex overflow-x-auto no-scrollbar gap-1.5 pb-2.5 pt-0.5">
+        <button onclick="switchTab(0)" id="tab-btn-0" class="tab-btn group flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all border">
+          <span class="tab-badge w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold">1</span>
+          <span>Overview &amp; Problem</span>
+        </button>
+        <button onclick="switchTab(1)" id="tab-btn-1" class="tab-btn group flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all border">
+          <span class="tab-badge w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold">2</span>
+          <span>Concept 1: Identities</span>
+        </button>
+        <button onclick="switchTab(2)" id="tab-btn-2" class="tab-btn group flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all border">
+          <span class="tab-badge w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold">3</span>
+          <span>Concept 2: Powers as Weights</span>
+        </button>
+        <button onclick="switchTab(3)" id="tab-btn-3" class="tab-btn group flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all border">
+          <span class="tab-badge w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold">4</span>
+          <span>Concept 3: Factored Eval</span>
+        </button>
+        <button onclick="switchTab(4)" id="tab-btn-4" class="tab-btn group flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all border">
+          <span class="tab-badge w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold">5</span>
+          <span>Practice &amp; Walkthrough</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: OVERVIEW & PROBLEM                                             -->
+    <!-- ===================================================================== -->
+    <section id="tab-panel-0" class="tab-panel tab-fade space-y-6">
+      <!-- Problem Statement Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 px-6 py-4 flex items-center justify-between">
+          <div class="flex items-center gap-2.5 text-white">
+            <svg class="w-5 h-5 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5" />
+              <path d="M2 12l10 5 10-5" />
+            </svg>
+            <h2 class="font-bold text-sm sm:text-base tracking-wide">Original Competition Math Problem</h2>
+          </div>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">
+            Polynomial Evaluation
+          </span>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-5">
+          <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+            If
+          </p>
+          <div class="bg-slate-50 border border-slate-200/90 rounded-xl p-4 sm:p-5 overflow-x-auto text-center">
+            <div class="katex-render text-slate-900 text-base sm:text-lg" data-latex="P(x) = (x^3 + 2x^2 - 3x + 1)(x^2 - 7x + 4) = a_5 x^5 + a_4 x^4 + a_3 x^3 + a_2 x^2 + a_1 x + a_0"></div>
+          </div>
+          <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+            is true for <strong>all real values of <span class="katex-inline" data-latex="x"></span></strong>, what is the value of
+          </p>
+          <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-4 sm:p-5 overflow-x-auto text-center">
+            <div class="katex-render text-indigo-950 text-lg sm:text-xl font-semibold" data-latex="a_0 + 2a_1 + 4a_2 + 8a_3 + 16a_4 + 32a_5 \text{ ?}"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two Strategies Comparison -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900">Two Paths: Brute Force Trap vs. Strategic Shortcut</h3>
+            <p class="text-sm text-slate-600 mt-1">
+              Notice how the coefficients <span class="katex-inline" data-latex="a_0, a_1, \dots, a_5"></span> appear multiplied by powers of <span class="katex-inline" data-latex="2"></span>. Toggle below to compare both approaches!
+            </p>
+          </div>
+
+          <!-- Toggle Switch -->
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 self-start">
+            <button id="btn-mode-shortcut" onclick="setOverviewMode('shortcut')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-indigo-600 text-white shadow-sm">
+              Strategic Shortcut (1 Line)
+            </button>
+            <button id="btn-mode-bruteforce" onclick="setOverviewMode('bruteforce')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+              Brute Force Trap (12 Terms)
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode A: Strategic Shortcut View -->
+        <div id="overview-shortcut-view" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+              <svg class="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              Recommended: Zero Expansion Needed
+            </div>
+            <h4 class="text-lg font-bold text-slate-900">Recognize the Target Expression as <span class="katex-inline" data-latex="P(2)"></span></h4>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Look closely at the multipliers in front of each coefficient:
+              <span class="font-mono-num font-semibold text-indigo-700">1, 2, 4, 8, 16, 32</span>.
+              Those are simply <span class="katex-inline" data-latex="2^0, 2^1, 2^2, 2^3, 2^4, 2^5"></span>!
+            </p>
+            <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 space-y-2.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-800">Key Insight</div>
+              <div class="katex-render text-slate-900 overflow-x-auto" data-latex="P(2) = a_0 + a_1(2) + a_2(2^2) + a_3(2^3) + a_4(2^4) + a_5(2^5)"></div>
+              <div class="katex-render text-emerald-900 font-semibold overflow-x-auto" data-latex="P(2) = (2^3 + 2(2)^2 - 3(2) + 1)(2^2 - 7(2) + 4)"></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl p-6 space-y-4 shadow-md">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Speed &amp; Accuracy Comparison</span>
+              <span class="text-xs bg-emerald-500/20 text-emerald-300 px-2.5 py-0.5 rounded-full font-semibold">~15 Seconds</span>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-200">
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">1</span>
+                <span>No multiplying 4 terms by 3 terms.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">2</span>
+                <span>Evaluate two small arithmetic expressions at <span class="font-mono-num text-amber-300">x = 2</span>.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">3</span>
+                <span>Multiply two numbers once to get the exact answer.</span>
+              </li>
+            </ul>
+            <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+              <span>Arithmetic operations:</span>
+              <span class="font-mono-num text-emerald-400 font-bold">~7 simple steps</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode B: Brute Force Trap View -->
+        <div id="overview-bruteforce-view" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
+              <svg class="w-4 h-4 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                <line x1="12" y1="9" x2="12" y2="13" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+              The Brute Force Trap: 12 Products + Collecting Like Terms + 6 Weighted Sums
+            </div>
+            <span class="text-xs text-slate-500 font-medium">High risk of sign errors under time pressure!</span>
+          </div>
+
+          <!-- 4 x 3 Distribution Grid -->
+          <div class="overflow-x-auto rounded-xl border border-amber-200 bg-amber-50/30 p-4">
+            <table class="w-full text-center border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr>
+                  <th class="p-2.5 bg-slate-100 border border-slate-200 rounded-tl-lg font-bold text-slate-700">×</th>
+                  <th class="p-2.5 bg-indigo-50 border border-slate-200 font-bold text-indigo-900"><span class="katex-inline" data-latex="x^2"></span></th>
+                  <th class="p-2.5 bg-indigo-50 border border-slate-200 font-bold text-indigo-900"><span class="katex-inline" data-latex="-7x"></span></th>
+                  <th class="p-2.5 bg-indigo-50 border border-slate-200 rounded-tr-lg font-bold text-indigo-900"><span class="katex-inline" data-latex="+4"></span></th>
+                </tr>
+              </thead>
+              <tbody class="font-mono-num">
+                <tr>
+                  <td class="p-2.5 bg-indigo-50 border border-slate-200 font-bold text-indigo-900"><span class="katex-inline" data-latex="x^3"></span></td>
+                  <td class="p-2.5 bg-white border border-slate-200 text-slate-800">x⁵</td>
+                  <td class="p-2.5 bg-white border border-slate-200 text-rose-700">-7x⁴</td>
+                  <td class="p-2.5 bg-white border border-slate-200 text-slate-800">+4x³</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 bg-indigo-50 border border-slate-200 font-bold text-indigo-900"><span class="katex-inline" data-latex="+2x^2"></span></td>
+                  <td class="p-2.5 bg-white border border-slate-200 text-slate-800">+2x⁴</td>
+                  <td class="p-2.5 bg-white border border-slate-200 text-rose-700">-14x³</td>
+                  <td class="p-2.5 bg-white border border-slate-200 text-slate-800">+8x²</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 bg-indigo-50 border border-slate-200 font-bold text-indigo-900"><span class="katex-inline" data-latex="-3x"></span></td>
+                  <td class="p-2.5 bg-white border border-slate-200 text-rose-700">-3x³</td>
+                  <td class="p-2.5 bg-white border border-slate-200 text-slate-800">+21x²</td>
+                  <td class="p-2.5 bg-white border border-slate-200 text-rose-700">-12x</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 bg-indigo-50 border border-slate-200 rounded-bl-lg font-bold text-indigo-900"><span class="katex-inline" data-latex="+1"></span></td>
+                  <td class="p-2.5 bg-white border border-slate-200 text-slate-800">+x²</td>
+                  <td class="p-2.5 bg-white border border-slate-200 text-rose-700">-7x</td>
+                  <td class="p-2.5 bg-white border border-slate-200 rounded-br-lg text-slate-800">+4</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="text-xs text-slate-600 mt-3">
+              After computing all 12 products, you would still have to combine like terms to find <span class="font-mono-num">a₅=1, a₄=-5, a₃=-13, a₂=30, a₁=-19, a₀=4</span>, multiply each by <span class="font-mono-num">32, 16, 8, 4, 2, 1</span>, and sum 6 signed numbers. Let's explore why we never have to do that!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Concept Roadmap Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div onclick="switchTab(1)" class="cursor-pointer group bg-white hover:bg-indigo-50/40 rounded-2xl border border-slate-200 hover:border-indigo-300 p-5 transition-all shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Concept 1</span>
+            <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-xs group-hover:bg-indigo-600 group-hover:text-white transition-colors">→</span>
+          </div>
+          <h4 class="font-bold text-slate-900 text-base">Polynomial Identities</h4>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Why "true for all real <span class="katex-inline" data-latex="x"></span>" guarantees that factored and expanded forms produce identical outputs for every input.
+          </p>
+        </div>
+
+        <div onclick="switchTab(2)" class="cursor-pointer group bg-white hover:bg-indigo-50/40 rounded-2xl border border-slate-200 hover:border-indigo-300 p-5 transition-all shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Concept 2</span>
+            <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-xs group-hover:bg-indigo-600 group-hover:text-white transition-colors">→</span>
+          </div>
+          <h4 class="font-bold text-slate-900 text-base">Powers of <span class="katex-inline" data-latex="x"></span> as Weights</h4>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            How plugging <span class="katex-inline" data-latex="x = r"></span> generates the weighted sum <span class="katex-inline" data-latex="a_0 + r a_1 + r^2 a_2 + \dots"></span> and locks onto <span class="font-mono-num">1, 2, 4, 8, 16, 32</span>.
+          </p>
+        </div>
+
+        <div onclick="switchTab(3)" class="cursor-pointer group bg-white hover:bg-indigo-50/40 rounded-2xl border border-slate-200 hover:border-indigo-300 p-5 transition-all shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Concept 3</span>
+            <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-xs group-hover:bg-indigo-600 group-hover:text-white transition-colors">→</span>
+          </div>
+          <h4 class="font-bold text-slate-900 text-base">Factored Form Evaluation</h4>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Evaluate <span class="katex-inline" data-latex="P(2)"></span> directly inside the parentheses in 3 clean arithmetic steps—and verify against the expanded form.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: CONCEPT 1 - POLYNOMIAL IDENTITIES                              -->
+    <!-- ===================================================================== -->
+    <section id="tab-panel-1" class="tab-panel hidden tab-fade space-y-6">
+      <!-- Explanation Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-bold">
+          Concept 1 of 3 • Structural Equivalence
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+          What Does "True for All Real Values of <span class="katex-inline" data-latex="x"></span>" Mean?
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          Unlike an equation that you <em>solve</em> for one or two specific values of <span class="katex-inline" data-latex="x"></span> (like <span class="katex-inline" data-latex="x^2 - 4 = 0"></span>), a <strong>polynomial identity</strong> states that two algebraic expressions represent the <strong>exact same function</strong>. Whether you plug a number into the <em>factored form</em> or the <em>expanded form</em>, the output is guaranteed to be identical for every single real number <span class="katex-inline" data-latex="x"></span>.
+        </p>
+
+        <!-- SVG Function Machine Diagram -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5">
+          <svg class="w-full h-auto max-h-44" viewBox="0 0 760 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Input Box -->
+            <rect x="16" y="55" width="130" height="60" rx="12" fill="#EEF2FF" stroke="#6366F1" stroke-width="2"/>
+            <text x="81" y="80" text-anchor="middle" fill="#312E81" font-size="12" font-weight="700" font-family="Inter, sans-serif">Any Real Input</text>
+            <text id="svg-c1-input" x="81" y="102" text-anchor="middle" fill="#4F46E5" font-size="16" font-weight="800" font-family="JetBrains Mono, monospace">x = 2</text>
+
+            <!-- Split Arrows -->
+            <path d="M146 85 H195 L230 40 H265" stroke="#6366F1" stroke-width="2.5" stroke-linecap="round"/>
+            <polygon points="265,35 275,40 265,45" fill="#6366F1"/>
+            <path d="M146 85 H195 L230 130 H265" stroke="#0D9488" stroke-width="2.5" stroke-linecap="round"/>
+            <polygon points="265,125 275,130 265,135" fill="#0D9488"/>
+
+            <!-- Top Machine: Factored Form -->
+            <rect x="275" y="14" width="250" height="52" rx="12" fill="#FFFFFF" stroke="#6366F1" stroke-width="2"/>
+            <text x="400" y="36" text-anchor="middle" fill="#312E81" font-size="11" font-weight="700" font-family="Inter, sans-serif">FACTORED FORM</text>
+            <text x="400" y="54" text-anchor="middle" fill="#1E293B" font-size="12" font-weight="600" font-family="JetBrains Mono, monospace">(x³+2x²-3x+1)(x²-7x+4)</text>
+
+            <!-- Bottom Machine: Expanded Form -->
+            <rect x="275" y="104" width="250" height="52" rx="12" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+            <text x="400" y="126" text-anchor="middle" fill="#115E59" font-size="11" font-weight="700" font-family="Inter, sans-serif">EXPANDED FORM</text>
+            <text x="400" y="144" text-anchor="middle" fill="#1E293B" font-size="12" font-weight="600" font-family="JetBrains Mono, monospace">x⁵-5x⁴-13x³+30x²-19x+4</text>
+
+            <!-- Merge Arrows -->
+            <path d="M525 40 H560 L595 85 H620" stroke="#6366F1" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M525 130 H560 L595 85 H620" stroke="#0D9488" stroke-width="2.5" stroke-linecap="round"/>
+            <polygon points="620,80 630,85 620,90" fill="#059669"/>
+
+            <!-- Output Box -->
+            <rect x="630" y="50" width="116" height="70" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2"/>
+            <text x="688" y="75" text-anchor="middle" fill="#065F46" font-size="11" font-weight="700" font-family="Inter, sans-serif">IDENTICAL P(x)</text>
+            <text id="svg-c1-output" x="688" y="102" text-anchor="middle" fill="#047857" font-size="18" font-weight="800" font-family="JetBrains Mono, monospace">-66</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Interactive Identity Explorer -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Interactive Identity Verifier</h3>
+            <p class="text-sm text-slate-600">Select or slide any integer value of <span class="katex-inline" data-latex="x"></span> to watch both forms compute side-by-side.</p>
+          </div>
+
+          <!-- Preset Buttons -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-semibold text-slate-500 mr-1">Presets:</span>
+            <button onclick="setC1X(-2)" class="c1-preset px-3 py-1.5 rounded-lg text-xs font-mono-num font-bold border transition-all" data-val="-2">x = -2</button>
+            <button onclick="setC1X(-1)" class="c1-preset px-3 py-1.5 rounded-lg text-xs font-mono-num font-bold border transition-all" data-val="-1">x = -1</button>
+            <button onclick="setC1X(0)" class="c1-preset px-3 py-1.5 rounded-lg text-xs font-mono-num font-bold border transition-all" data-val="0">x = 0</button>
+            <button onclick="setC1X(1)" class="c1-preset px-3 py-1.5 rounded-lg text-xs font-mono-num font-bold border transition-all" data-val="1">x = 1</button>
+            <button onclick="setC1X(2)" class="c1-preset px-3 py-1.5 rounded-lg text-xs font-mono-num font-bold border transition-all" data-val="2">x = 2</button>
+            <button onclick="setC1X(3)" class="c1-preset px-3 py-1.5 rounded-lg text-xs font-mono-num font-bold border transition-all" data-val="3">x = 3</button>
+          </div>
+        </div>
+
+        <!-- Slider Control -->
+        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 flex flex-col sm:flex-row sm:items-center gap-4">
+          <div class="flex items-center justify-between sm:w-44 shrink-0">
+            <span class="text-sm font-semibold text-slate-700">Input Value:</span>
+            <span id="c1-x-display" class="px-3 py-1 rounded-lg bg-indigo-600 text-white font-mono-num font-bold text-sm">x = 2</span>
+          </div>
+          <div class="flex-1 flex items-center gap-3">
+            <span class="text-xs font-mono-num font-semibold text-slate-500">-3</span>
+            <input id="c1-x-slider" type="range" min="-3" max="4" step="1" value="2" oninput="setC1X(parseInt(this.value, 10))" class="w-full" />
+            <span class="text-xs font-mono-num font-semibold text-slate-500">4</span>
+          </div>
+        </div>
+
+        <!-- Side-by-Side Comparison Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Left: Factored Form -->
+          <div class="rounded-2xl border-2 border-indigo-200 bg-indigo-50/30 p-5 space-y-4 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-700">Form A: Factored Product</span>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800">2 Factors</span>
+              </div>
+              <div class="bg-white rounded-xl p-3.5 border border-indigo-100 overflow-x-auto">
+                <div id="c1-factored-sub" class="text-sm text-slate-800"></div>
+              </div>
+              <div class="grid grid-cols-2 gap-3 text-center">
+                <div class="bg-white rounded-xl p-3 border border-slate-200">
+                  <div class="text-xs text-slate-500 font-medium">Factor 1 Value</div>
+                  <div id="c1-f1-val" class="font-mono-num text-lg font-bold text-indigo-700 mt-0.5">11</div>
+                </div>
+                <div class="bg-white rounded-xl p-3 border border-slate-200">
+                  <div class="text-xs text-slate-500 font-medium">Factor 2 Value</div>
+                  <div id="c1-f2-val" class="font-mono-num text-lg font-bold text-indigo-700 mt-0.5">-6</div>
+                </div>
+              </div>
+            </div>
+            <div class="bg-indigo-600 text-white rounded-xl px-4 py-3 flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-indigo-100">Factored Output</span>
+              <span id="c1-factored-result" class="font-mono-num text-xl font-extrabold">-66</span>
+            </div>
+          </div>
+
+          <!-- Right: Expanded Form -->
+          <div class="rounded-2xl border-2 border-teal-200 bg-teal-50/30 p-5 space-y-4 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Form B: Expanded Standard Form</span>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800">6 Terms</span>
+              </div>
+              <div class="bg-white rounded-xl p-3.5 border border-teal-100 overflow-x-auto">
+                <div id="c1-expanded-sub" class="text-sm text-slate-800"></div>
+              </div>
+              <div class="bg-white rounded-xl p-3 border border-slate-200">
+                <div class="text-xs text-slate-500 font-medium mb-1">Term-by-Term Sum (<span class="katex-inline" data-latex="a_5 x^5 + \dots + a_0"></span>)</div>
+                <div id="c1-expanded-terms" class="font-mono-num text-xs sm:text-sm font-semibold text-slate-700 break-words">
+                  32 - 80 - 104 + 120 - 38 + 4
+                </div>
+              </div>
+            </div>
+            <div class="bg-teal-600 text-white rounded-xl px-4 py-3 flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-teal-100">Expanded Output</span>
+              <span id="c1-expanded-result" class="font-mono-num text-xl font-extrabold">-66</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Match Confirmation Banner -->
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </div>
+            <p class="text-sm text-emerald-950 font-medium">
+              <strong>Exact Match Verified:</strong> At <span id="c1-banner-x" class="font-mono-num font-bold">x = 2</span>, both forms equal <span id="c1-banner-val" class="font-mono-num font-bold underline">-66</span>. Because this holds for <em>all</em> real <span class="katex-inline" data-latex="x"></span>, we are free to use whichever form is easiest!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: CONCEPT 2 - POWERS OF X AS WEIGHTS                             -->
+    <!-- ===================================================================== -->
+    <section id="tab-panel-2" class="tab-panel hidden tab-fade space-y-6">
+      <!-- Explanation Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-bold">
+          Concept 2 of 3 • Reverse-Engineering the Input
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+          Powers of <span class="katex-inline" data-latex="x"></span> Act as Coefficient Weights
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          When you substitute a specific number <span class="katex-inline" data-latex="x = r"></span> into the expanded polynomial
+          <span class="katex-inline" data-latex="P(x) = a_0 + a_1 x + a_2 x^2 + a_3 x^3 + a_4 x^4 + a_5 x^5"></span>,
+          each coefficient <span class="katex-inline" data-latex="a_k"></span> gets multiplied by the weight <span class="katex-inline" data-latex="r^k"></span>.
+          Competition problems love asking for weighted sums of coefficients—your job is to spot what base <span class="katex-inline" data-latex="r"></span> creates those weights!
+        </p>
+      </div>
+
+      <!-- Interactive Weight Matcher -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Interactive Weight Matcher</h3>
+            <p class="text-sm text-slate-600">
+              Adjust <span class="katex-inline" data-latex="r"></span> until the generated weights <span class="font-mono-num text-indigo-700 font-semibold">[1, r, r², r³, r⁴, r⁵]</span> lock onto the problem's target weights <span class="font-mono-num text-emerald-700 font-semibold">[1, 2, 4, 8, 16, 32]</span>!
+            </p>
+          </div>
+
+          <!-- Classic Presets -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-semibold text-slate-500 mr-1">Classic Cases:</span>
+            <button onclick="setC2R(1)" class="c2-preset px-3 py-1.5 rounded-lg text-xs font-mono-num font-bold border transition-all" data-val="1">r = 1 (Sum)</button>
+            <button onclick="setC2R(-1)" class="c2-preset px-3 py-1.5 rounded-lg text-xs font-mono-num font-bold border transition-all" data-val="-1">r = -1 (Alternating)</button>
+            <button onclick="setC2R(2)" class="c2-preset px-3 py-1.5 rounded-lg text-xs font-mono-num font-bold border transition-all" data-val="2">r = 2 (Target!)</button>
+            <button onclick="setC2R(3)" class="c2-preset px-3 py-1.5 rounded-lg text-xs font-mono-num font-bold border transition-all" data-val="3">r = 3</button>
+          </div>
+        </div>
+
+        <!-- Slider for r -->
+        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 flex flex-col sm:flex-row sm:items-center gap-4">
+          <div class="flex items-center justify-between sm:w-48 shrink-0">
+            <span class="text-sm font-semibold text-slate-700">Test Base <span class="katex-inline" data-latex="r"></span>:</span>
+            <span id="c2-r-display" class="px-3 py-1 rounded-lg bg-indigo-600 text-white font-mono-num font-bold text-sm">r = 1</span>
+          </div>
+          <div class="flex-1 flex items-center gap-3">
+            <span class="text-xs font-mono-num font-semibold text-slate-500">-3</span>
+            <input id="c2-r-slider" type="range" min="-3" max="4" step="1" value="1" oninput="setC2R(parseInt(this.value, 10))" class="w-full" />
+            <span class="text-xs font-mono-num font-semibold text-slate-500">4</span>
+          </div>
+        </div>
+
+        <!-- Lock Status Banner -->
+        <div id="c2-lock-banner" class="rounded-xl p-4 border transition-all flex items-center justify-between gap-3 bg-amber-50 border-amber-200 text-amber-900">
+          <div class="flex items-center gap-3">
+            <div id="c2-lock-icon" class="w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center shrink-0 font-bold text-sm">
+              ?
+            </div>
+            <div>
+              <div id="c2-lock-title" class="text-sm font-bold">Not Locked Yet — Current Weights: [1, 1, 1, 1, 1, 1]</div>
+              <div id="c2-lock-desc" class="text-xs mt-0.5">Target weights needed: [1, 2, 4, 8, 16, 32]. Try sliding r to match powers of 2!</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6-Column Weight Alignment Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3" id="c2-weight-cards">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Resulting Symbolic Expression -->
+        <div class="bg-slate-900 text-white rounded-xl p-5 space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-indigo-300">
+            Resulting Expression for <span id="c2-pr-label" class="font-mono-num text-white">P(1)</span>
+          </div>
+          <div id="c2-symbolic-output" class="overflow-x-auto py-1 text-base sm:text-lg"></div>
+        </div>
+
+        <!-- Reference Table of Classic Coefficient Identities -->
+        <div class="pt-2">
+          <h4 class="text-sm font-bold text-slate-800 uppercase tracking-wider mb-3">Quick Reference: Classic Coefficient Substitution Tricks</h4>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/70">
+              <div class="text-xs font-bold text-indigo-600 mb-1">Sum of All Coefficients</div>
+              <div class="katex-render text-sm text-slate-900" data-latex="P(1) = a_0 + a_1 + a_2 + a_3 + a_4 + a_5"></div>
+              <p class="text-xs text-slate-500 mt-1.5">Every power <span class="katex-inline" data-latex="1^k = 1"></span>.</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/70">
+              <div class="text-xs font-bold text-indigo-600 mb-1">Alternating Sum of Coefficients</div>
+              <div class="katex-render text-sm text-slate-900" data-latex="P(-1) = a_0 - a_1 + a_2 - a_3 + a_4 - a_5"></div>
+              <p class="text-xs text-slate-500 mt-1.5">Even powers give <span class="font-mono-num">+1</span>, odd powers give <span class="font-mono-num">-1</span>.</p>
+            </div>
+            <div class="rounded-xl border-2 border-emerald-200 p-4 bg-emerald-50/50">
+              <div class="text-xs font-bold text-emerald-700 mb-1">Binary-Weighted Sum (Our Problem!)</div>
+              <div class="katex-render text-sm text-slate-900" data-latex="P(2) = a_0 + 2a_1 + 4a_2 + 8a_3 + 16a_4 + 32a_5"></div>
+              <p class="text-xs text-emerald-800 mt-1.5">Powers of <span class="font-mono-num font-bold">2</span> create <span class="font-mono-num">1, 2, 4, 8, 16, 32</span>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: CONCEPT 3 - FACTORED FORM EVALUATION                           -->
+    <!-- ===================================================================== -->
+    <section id="tab-panel-3" class="tab-panel hidden tab-fade space-y-6">
+      <!-- Explanation Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
+          Concept 3 of 3 • Strategic Execution
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+          Bypass Expanding: Evaluate <span class="katex-inline" data-latex="P(2)"></span> Directly in Factored Form
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          From <strong>Concept 2</strong>, we know our target sum equals <span class="katex-inline" data-latex="P(2)"></span>. From <strong>Concept 1</strong>, we know <span class="katex-inline" data-latex="P(2)"></span> has the exact same value whether we use the expanded polynomial or the original factored product. Plugging <span class="katex-inline" data-latex="x = 2"></span> into the factored form turns a 12-term algebra slog into two tiny arithmetic problems!
+        </p>
+      </div>
+
+      <!-- Interactive 3-Micro-Step Evaluator -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Interactive Step-by-Step Evaluator</h3>
+            <p class="text-sm text-slate-600">Click through each micro-step or reveal all steps at once.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="setC3Step(Math.max(1, c3CurrentStep - 1))" id="c3-prev-btn" class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-40">
+              ← Previous Step
+            </button>
+            <button onclick="setC3Step(Math.min(3, c3CurrentStep + 1))" id="c3-next-btn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm disabled:opacity-40">
+              Next Micro-Step →
+            </button>
+            <button onclick="setC3Step(3)" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
+              Reveal All
+            </button>
+          </div>
+        </div>
+
+        <!-- Step Progress Pills -->
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="setC3Step(1)" id="c3-pill-1" class="p-2.5 rounded-xl border text-left transition-all">
+            <div class="text-xs font-bold">Step A</div>
+            <div class="text-xs opacity-80 truncate">Substitute x = 2</div>
+          </button>
+          <button onclick="setC3Step(2)" id="c3-pill-2" class="p-2.5 rounded-xl border text-left transition-all">
+            <div class="text-xs font-bold">Step B</div>
+            <div class="text-xs opacity-80 truncate">Evaluate Factors</div>
+          </button>
+          <button onclick="setC3Step(3)" id="c3-pill-3" class="p-2.5 rounded-xl border text-left transition-all">
+            <div class="text-xs font-bold">Step C</div>
+            <div class="text-xs opacity-80 truncate">Multiply Results</div>
+          </button>
+        </div>
+
+        <!-- Micro-Step Cards -->
+        <div class="space-y-4">
+          <!-- Step A -->
+          <div id="c3-card-1" class="rounded-2xl border-2 border-indigo-200 bg-indigo-50/40 p-5 transition-all">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">Step A: Substitute x = 2 into Both Factors</span>
+              <span class="text-xs font-semibold text-indigo-700">Direct Substitution</span>
+            </div>
+            <p class="text-sm text-slate-700 mb-3">
+              Replace every <span class="katex-inline" data-latex="x"></span> with <span class="katex-inline" data-latex="2"></span> in <span class="katex-inline" data-latex="P(x) = (x^3 + 2x^2 - 3x + 1)(x^2 - 7x + 4)"></span>:
+            </p>
+            <div class="bg-white rounded-xl p-4 border border-indigo-100 overflow-x-auto text-center">
+              <div class="katex-render text-base sm:text-lg text-slate-900" data-latex="P(2) = \big(2^3 + 2(2)^2 - 3(2) + 1\big)\big(2^2 - 7(2) + 4\big)"></div>
+            </div>
+          </div>
+
+          <!-- Step B -->
+          <div id="c3-card-2" class="rounded-2xl border-2 border-slate-200 bg-slate-50/50 p-5 transition-all opacity-40">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">Step B: Evaluate Each Factor Separately</span>
+              <span class="text-xs font-semibold text-indigo-700">Simple Arithmetic</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
+              <div class="bg-white rounded-xl p-4 border border-slate-200 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">First Factor (Cubic)</div>
+                <div class="katex-render text-sm sm:text-base overflow-x-auto" data-latex="2^3 + 2(2)^2 - 3(2) + 1"></div>
+                <div class="katex-render text-sm sm:text-base overflow-x-auto" data-latex="= 8 + 8 - 6 + 1 = \mathbf{11}"></div>
+              </div>
+              <div class="bg-white rounded-xl p-4 border border-slate-200 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-teal-600">Second Factor (Quadratic)</div>
+                <div class="katex-render text-sm sm:text-base overflow-x-auto" data-latex="2^2 - 7(2) + 4"></div>
+                <div class="katex-render text-sm sm:text-base overflow-x-auto" data-latex="= 4 - 14 + 4 = \mathbf{-6}"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step C -->
+          <div id="c3-card-3" class="rounded-2xl border-2 border-slate-200 bg-slate-50/50 p-5 transition-all opacity-40">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">Step C: Multiply the Two Results</span>
+              <span class="text-xs font-semibold text-emerald-700">Final Answer</span>
+            </div>
+            <div class="bg-white rounded-xl p-4 border border-emerald-200 overflow-x-auto text-center mt-2">
+              <div class="katex-render text-lg sm:text-xl text-slate-900" data-latex="P(2) = 11 \times (-6) = \mathbf{-66}"></div>
+            </div>
+            <p class="text-xs sm:text-sm text-emerald-900 font-medium mt-3 text-center">
+              Therefore, <span class="katex-inline" data-latex="a_0 + 2a_1 + 4a_2 + 8a_3 + 16a_4 + 32a_5 = \mathbf{-66}"></span>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Optional Verification via Expanded Form Toggle -->
+        <div class="border-t border-slate-200 pt-5">
+          <button onclick="toggleExpandedVerify()" id="btn-verify-expanded" class="w-full sm:w-auto flex items-center justify-between sm:justify-start gap-2.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition-all">
+            <svg id="verify-chevron" class="w-4 h-4 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+            <span>Verify via Expanded Form (Double-Check Both Routes Agree 100%)</span>
+          </button>
+
+          <div id="expanded-verify-panel" class="hidden mt-4 rounded-2xl bg-slate-900 text-slate-100 p-5 sm:p-6 space-y-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-400">
+              Double-Check: Full Expansion at x = 2
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300">
+              If we did expand <span class="katex-inline" data-latex="P(x)"></span> completely, we would get:
+            </p>
+            <div class="bg-slate-800/90 rounded-xl p-3.5 overflow-x-auto">
+              <div class="katex-render text-sm sm:text-base text-white" data-latex="P(x) = x^5 - 5x^4 - 13x^3 + 30x^2 - 19x + 4"></div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300">
+              Plugging <span class="katex-inline" data-latex="x = 2"></span> into the weighted sum <span class="katex-inline" data-latex="a_0 + 2a_1 + 4a_2 + 8a_3 + 16a_4 + 32a_5"></span> gives:
+            </p>
+            <div class="bg-slate-800/90 rounded-xl p-3.5 overflow-x-auto space-y-1.5">
+              <div class="katex-render text-sm text-slate-200" data-latex="= 4 + 2(-19) + 4(30) + 8(-13) + 16(-5) + 32(1)"></div>
+              <div class="katex-render text-sm text-slate-200" data-latex="= 4 - 38 + 120 - 104 - 80 + 32"></div>
+              <div class="katex-render text-base font-bold text-emerald-400" data-latex="= -66 \quad \checkmark \text{ (100\% Match!)}"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 5: PRACTICE & ORIGINAL WALKTHROUGH                                -->
+    <!-- ===================================================================== -->
+    <section id="tab-panel-4" class="tab-panel hidden tab-fade space-y-6">
+      <!-- PART A: Interactive Practice Problem -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-indigo-600 px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-white">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-white/20 text-xs font-bold uppercase tracking-wider">Part A</span>
+            <h2 class="font-bold text-base sm:text-lg">Apply the Strategy: Interactive Practice Problem</h2>
+          </div>
+          <span class="text-xs font-medium text-indigo-100">Fresh Numbers • Same Concept</span>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="space-y-4">
+            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+              Suppose
+            </p>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 overflow-x-auto text-center">
+              <div class="katex-render text-slate-900 text-base sm:text-lg" data-latex="Q(x) = (2x^3 - x^2 + 4x - 3)(x^2 + 3x - 2) = b_5 x^5 + b_4 x^4 + b_3 x^3 + b_2 x^2 + b_1 x + b_0"></div>
+            </div>
+            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+              holds for all real <span class="katex-inline" data-latex="x"></span>. Find the value of
+            </p>
+            <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-4 overflow-x-auto text-center">
+              <div class="katex-render text-indigo-950 text-base sm:text-lg font-semibold" data-latex="b_0 + 3b_1 + 9b_2 + 27b_3 + 81b_4 + 243b_5 \text{ .}"></div>
+            </div>
+          </div>
+
+          <!-- Answer Input & Check -->
+          <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-4">
+            <label for="practice-input" class="block text-sm font-bold text-slate-800">
+              Your Numeric Answer:
+            </label>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <input
+                id="practice-input"
+                type="number"
+                inputmode="numeric"
+                placeholder="Enter integer value (e.g. 864)..."
+                onkeydown="if(event.key === 'Enter') checkPracticeAnswer()"
+                class="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-3 font-mono-num text-base font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+              />
+              <button
+                onclick="checkPracticeAnswer()"
+                class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-sm shadow-sm transition-all"
+              >
+                Check Answer
+              </button>
+            </div>
+
+            <!-- Feedback Box -->
+            <div id="practice-feedback" class="hidden rounded-xl p-4 text-sm font-medium"></div>
+          </div>
+
+          <!-- Progressive Hints & Solution Controls -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="revealNextHint()" id="btn-next-hint" class="px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs sm:text-sm font-semibold transition-all">
+                  Need a Hint? (0/3 Shown)
+                </button>
+                <button onclick="togglePracticeSolution()" id="btn-practice-sol" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition-all">
+                  Show Full Step-by-Step Solution
+                </button>
+              </div>
+            </div>
+
+            <!-- Hints Container -->
+            <div id="hints-container" class="space-y-2.5">
+              <div id="hint-box-1" class="hidden rounded-xl bg-amber-50/80 border border-amber-200 p-4 text-sm text-amber-950">
+                <span class="font-bold text-amber-800">Hint 1 — Identify the powers in the weights:</span>
+                Look at the multipliers <span class="font-mono-num font-bold">1, 3, 9, 27, 81, 243</span>. Notice that <span class="katex-inline" data-latex="1 = 3^0,\; 3 = 3^1,\; 9 = 3^2,\; 27 = 3^3,\; 81 = 3^4,\; 243 = 3^5"></span>.
+              </div>
+              <div id="hint-box-2" class="hidden rounded-xl bg-amber-50/80 border border-amber-200 p-4 text-sm text-amber-950">
+                <span class="font-bold text-amber-800">Hint 2 — Express the target sum as Q(x):</span>
+                Since the weights are powers of <span class="katex-inline" data-latex="3"></span>, the expression <span class="katex-inline" data-latex="b_0 + 3b_1 + 9b_2 + 27b_3 + 81b_4 + 243b_5"></span> is simply <span class="katex-inline" data-latex="Q(3)"></span>!
+              </div>
+              <div id="hint-box-3" class="hidden rounded-xl bg-amber-50/80 border border-amber-200 p-4 text-sm text-amber-950">
+                <span class="font-bold text-amber-800">Hint 3 — Evaluate each factor of Q(3) separately:</span>
+                Plug <span class="katex-inline" data-latex="x = 3"></span> into the factored form:
+                First factor <span class="katex-inline" data-latex="2(3)^3 - 3^2 + 4(3) - 3 = 54 - 9 + 12 - 3 = 54"></span>.
+                Second factor <span class="katex-inline" data-latex="3^2 + 3(3) - 2 = 9 + 9 - 2 = 16"></span>. Now multiply them!
+              </div>
+            </div>
+
+            <!-- Practice Full Solution Box -->
+            <div id="practice-solution-box" class="hidden rounded-2xl bg-emerald-50/70 border-2 border-emerald-200 p-5 sm:p-6 space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-800">Complete Solution for Practice Problem</div>
+              <div class="space-y-2.5 text-sm text-slate-800">
+                <p><strong>1. Match weights to powers of <span class="katex-inline" data-latex="x"></span>:</strong> Since <span class="katex-inline" data-latex="1, 3, 9, 27, 81, 243"></span> are <span class="katex-inline" data-latex="3^0, 3^1, 3^2, 3^3, 3^4, 3^5"></span>, the target expression equals <span class="katex-inline" data-latex="Q(3)"></span>.</p>
+                <p><strong>2. Substitute <span class="katex-inline" data-latex="x = 3"></span> into the factored form:</strong></p>
+                <div class="bg-white rounded-xl p-3.5 border border-emerald-200 overflow-x-auto">
+                  <div class="katex-render" data-latex="Q(3) = \big(2(3)^3 - 3^2 + 4(3) - 3\big)\big(3^2 + 3(3) - 2\big)"></div>
+                  <div class="katex-render mt-1.5" data-latex="Q(3) = (54 - 9 + 12 - 3)(9 + 9 - 2) = 54 \times 16 = \mathbf{864}"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART B: Guided Walkthrough of the Original Problem -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <button onclick="toggleOriginalWalkthrough()" class="w-full px-6 py-4 bg-slate-900 hover:bg-slate-800 text-white flex items-center justify-between transition-colors">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-bold uppercase tracking-wider">Part B</span>
+            <span class="font-bold text-sm sm:text-base text-left">Guided Walkthrough of Your Original Problem</span>
+          </div>
+          <div class="flex items-center gap-2 text-xs text-slate-300">
+            <span id="orig-walk-label">Click to Expand</span>
+            <svg id="orig-walk-chevron" class="w-4 h-4 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </div>
+        </button>
+
+        <div id="orig-walkthrough-body" class="hidden p-6 sm:p-8 space-y-4 bg-slate-50/50">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-2">
+              <span class="inline-block px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-xs font-bold">Step 1: Spot the Base</span>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Rewrite the weights <span class="font-mono-num">1, 2, 4, 8, 16, 32</span> as powers of <span class="katex-inline" data-latex="2"></span>:
+              </p>
+              <div class="katex-render text-xs sm:text-sm bg-slate-50 p-2.5 rounded-lg border border-slate-100 overflow-x-auto" data-latex="2^0 a_0 + 2^1 a_1 + 2^2 a_2 + 2^3 a_3 + 2^4 a_4 + 2^5 a_5 = P(2)"></div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-2">
+              <span class="inline-block px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-xs font-bold">Step 2: Evaluate Factors</span>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Substitute <span class="katex-inline" data-latex="x = 2"></span> into the factored identity:
+              </p>
+              <div class="katex-render text-xs sm:text-sm bg-slate-50 p-2.5 rounded-lg border border-slate-100 overflow-x-auto" data-latex="P(2) = (8 + 8 - 6 + 1)(4 - 14 + 4) = (11)(-6)"></div>
+            </div>
+
+            <div class="bg-white rounded-xl border-2 border-emerald-200 p-4 space-y-2">
+              <span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">Step 3: Conclude</span>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Multiply the two factor values to get the final answer:
+              </p>
+              <div class="katex-render text-base font-bold text-emerald-700 bg-emerald-50/70 p-2.5 rounded-lg border border-emerald-200 text-center" data-latex="P(2) = 11 \times (-6) = -66"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Sequential Navigation Bar -->
+    <div class="mt-8 pt-5 border-t border-slate-200 flex items-center justify-between gap-4">
+      <button
+        id="nav-prev-btn"
+        onclick="switchTab(currentTab - 1)"
+        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm shadow-sm transition-all disabled:opacity-40 disabled:pointer-events-none"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+        <span id="nav-prev-label">Previous</span>
+      </button>
+
+      <div class="hidden sm:flex items-center gap-1.5">
+        <button onclick="switchTab(0)" class="dot-ind w-2.5 h-2.5 rounded-full transition-all" aria-label="Step 1"></button>
+        <button onclick="switchTab(1)" class="dot-ind w-2.5 h-2.5 rounded-full transition-all" aria-label="Step 2"></button>
+        <button onclick="switchTab(2)" class="dot-ind w-2.5 h-2.5 rounded-full transition-all" aria-label="Step 3"></button>
+        <button onclick="switchTab(3)" class="dot-ind w-2.5 h-2.5 rounded-full transition-all" aria-label="Step 4"></button>
+        <button onclick="switchTab(4)" class="dot-ind w-2.5 h-2.5 rounded-full transition-all" aria-label="Step 5"></button>
+      </div>
+
+      <button
+        id="nav-next-btn"
+        onclick="switchTab(currentTab + 1)"
+        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition-all disabled:opacity-40 disabled:pointer-events-none"
+      >
+        <span id="nav-next-label">Next: Concept 1</span>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </button>
+    </div>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // GLOBAL STATE & KATEX HELPER
+    // =========================================================================
+    let currentTab = 0;
+    const tabTitles = [
+      "Overview & Problem",
+      "Concept 1: Identities",
+      "Concept 2: Powers as Weights",
+      "Concept 3: Factored Eval",
+      "Practice & Walkthrough"
+    ];
+
+    let c1X = 2;
+    let c2R = 1;
+    let c3CurrentStep = 1;
+    let hintsRevealed = 0;
+
+    /**
+     * Safely renders a LaTeX string into a target DOM element using KaTeX.
+     */
+    function renderMath(el, latex, displayMode = false) {
+      if (!el || typeof katex === "undefined") return;
+      try {
+        katex.render(latex, el, {
+          throwOnError: false,
+          displayMode: displayMode
+        });
+      } catch (err) {
+        el.textContent = latex;
+      }
+    }
+
+    /**
+     * Renders all static .katex-render and .katex-inline elements across the document.
+     */
+    function renderAllStaticMath() {
+      document.querySelectorAll(".katex-render").forEach((el) => {
+        const tex = el.getAttribute("data-latex");
+        if (tex) renderMath(el, tex, false);
+      });
+      document.querySelectorAll(".katex-inline").forEach((el) => {
+        const tex = el.getAttribute("data-latex");
+        if (tex) renderMath(el, tex, false);
+      });
+    }
+
+    // =========================================================================
+    // TAB NAVIGATION & PROGRESS BAR
+    // =========================================================================
+    function switchTab(index) {
+      if (index < 0 || index > 4) return;
+      currentTab = index;
+
+      // Toggle panels
+      for (let i = 0; i < 5; i++) {
+        const panel = document.getElementById(`tab-panel-${i}`);
+        const btn = document.getElementById(`tab-btn-${i}`);
+        const badge = btn.querySelector(".tab-badge");
+
+        if (i === currentTab) {
+          panel.classList.remove("hidden");
+          btn.className = "tab-btn group flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all border border-indigo-600 bg-indigo-600 text-white shadow-sm";
+          badge.className = "tab-badge w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold bg-white text-indigo-700";
+        } else {
+          panel.classList.add("hidden");
+          btn.className = "tab-btn group flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900";
+          badge.className = i < currentTab
+            ? "tab-badge w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold bg-emerald-100 text-emerald-700"
+            : "tab-badge w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold bg-slate-100 text-slate-600";
+        }
+      }
+
+      // Update progress bar & label
+      document.getElementById("step-counter-label").textContent = `Step ${currentTab + 1} of 5`;
+      document.getElementById("progress-bar-fill").style.width = `${(currentTab + 1) * 20}%`;
+
+      // Update bottom prev/next controls
+      const prevBtn = document.getElementById("nav-prev-btn");
+      const nextBtn = document.getElementById("nav-next-btn");
+      prevBtn.disabled = currentTab === 0;
+      nextBtn.disabled = currentTab === 4;
+
+      document.getElementById("nav-prev-label").textContent =
+        currentTab > 0 ? `Prev: ${tabTitles[currentTab - 1]}` : "Previous";
+      document.getElementById("nav-next-label").textContent =
+        currentTab < 4 ? `Next: ${tabTitles[currentTab + 1]}` : "Completed";
+
+      // Update dots
+      document.querySelectorAll(".dot-ind").forEach((dot, idx) => {
+        if (idx === currentTab) {
+          dot.className = "dot-ind w-6 h-2.5 rounded-full bg-indigo-600 transition-all";
+        } else if (idx < currentTab) {
+          dot.className = "dot-ind w-2.5 h-2.5 rounded-full bg-emerald-500 transition-all";
+        } else {
+          dot.className = "dot-ind w-2.5 h-2.5 rounded-full bg-slate-300 transition-all";
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // TAB 1: OVERVIEW TOGGLE (SHORTCUT VS BRUTE FORCE)
+    // =========================================================================
+    function setOverviewMode(mode) {
+      const shortcutView = document.getElementById("overview-shortcut-view");
+      const bruteView = document.getElementById("overview-bruteforce-view");
+      const btnShortcut = document.getElementById("btn-mode-shortcut");
+      const btnBrute = document.getElementById("btn-mode-bruteforce");
+
+      if (mode === "shortcut") {
+        shortcutView.classList.remove("hidden");
+        bruteView.classList.add("hidden");
+        btnShortcut.className = "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-indigo-600 text-white shadow-sm";
+        btnBrute.className = "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900";
+      } else {
+        shortcutView.classList.add("hidden");
+        bruteView.classList.remove("hidden");
+        btnBrute.className = "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-amber-600 text-white shadow-sm";
+        btnShortcut.className = "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900";
+      }
+    }
+
+    // =========================================================================
+    // TAB 2: CONCEPT 1 - IDENTITY EXPLORER
+    // =========================================================================
+    function formatNumParen(n) {
+      return n < 0 ? `(${n})` : `${n}`;
+    }
+
+    function setC1X(val) {
+      c1X = val;
+      document.getElementById("c1-x-slider").value = val;
+      document.getElementById("c1-x-display").textContent = `x = ${val}`;
+
+      // Highlight active preset button
+      document.querySelectorAll(".c1-preset").forEach((btn) => {
+        const bVal = parseInt(btn.getAttribute("data-val"), 10);
+        if (bVal === val) {
+          btn.className = "c1-preset px-3 py-1.5 rounded-lg text-xs font-mono-num font-bold border border-indigo-600 bg-indigo-600 text-white shadow-sm transition-all";
+        } else {
+          btn.className = "c1-preset px-3 py-1.5 rounded-lg text-xs font-mono-num font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all";
+        }
+      });
+
+      // Compute Factored Form: (x^3 + 2x^2 - 3x + 1)(x^2 - 7x + 4)
+      const f1 = Math.pow(val, 3) + 2 * Math.pow(val, 2) - 3 * val + 1;
+      const f2 = Math.pow(val, 2) - 7 * val + 4;
+      const product = f1 * f2;
+
+      const xp = formatNumParen(val);
+      const factoredLatex = `P(${val}) = \\big(${xp}^3 + 2${xp}^2 - 3${xp} + 1\\big)\\big(${xp}^2 - 7${xp} + 4\\big)`;
+      renderMath(document.getElementById("c1-factored-sub"), factoredLatex);
+
+      document.getElementById("c1-f1-val").textContent = f1;
+      document.getElementById("c1-f2-val").textContent = f2;
+      document.getElementById("c1-factored-result").textContent = product;
+
+      // Compute Expanded Form: x^5 - 5x^4 - 13x^3 + 30x^2 - 19x + 4
+      const t5 = Math.pow(val, 5);
+      const t4 = -5 * Math.pow(val, 4);
+      const t3 = -13 * Math.pow(val, 3);
+      const t2 = 30 * Math.pow(val, 2);
+      const t1 = -19 * val;
+      const t0 = 4;
+      const expandedSum = t5 + t4 + t3 + t2 + t1 + t0;
+
+      const expandedLatex = `P(${val}) = ${xp}^5 - 5${xp}^4 - 13${xp}^3 + 30${xp}^2 - 19${xp} + 4`;
+      renderMath(document.getElementById("c1-expanded-sub"), expandedLatex);
+
+      const termsArr = [t5, t4, t3, t2, t1, t0];
+      const termsStr = termsArr
+        .map((num, idx) => {
+          if (idx === 0) return `${num}`;
+          return num >= 0 ? `+ ${num}` : `- ${Math.abs(num)}`;
+        })
+        .join(" ");
+      document.getElementById("c1-expanded-terms").textContent = `${termsStr} = ${expandedSum}`;
+      document.getElementById("c1-expanded-result").textContent = expandedSum;
+
+      // Update SVG & Banner
+      document.getElementById("svg-c1-input").textContent = `x = ${val}`;
+      document.getElementById("svg-c1-output").textContent = `${product}`;
+      document.getElementById("c1-banner-x").textContent = `x = ${val}`;
+      document.getElementById("c1-banner-val").textContent = `${product}`;
+    }
+
+    // =========================================================================
+    // TAB 3: CONCEPT 2 - POWERS OF X AS WEIGHTS
+    // =========================================================================
+    function setC2R(r) {
+      c2R = r;
+      document.getElementById("c2-r-slider").value = r;
+      document.getElementById("c2-r-display").textContent = `r = ${r}`;
+      document.getElementById("c2-pr-label").textContent = `P(${r})`;
+
+      // Preset button styling
+      document.querySelectorAll(".c2-preset").forEach((btn) => {
+        const bVal = parseInt(btn.getAttribute("data-val"), 10);
+        if (bVal === r) {
+          btn.className = "c2-preset px-3 py-1.5 rounded-lg text-xs font-mono-num font-bold border border-indigo-600 bg-indigo-600 text-white shadow-sm transition-all";
+        } else {
+          btn.className = "c2-preset px-3 py-1.5 rounded-lg text-xs font-mono-num font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all";
+        }
+      });
+
+      const targetWeights = [1, 2, 4, 8, 16, 32];
+      const currentWeights = [0, 1, 2, 3, 4, 5].map((k) => Math.pow(r, k));
+      const isLocked = r === 2;
+
+      // Update Lock Banner
+      const lockBanner = document.getElementById("c2-lock-banner");
+      const lockIcon = document.getElementById("c2-lock-icon");
+      const lockTitle = document.getElementById("c2-lock-title");
+      const lockDesc = document.getElementById("c2-lock-desc");
+
+      if (isLocked) {
+        lockBanner.className = "rounded-xl p-4 border-2 transition-all flex items-center justify-between gap-3 bg-emerald-50 border-emerald-400 text-emerald-950 shadow-sm";
+        lockIcon.className = "w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 font-bold text-sm";
+        lockIcon.textContent = "✓";
+        lockTitle.textContent = "LOCKED ON TARGET! At r = 2, Weights = [1, 2, 4, 8, 16, 32]";
+        lockDesc.textContent = "Every coefficient weight matches the problem's exact expression! Therefore, the target sum equals P(2).";
+      } else {
+        lockBanner.className = "rounded-xl p-4 border transition-all flex items-center justify-between gap-3 bg-amber-50 border-amber-200 text-amber-900";
+        lockIcon.className = "w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center shrink-0 font-bold text-sm";
+        lockIcon.textContent = "⇄";
+        lockTitle.textContent = `Current Weights at r = ${r}: [${currentWeights.join(", ")}]`;
+        lockDesc.textContent = "Target weights needed: [1, 2, 4, 8, 16, 32]. Adjust r until all 6 cards turn emerald green!";
+      }
+
+      // Render 6 Weight Cards
+      const cardsContainer = document.getElementById("c2-weight-cards");
+      cardsContainer.innerHTML = "";
+      for (let k = 0; k <= 5; k++) {
+        const w = currentWeights[k];
+        const target = targetWeights[k];
+        const match = w === target;
+
+        const card = document.createElement("div");
+        card.className = match
+          ? "rounded-xl border-2 border-emerald-400 bg-emerald-50/70 p-3.5 text-center transition-all shadow-sm"
+          : "rounded-xl border border-slate-200 bg-white p-3.5 text-center transition-all";
+
+        card.innerHTML = `
+          <div class="text-xs font-semibold text-slate-500">Term <span class="font-mono-num text-slate-700">a_${k} x^${k}</span></div>
+          <div class="mt-2 text-xs font-mono-num text-slate-500">(${r})<sup>${k}</sup> =</div>
+          <div class="font-mono-num text-xl font-extrabold mt-0.5 ${match ? "text-emerald-700" : "text-indigo-700"}">${w}</div>
+          <div class="mt-2 pt-2 border-t ${match ? "border-emerald-200 text-emerald-800" : "border-slate-100 text-slate-400"} text-[11px] font-semibold">
+            Target: ${target} ${match ? "✓" : ""}
+          </div>
+        `;
+        cardsContainer.appendChild(card);
+      }
+
+      // Render Symbolic Output
+      const termsLatex = currentWeights.map((w, k) => {
+        if (k === 0) return `${w}a_0`;
+        if (w === 1) return `+ a_${k}`;
+        if (w === -1) return `- a_${k}`;
+        return w > 0 ? `+ ${w}a_${k}` : `- ${Math.abs(w)}a_${k}`;
+      });
+      const fullLatex = `P(${r}) = ${termsLatex.join(" ")}`;
+      renderMath(document.getElementById("c2-symbolic-output"), fullLatex);
+    }
+
+    // =========================================================================
+    // TAB 4: CONCEPT 3 - STEP-BY-STEP EVALUATOR
+    // =========================================================================
+    function setC3Step(step) {
+      c3CurrentStep = step;
+
+      for (let s = 1; s <= 3; s++) {
+        const card = document.getElementById(`c3-card-${s}`);
+        const pill = document.getElementById(`c3-pill-${s}`);
+
+        if (s <= step) {
+          card.classList.remove("opacity-40", "border-slate-200", "bg-slate-50/50");
+          if (s === 3) {
+            card.classList.add("border-emerald-300", "bg-emerald-50/40");
+          } else {
+            card.classList.add("border-indigo-200", "bg-indigo-50/40");
+          }
+          pill.className = s === step
+            ? "p-2.5 rounded-xl border-2 border-indigo-600 bg-indigo-600 text-white text-left transition-all shadow-sm"
+            : "p-2.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 text-left transition-all";
+        } else {
+          card.classList.add("opacity-40", "border-slate-200", "bg-slate-50/50");
+          card.classList.remove("border-indigo-200", "bg-indigo-50/40", "border-emerald-300", "bg-emerald-50/40");
+          pill.className = "p-2.5 rounded-xl border border-slate-200 bg-white text-slate-500 text-left transition-all";
+        }
+      }
+
+      document.getElementById("c3-prev-btn").disabled = step === 1;
+      document.getElementById("c3-next-btn").disabled = step === 3;
+    }
+
+    function toggleExpandedVerify() {
+      const panel = document.getElementById("expanded-verify-panel");
+      const chevron = document.getElementById("verify-chevron");
+      const isHidden = panel.classList.contains("hidden");
+      if (isHidden) {
+        panel.classList.remove("hidden");
+        chevron.style.transform = "rotate(180deg)";
+      } else {
+        panel.classList.add("hidden");
+        chevron.style.transform = "rotate(0deg)";
+      }
+    }
+
+    // =========================================================================
+    // TAB 5: PRACTICE & ORIGINAL WALKTHROUGH
+    // =========================================================================
+    function checkPracticeAnswer() {
+      const inputEl = document.getElementById("practice-input");
+      const feedbackEl = document.getElementById("practice-feedback");
+      const raw = inputEl.value.trim();
+
+      feedbackEl.classList.remove("hidden");
+
+      if (raw === "") {
+        feedbackEl.className = "rounded-xl p-4 text-sm font-medium bg-amber-50 border border-amber-200 text-amber-900";
+        feedbackEl.textContent = "Please enter an integer answer first!";
+        return;
+      }
+
+      const num = Number(raw);
+      if (num === 864) {
+        feedbackEl.className = "rounded-xl p-4 text-sm font-medium bg-emerald-50 border-2 border-emerald-300 text-emerald-950";
+        feedbackEl.innerHTML = `
+          <div class="flex items-start gap-3">
+            <div class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 font-bold text-xs mt-0.5">✓</div>
+            <div>
+              <div class="font-bold text-emerald-900">Spot on! 864 is completely correct!</div>
+              <p class="text-xs sm:text-sm text-emerald-800 mt-1">
+                You recognized that the weights <span class="font-mono-num">1, 3, 9, 27, 81, 243</span> correspond to <span class="font-mono-num font-bold">Q(3) = 54 × 16 = 864</span> without expanding a single term.
+              </p>
+            </div>
+          </div>
+        `;
+      } else {
+        let specificTip = "Check your arithmetic when plugging x = 3 into each factor of Q(x).";
+        if (num === 54 || num === 16) {
+          specificTip = `You found one of the two factors (${num}), now multiply both factors together!`;
+        } else if (num === -66) {
+          specificTip = "-66 is the answer to the original problem P(2). For Q(x), look at the powers of 3 in the weights!";
+        }
+        feedbackEl.className = "rounded-xl p-4 text-sm font-medium bg-rose-50 border border-rose-200 text-rose-900";
+        feedbackEl.innerHTML = `
+          <div class="font-bold">Not quite (${num}). Give it another try!</div>
+          <p class="text-xs sm:text-sm mt-1">${specificTip}</p>
+        `;
+      }
+    }
+
+    function revealNextHint() {
+      if (hintsRevealed < 3) {
+        hintsRevealed++;
+        document.getElementById(`hint-box-${hintsRevealed}`).classList.remove("hidden");
+        const btn = document.getElementById("btn-next-hint");
+        btn.textContent = hintsRevealed < 3
+          ? `Need Another Hint? (${hintsRevealed}/3 Shown)`
+          : "All 3 Hints Shown";
+        if (hintsRevealed === 3) {
+          btn.classList.add("opacity-70");
+        }
+      }
+    }
+
+    function togglePracticeSolution() {
+      const box = document.getElementById("practice-solution-box");
+      const btn = document.getElementById("btn-practice-sol");
+      const isHidden = box.classList.contains("hidden");
+      if (isHidden) {
+        box.classList.remove("hidden");
+        btn.textContent = "Hide Full Solution";
+      } else {
+        box.classList.add("hidden");
+        btn.textContent = "Show Full Step-by-Step Solution";
+      }
+    }
+
+    function toggleOriginalWalkthrough() {
+      const body = document.getElementById("orig-walkthrough-body");
+      const chevron = document.getElementById("orig-walk-chevron");
+      const label = document.getElementById("orig-walk-label");
+      const isHidden = body.classList.contains("hidden");
+      if (isHidden) {
+        body.classList.remove("hidden");
+        chevron.style.transform = "rotate(180deg)";
+        label.textContent = "Click to Collapse";
+      } else {
+        body.classList.add("hidden");
+        chevron.style.transform = "rotate(0deg)";
+        label.textContent = "Click to Expand";
+      }
+    }
+
+    // =========================================================================
+    // INITIALIZATION ON LOAD
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      renderAllStaticMath();
+      switchTab(0);
+      setC1X(2);
+      setC2R(1);
+      setC3Step(1);
+    });
+  </script>
+</body>
+</html>

@@ -20,6 +20,7 @@ A standalone, self-contained webapp bundling interactive math concept pages behi
 - `concepts/step_by_step_math_arithmetic_sequences_series_limits.html` — Arithmetic Sequences, Series & Limits
 - `concepts/step_by_step_math_arithmetic_sequences_series_limits-grade8.html` — Arithmetic Sequences, Series & Limits (Grade 8)
 - `concepts/the_limit_explorer_getting_arbitrarily_close_grade_8_to_pre_calculus.html` — The Limit Explorer
+- `concepts/math_concept_explorer_polynomial_identities.html` — Polynomial Identities & Strategic Evaluation
 - `nav.js` — shared floating navigation dock injected into every page
 
 ## Notes
