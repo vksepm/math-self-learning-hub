@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recursive String Substitution — Math Concept Explorer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- KaTeX for crisp mathematical typesetting -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Inter & JetBrains Mono Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .font-mono-code {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .katex {
+            font-size: 1.04em;
+        }
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+    <script src="../nav.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Top Header & Problem Statement Banner -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-3">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
+                        <i data-lucide="git-branch" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 block">Math Concept Explorer</span>
+                        <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">Recursive String Substitution &amp; Pell Sequences</h1>
+                    </div>
+                </div>
+                <button onclick="toggleProblemDrawer()" id="problemToggleBtn" class="self-start md:self-auto inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                    <i data-lucide="book-open" class="w-3.5 h-3.5 text-indigo-600"></i>
+                    <span id="problemToggleLabel">Hide Problem Statement</span>
+                </button>
+            </div>
+
+            <!-- Collapsible Problem Statement -->
+            <div id="problemDrawer" class="bg-slate-50 border border-slate-200/90 rounded-xl p-3.5 mb-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <p>
+                    <strong class="text-slate-900 font-semibold">Problem:</strong> Paul writes down the string of letters <span class="font-mono-code font-bold text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">AAB</span>. He replaces each <span class="font-mono-code font-bold">A</span> with <span class="font-mono-code font-bold">AAB</span>, and each <span class="font-mono-code font-bold">B</span> with <span class="font-mono-code font-bold">A</span>, to get <span class="font-mono-code font-bold text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">AABAABA</span> (1st <span class="font-mono-code font-bold">B</span> at position 3, 2nd <span class="font-mono-code font-bold">B</span> at position 6). He continues replacing every <span class="font-mono-code font-bold">A</span> with <span class="font-mono-code font-bold">AAB</span> and every <span class="font-mono-code font-bold">B</span> with <span class="font-mono-code font-bold">A</span>. Let $S$ be the first string Paul writes down that has at least $2026$ letters. Reading $S$ from left to right, find the positions of the <strong class="text-slate-900">99th</strong> <span class="font-mono-code font-bold">B</span> and the <strong class="text-slate-900">350th</strong> <span class="font-mono-code font-bold">B</span>.
+                </p>
+            </div>
+
+            <!-- 6-Tab Navigation Bar -->
+            <nav aria-label="Concept Modules" class="flex overflow-x-auto gap-1.5 pb-1 no-scrollbar">
+                <button onclick="switchTab(0)" id="tab-btn-0" class="tab-btn flex-shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+                    <span class="w-5 h-5 rounded-md flex items-center justify-center text-[11px] font-bold">1</span>
+                    <span>String Substitution</span>
+                </button>
+                <button onclick="switchTab(1)" id="tab-btn-1" class="tab-btn flex-shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+                    <span class="w-5 h-5 rounded-md flex items-center justify-center text-[11px] font-bold">2</span>
+                    <span>Counting Recurrences</span>
+                </button>
+                <button onclick="switchTab(2)" id="tab-btn-2" class="tab-btn flex-shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+                    <span class="w-5 h-5 rounded-md flex items-center justify-center text-[11px] font-bold">3</span>
+                    <span>Block Structure</span>
+                </button>
+                <button onclick="switchTab(3)" id="tab-btn-3" class="tab-btn flex-shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+                    <span class="w-5 h-5 rounded-md flex items-center justify-center text-[11px] font-bold">4</span>
+                    <span>Position Search</span>
+                </button>
+                <button onclick="switchTab(4)" id="tab-btn-4" class="tab-btn flex-shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+                    <span class="w-5 h-5 rounded-md flex items-center justify-center text-[11px] font-bold">5</span>
+                    <span>Practice Problem</span>
+                </button>
+                <button onclick="switchTab(5)" id="tab-btn-5" class="tab-btn flex-shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+                    <span class="w-5 h-5 rounded-md flex items-center justify-center text-[11px] font-bold">6</span>
+                    <span>Full Walkthrough</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ===================================================================== -->
+        <!-- TAB 1: CONCEPT 1 - SIMULTANEOUS STRING SUBSTITUTION                   -->
+        <!-- ===================================================================== -->
+        <section id="tab-panel-0" class="tab-panel space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Concept 1 of 4
+                    </span>
+                    <span class="text-xs font-medium text-slate-500">L-Systems &amp; Morphisms</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">Simultaneous String Substitution</h2>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
+                    In a <strong>deterministic context-free Lindenmayer system (L-system)</strong>, every character in the current string $S_n$ is replaced <em>simultaneously</em> according to fixed production rules to form $S_{n+1}$:
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-2">
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">Initial String ($S_0$)</span>
+                        <span class="font-mono-code font-bold text-base text-slate-900">AAB</span>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wide text-sky-700">Rule for A</span>
+                        <span class="font-mono-code font-bold text-base text-sky-900">A &rarr; AAB</span>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wide text-amber-700">Rule for B</span>
+                        <span class="font-mono-code font-bold text-base text-amber-900">B &rarr; A</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive String Generator (n=0 to n=5) -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="layers" class="w-4 h-4 text-indigo-600"></i>
+                            Interactive Step-by-Step String Generator
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-500">Select a generation $n$ ($0 \le n \le 5$) and hover or tap any letter tile to inspect its transformation.</p>
+                    </div>
+
+                    <!-- Step Controls -->
+                    <div class="flex items-center gap-2">
+                        <button onclick="changeGen(-1)" id="genPrevBtn" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 disabled:opacity-40 text-xs font-semibold text-slate-700 transition inline-flex items-center gap-1">
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i> Prev
+                        </button>
+                        <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+                            <button onclick="setGen(0)" class="gen-pill px-2.5 py-1 rounded-lg text-xs font-bold transition" data-gen="0">n=0</button>
+                            <button onclick="setGen(1)" class="gen-pill px-2.5 py-1 rounded-lg text-xs font-bold transition" data-gen="1">n=1</button>
+                            <button onclick="setGen(2)" class="gen-pill px-2.5 py-1 rounded-lg text-xs font-bold transition" data-gen="2">n=2</button>
+                            <button onclick="setGen(3)" class="gen-pill px-2.5 py-1 rounded-lg text-xs font-bold transition" data-gen="3">n=3</button>
+                            <button onclick="setGen(4)" class="gen-pill px-2.5 py-1 rounded-lg text-xs font-bold transition" data-gen="4">n=4</button>
+                            <button onclick="setGen(5)" class="gen-pill px-2.5 py-1 rounded-lg text-xs font-bold transition" data-gen="5">n=5</button>
+                        </div>
+                        <button onclick="changeGen(1)" id="genNextBtn" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-xs font-semibold text-white transition inline-flex items-center gap-1 shadow-sm">
+                            Next <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Stats & Hover Inspector -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="text-xs font-medium text-slate-500">Total Length $L_n$</div>
+                        <div id="genTotalLen" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">3</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-sky-50/60 border border-sky-200">
+                        <div class="text-xs font-medium text-sky-700">Count of <span class="font-mono-code font-bold">A</span> ($a_n$)</div>
+                        <div id="genCountA" class="text-xl sm:text-2xl font-extrabold text-sky-900 mt-0.5">2</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200">
+                        <div class="text-xs font-medium text-amber-700">Count of <span class="font-mono-code font-bold">B</span> ($b_n$)</div>
+                        <div id="genCountB" class="text-xl sm:text-2xl font-extrabold text-amber-900 mt-0.5">1</div>
+                    </div>
+                    <div id="tileInspectorCard" class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200 flex flex-col justify-center">
+                        <div class="text-xs font-semibold text-indigo-700 flex items-center gap-1">
+                            <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5"></i> Tile Inspector
+                        </div>
+                        <div id="tileInspectorText" class="text-xs sm:text-sm font-medium text-slate-700 mt-1">
+                            Hover or tap any letter below to see its next-step expansion.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Legend -->
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                    <div class="flex items-center gap-4">
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-sky-100 border border-sky-300 inline-block"></span> Letter <strong>A</strong> (expands to <span class="font-mono-code">AAB</span>)</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-100 border border-amber-400 inline-block"></span> Letter <strong>B</strong> (expands to <span class="font-mono-code">A</span>, with ordinal badge)</span>
+                    </div>
+                    <span id="genShowingNote" class="font-medium text-slate-600">Showing all 3 characters of $S_0$</span>
+                </div>
+
+                <!-- Letter Tiles Grid -->
+                <div id="letterTilesContainer" class="flex flex-wrap gap-1.5 max-h-[340px] overflow-y-auto p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <div class="flex justify-end">
+                <button onclick="switchTab(1)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition">
+                    Next: Counting Recurrences <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 2: CONCEPT 2 - COUNTING RECURRENCES                               -->
+        <!-- ===================================================================== -->
+        <section id="tab-panel-1" class="tab-panel hidden space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">
+                        <i data-lucide="calculator" class="w-3.5 h-3.5"></i> Concept 2 of 4
+                    </span>
+                    <span class="text-xs font-medium text-slate-500">Linear Recurrences &amp; Growth Rate</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">Counting Recurrences &amp; Finding String $S$</h2>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
+                    Writing out strings past $n=5$ becomes impractical because the length grows exponentially. Instead, let $a_n$ and $b_n$ be the counts of <span class="font-mono-code font-bold">A</span> and <span class="font-mono-code font-bold">B</span> in $S_n$, and let $L_n = a_n + b_n$ be its total length.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                        <div class="text-xs font-bold uppercase tracking-wider text-sky-700">1. Letter Counts</div>
+                        <p class="text-xs text-slate-600">Each <span class="font-mono-code font-bold">A</span> produces two <span class="font-mono-code font-bold">A</span>'s and one <span class="font-mono-code font-bold">B</span>; each <span class="font-mono-code font-bold">B</span> produces one <span class="font-mono-code font-bold">A</span>:</p>
+                        <div class="pt-1 font-semibold text-slate-900 text-sm space-y-1">
+                            <div>$a_{n+1} = 2a_n + b_n$</div>
+                            <div>$b_{n+1} = a_n$</div>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                        <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">2. Pell-Like Length Recurrence</div>
+                        <p class="text-xs text-slate-600">Since $L_{n+1} = a_{n+1} + b_{n+1} = 3a_n + b_n$, substituting $b_n = a_{n-1}$ gives:</p>
+                        <div class="pt-1 font-semibold text-slate-900 text-sm">
+                            $L_{n+1} = 2L_n + L_{n-1}$
+                        </div>
+                        <p class="text-[11px] text-slate-500">Same recurrence for $a_n$ and $b_n$!</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                        <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">3. Silver Ratio Growth</div>
+                        <p class="text-xs text-slate-600">Solving $r^2 - 2r - 1 = 0$ yields the silver ratio $\delta_S = 1 + \sqrt{2} \approx 2.4142$:</p>
+                        <div class="pt-1 font-semibold text-slate-900 text-sm">
+                            $L_n \approx c \cdot (1 + \sqrt{2})^n$
+                        </div>
+                        <p class="text-[11px] text-slate-500">Length more than doubles every step.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Length Threshold Finder -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="search" class="w-4 h-4 text-indigo-600"></i>
+                            Interactive Length Threshold Finder
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-500">Enter a target minimum length to highlight the first string $S_n$ with $L_n \ge \text{Target}$.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <label for="thresholdInput" class="text-xs font-semibold text-slate-700 whitespace-nowrap">Target Length $\ge$</label>
+                        <input type="number" id="thresholdInput" value="2026" min="1" max="50000" oninput="renderThresholdTable()" class="w-28 px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button onclick="document.getElementById('thresholdInput').value=2026; renderThresholdTable();" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition">
+                            Reset (2026)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Summary Callout -->
+                <div id="thresholdResultBanner" class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Live Table S_0 to S_8 -->
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold">
+                                <th class="py-3 px-4">Step $n$</th>
+                                <th class="py-3 px-4">String $S_n$</th>
+                                <th class="py-3 px-4 text-right">Count of A ($a_n$)</th>
+                                <th class="py-3 px-4 text-right">Count of B ($b_n$)</th>
+                                <th class="py-3 px-4 text-right">Total Length ($L_n$)</th>
+                                <th class="py-3 px-4 text-center">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="thresholdTableBody" class="divide-y divide-slate-100">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between">
+                <button onclick="switchTab(0)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Previous
+                </button>
+                <button onclick="switchTab(2)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition">
+                    Next: Self-Similar Block Structure <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 3: CONCEPT 3 - SELF-SIMILAR BLOCK STRUCTURE                       -->
+        <!-- ===================================================================== -->
+        <section id="tab-panel-2" class="tab-panel hidden space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">
+                        <i data-lucide="blocks" class="w-3.5 h-3.5"></i> Concept 3 of 4
+                    </span>
+                    <span class="text-xs font-medium text-slate-500">Concatenation Homomorphism</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">Self-Similar 3-Block Decomposition</h2>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
+                    Because substitution distributes over concatenation—that is, $\sigma(X + Y) = \sigma(X) + \sigma(Y)$—we can express every string $S_n$ ($n \ge 2$) directly in terms of earlier strings without generating individual letters!
+                </p>
+
+                <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-4 space-y-2 text-xs sm:text-sm text-slate-700">
+                    <div class="font-bold text-indigo-950">Proof by Induction:</div>
+                    <p><strong>Base Case ($n=2$):</strong> $S_0 =$ <span class="font-mono-code font-bold text-slate-900">AAB</span>, $S_1 =$ <span class="font-mono-code font-bold text-slate-900">AABAABA</span>, and $S_2 =$ <span class="font-mono-code font-bold text-slate-900">AABAABAAABAABAAAB</span> $= S_1 + S_1 + S_0$.</p>
+                    <p><strong>Inductive Step:</strong> Assuming $S_k = S_{k-1} + S_{k-1} + S_{k-2}$, applying the substitution $\sigma$ to both sides gives:</p>
+                    <div class="font-semibold text-indigo-950 py-1">
+                        $S_{k+1} = \sigma(S_k) = \sigma(S_{k-1}) + \sigma(S_{k-1}) + \sigma(S_{k-2}) = S_k + S_k + S_{k-1}$
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Block Visualizer Slider -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="sliders-horizontal" class="w-4 h-4 text-indigo-600"></i>
+                            Interactive Block Decomposition Explorer
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-500">Drag the slider ($n = 2$ to $8$) to inspect the three constituent blocks of $S_n = S_{n-1} + S_{n-1} + S_{n-2}$.</p>
+                    </div>
+                    <div class="flex items-center gap-3 bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200">
+                        <label for="blockSlider" class="text-xs font-bold text-slate-700 whitespace-nowrap">Index <span class="font-serif italic text-sm">n</span> = <span id="blockNDisplay" class="text-indigo-600 text-base">8</span></label>
+                        <input type="range" id="blockSlider" min="2" max="8" value="8" oninput="renderBlockExplorer()" class="w-32 sm:w-44 accent-indigo-600 cursor-pointer">
+                    </div>
+                </div>
+
+                <!-- Equation Banner -->
+                <div id="blockEquationBanner" class="text-center py-2.5 px-4 rounded-xl bg-slate-900 text-white font-mono-code text-xs sm:text-sm font-semibold">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Proportional Visual 3-Block Bar -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 px-1">
+                        <span class="whitespace-nowrap">Position $1$</span>
+                        <span id="barTotalLabel" class="whitespace-nowrap">Total Length: $3,363$ ($985$ B's)</span>
+                    </div>
+                    <div id="proportionalBar" class="w-full h-14 sm:h-16 rounded-2xl overflow-hidden flex shadow-inner border border-slate-200">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <!-- 3 Detailed Block Cards -->
+                <div id="blockCardsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Color-Coded String Preview for n <= 4 -->
+                <div id="blockStringPreviewBox" class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between">
+                <button onclick="switchTab(1)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Previous
+                </button>
+                <button onclick="switchTab(3)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition">
+                    Next: Divide-and-Conquer Search <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 4: CONCEPT 4 - DIVIDE-AND-CONQUER POSITION SEARCH                 -->
+        <!-- ===================================================================== -->
+        <section id="tab-panel-3" class="tab-panel hidden space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">
+                        <i data-lucide="git-fork" class="w-3.5 h-3.5"></i> Concept 4 of 4
+                    </span>
+                    <span class="text-xs font-medium text-slate-500">$O(n)$ Recursive Binary/Ternary Search</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">Divide-and-Conquer Position Search</h2>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
+                    Let $\text{Pos}(n, k)$ denote the 1-based position of the $k$-th <span class="font-mono-code font-bold">B</span> in string $S_n$. Because $S_n = S_{n-1} + S_{n-1} + S_{n-2}$, the three blocks contain $b_{n-1}$, $b_{n-1}$, and $b_{n-2}$ copies of <span class="font-mono-code font-bold">B</span>, respectively. We can locate the $k$-th <span class="font-mono-code font-bold">B</span> in just $O(n)$ steps:
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs sm:text-sm">
+                    <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-1.5">
+                        <div class="font-bold text-indigo-900 flex items-center justify-between">
+                            <span>Case 1: First $S_{n-1}$</span>
+                            <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-mono-code">$k \le b_{n-1}$</span>
+                        </div>
+                        <p class="text-slate-600 text-xs">The $k$-th <span class="font-mono-code font-bold">B</span> lies inside the first block at the exact same relative index:</p>
+                        <div class="font-semibold text-indigo-950 pt-1">$\text{Pos}(n, k) = 0 + \text{Pos}(n-1, k)$</div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-violet-50/70 border border-violet-200 space-y-1.5">
+                        <div class="font-bold text-violet-900 flex items-center justify-between">
+                            <span>Case 2: Second $S_{n-1}$</span>
+                            <span class="px-2 py-0.5 rounded bg-violet-100 text-violet-800 text-[11px] font-mono-code">$b_{n-1} < k \le 2b_{n-1}$</span>
+                        </div>
+                        <p class="text-slate-600 text-xs">Skip the first $S_{n-1}$ (length $L_{n-1}$ and $b_{n-1}$ copies of <span class="font-mono-code font-bold">B</span>):</p>
+                        <div class="font-semibold text-violet-950 pt-1">$\text{Pos}(n, k) = L_{n-1} + \text{Pos}(n-1, k - b_{n-1})$</div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1.5">
+                        <div class="font-bold text-amber-900 flex items-center justify-between">
+                            <span>Case 3: Trailing $S_{n-2}$</span>
+                            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-mono-code">$k > 2b_{n-1}$</span>
+                        </div>
+                        <p class="text-slate-600 text-xs">Skip both $S_{n-1}$ blocks (length $2L_{n-1}$ and $2b_{n-1}$ copies of <span class="font-mono-code font-bold">B</span>):</p>
+                        <div class="font-semibold text-amber-950 pt-1">$\text{Pos}(n, k) = 2L_{n-1} + \text{Pos}(n-2, k - 2b_{n-1})$</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive k-th B Position Tracer in S_8 -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="locate-fixed" class="w-4 h-4 text-indigo-600"></i>
+                            Interactive $k$-th <span class="font-mono-code">B</span> Position Tracer in $S_8$
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-500">Trace the exact recursive breakdown for any $k$ ($1 \le k \le 985$) inside $S_8$ (length $3363$).</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <label for="tracerKInput" class="text-xs font-bold text-slate-700">$k =$</label>
+                            <input type="number" id="tracerKInput" value="99" min="1" max="985" oninput="runTracer()" class="w-24 px-3 py-1.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[11px] font-semibold text-slate-400 uppercase">Presets:</span>
+                            <button onclick="setTracerK(15)" class="tracer-preset px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-700 transition">k = 15</button>
+                            <button onclick="setTracerK(99)" class="tracer-preset px-2.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition">k = 99</button>
+                            <button onclick="setTracerK(350)" class="tracer-preset px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-700 transition">k = 350</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Final Answer Summary Card -->
+                <div id="tracerSummaryCard" class="p-4 rounded-xl bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Step-by-Step Recursion Trace -->
+                <div id="tracerStepsList" class="space-y-2.5">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between">
+                <button onclick="switchTab(2)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Previous
+                </button>
+                <button onclick="switchTab(4)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition">
+                    Next: Practice Problem <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 5: PRACTICE PROBLEM - THE FIBONACCI STRING                        -->
+        <!-- ===================================================================== -->
+        <section id="tab-panel-4" class="tab-panel hidden space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                        <i data-lucide="dumbbell" class="w-3.5 h-3.5"></i> Practice Challenge
+                    </span>
+                    <span class="text-xs font-medium text-slate-500">Apply the 4-Step Method</span>
+                </div>
+
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900">The Fibonacci String</h2>
+
+                <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm sm:text-base text-slate-800 leading-relaxed space-y-2">
+                    <p>
+                        Maya starts with the string $P_0 =$ <span class="font-mono-code font-bold text-slate-900">AB</span> and repeatedly replaces every <span class="font-mono-code font-bold text-sky-700">A</span> with <span class="font-mono-code font-bold text-sky-700">AB</span> and every <span class="font-mono-code font-bold text-amber-700">B</span> with <span class="font-mono-code font-bold text-amber-700">A</span>:
+                    </p>
+                    <ul class="list-disc list-inside text-xs sm:text-sm text-slate-600 space-y-1 pl-1">
+                        <li>$P_0 =$ <span class="font-mono-code font-bold text-slate-800">AB</span> (length $2$, one <span class="font-mono-code font-bold">B</span> at position $2$)</li>
+                        <li>$P_1 =$ <span class="font-mono-code font-bold text-slate-800">ABA</span> (length $3$, one <span class="font-mono-code font-bold">B</span> at position $2$)</li>
+                        <li>$P_2 =$ <span class="font-mono-code font-bold text-slate-800">ABAAB</span> (length $5$, two <span class="font-mono-code font-bold">B</span>'s at positions $2$ and $5$)</li>
+                    </ul>
+                    <p class="pt-1 font-medium text-slate-900">
+                        Let $T$ be the first string Maya writes down that has at least <strong>$1000$ letters</strong>. Reading $T$ from left to right, what is the position of the <strong>$250\text{th}$ <span class="font-mono-code font-bold">B</span></strong>?
+                    </p>
+                </div>
+
+                <!-- Answer Input & Instant Validation -->
+                <div class="pt-2 flex flex-col sm:flex-row sm:items-center gap-3">
+                    <div class="flex items-center gap-2">
+                        <label for="practiceAnswerInput" class="text-sm font-bold text-slate-700 whitespace-nowrap">Your Answer:</label>
+                        <input type="number" id="practiceAnswerInput" placeholder="e.g. 600" onkeydown="if(event.key==='Enter') checkPracticeAnswer()" class="w-36 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <button onclick="checkPracticeAnswer()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition inline-flex items-center justify-center gap-2">
+                        <i data-lucide="check" class="w-4 h-4"></i> Check Answer
+                    </button>
+                </div>
+
+                <!-- Validation Feedback Box -->
+                <div id="practiceFeedback" class="hidden p-4 rounded-xl text-sm font-medium"></div>
+            </div>
+
+            <!-- Progressive Hints & Toggleable Full Solution -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="lightbulb" class="w-4 h-4 text-amber-500"></i>
+                        Need a Nudge? Progressive Hints
+                    </h3>
+                    <button onclick="revealNextHint()" id="hintBtn" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-bold transition inline-flex items-center gap-1.5">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        <span id="hintBtnText">Show Hint 1 of 3</span>
+                    </button>
+                </div>
+
+                <div id="hintsContainer" class="space-y-2.5">
+                    <div id="hint-1" class="hidden p-3.5 rounded-xl bg-amber-50/60 border border-amber-200 text-xs sm:text-sm text-slate-700">
+                        <strong class="text-amber-900">Hint 1 (Block Structure &amp; Fibonacci Lengths):</strong> Notice that $P_2 = \texttt{ABAAB} = \texttt{ABA} + \texttt{AB} = P_1 + P_0$. By induction, $P_n = P_{n-1} + P_{n-2}$ for all $n \ge 2$! Therefore, the string lengths $L_n$ follow the standard Fibonacci sequence: $2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597\dots$
+                    </div>
+                    <div id="hint-2" class="hidden p-3.5 rounded-xl bg-amber-50/60 border border-amber-200 text-xs sm:text-sm text-slate-700">
+                        <strong class="text-amber-900">Hint 2 (Identifying $T$ and Counting B's):</strong> The first length $\ge 1000$ occurs at $n = 14$, where $L_{14} = 1597$ (since $L_{13} = 987 < 1000$). Also, every <span class="font-mono-code font-bold">B</span> in $P_n$ comes from an <span class="font-mono-code font-bold">A</span> in $P_{n-1}$, so $b_n = a_{n-1} = L_{n-2}$! Thus $b_{14} = L_{12} = 610$, $b_{13} = 377$, $b_{12} = 233$, and so on.
+                    </div>
+                    <div id="hint-3" class="hidden p-3.5 rounded-xl bg-amber-50/60 border border-amber-200 text-xs sm:text-sm text-slate-700">
+                        <strong class="text-amber-900">Hint 3 (Recursive Decomposition of $k = 250$):</strong> Since $P_{14} = P_{13} + P_{12}$ and $b_{13} = 377 \ge 250$, the $250\text{th}$ <span class="font-mono-code font-bold">B</span> is in the first block $P_{13}$ (offset $0$). Next, $P_{13} = P_{12} + P_{11}$ with $b_{12} = 233 < 250$, so it is in the second block $P_{11}$: add offset $+L_{12} = +610$ and search for $k = 250 - 233 = 17$ in $P_{11}$!
+                    </div>
+                </div>
+
+                <!-- Toggle Full Step-by-Step Solution -->
+                <div class="pt-2 border-t border-slate-100">
+                    <button onclick="togglePracticeSolution()" id="togglePracticeSolBtn" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">
+                        <i data-lucide="eye" class="w-4 h-4"></i>
+                        <span id="togglePracticeSolText">Show Full Step-by-Step Solution</span>
+                    </button>
+
+                    <div id="practiceFullSolution" class="hidden mt-4 p-4 sm:p-5 rounded-xl bg-indigo-50/50 border border-indigo-200 space-y-3 text-xs sm:text-sm text-slate-700">
+                        <h4 class="font-bold text-indigo-950 text-base">Complete Solution: Fibonacci String</h4>
+                        <p><strong>1. Recurrence &amp; Threshold:</strong> With $P_0 = \texttt{AB}$ ($L_0 = 2, b_0 = 1$) and $P_1 = \texttt{ABA}$ ($L_1 = 3, b_1 = 1$), the block rule is $P_n = P_{n-1} + P_{n-2}$. Thus $L_n = L_{n-1} + L_{n-2}$ and $b_n = b_{n-1} + b_{n-2}$:</p>
+                        <div class="overflow-x-auto bg-white rounded-lg border border-indigo-100 p-2.5 font-mono-code text-xs">
+                            n:  0   1   2   3   4   5   6   7   8    9   10   11   12   13    14<br>
+                            L:  2   3   5   8  13  21  34  55  89  144  233  377  610  987  1597<br>
+                            b:  1   1   2   3   5   8  13  21  34   55   89  144  233  377   610
+                        </div>
+                        <p>The first string with length $\ge 1000$ is $T = P_{14}$ ($L_{14} = 1597$).</p>
+                        <p><strong>2. Tracing the $250\text{th}$ <span class="font-mono-code font-bold">B</span> in $P_{14}$:</strong></p>
+                        <ul class="list-disc list-inside space-y-1 pl-1">
+                            <li>In $P_{14} = P_{13} + P_{12}$: $250 \le b_{13} (377) \implies$ 1st block $P_{13}$ (offset $+0$, $k = 250$).</li>
+                            <li>In $P_{13} = P_{12} + P_{11}$: $250 > b_{12} (233) \implies$ 2nd block $P_{11}$ (offset $+L_{12} = +610$, new $k = 250 - 233 = 17$).</li>
+                            <li>In $P_{11} = P_{10} + P_9$: $17 \le b_{10} (89) \implies$ 1st block $P_{10}$ (offset $+0$, $k = 17$).</li>
+                            <li>In $P_{10} = P_9 + P_8$: $17 \le b_9 (55) \implies$ 1st block $P_9$ (offset $+0$, $k = 17$).</li>
+                            <li>In $P_9 = P_8 + P_7$: $17 \le b_8 (34) \implies$ 1st block $P_8$ (offset $+0$, $k = 17$).</li>
+                            <li>In $P_8 = P_7 + P_6$: $17 \le b_7 (21) \implies$ 1st block $P_7$ (offset $+0$, $k = 17$).</li>
+                            <li>In $P_7 = P_6 + P_5$: $17 > b_6 (13) \implies$ 2nd block $P_5$ (offset $+L_6 = +34$, new $k = 17 - 13 = 4$).</li>
+                            <li>In $P_5 = P_4 + P_3$: $4 \le b_4 (5) \implies$ 1st block $P_4$ (offset $+0$, $k = 4$).</li>
+                            <li>In $P_4 = P_3 + P_2$: $4 > b_3 (3) \implies$ 2nd block $P_2$ (offset $+L_3 = +8$, new $k = 4 - 3 = 1$).</li>
+                            <li>Base Case in $P_2 = \texttt{ABAAB}$: The $1\text{st}$ <span class="font-mono-code font-bold">B</span> is at position <strong>$2$</strong>.</li>
+                        </ul>
+                        <p class="font-bold text-indigo-950 pt-1">
+                            Total Position $= 610 + 34 + 8 + 2 = \mathbf{654}$.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between">
+                <button onclick="switchTab(3)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Previous
+                </button>
+                <button onclick="switchTab(5)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition">
+                    Next: Full Problem Walkthrough <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 6: ORIGINAL PROBLEM WALKTHROUGH                                   -->
+        <!-- ===================================================================== -->
+        <section id="tab-panel-5" class="tab-panel hidden space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                        <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Complete Solution Synthesis
+                    </span>
+                    <span class="text-xs font-medium text-slate-500">Original Problem Verification</span>
+                </div>
+
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-1">Original Problem Walkthrough</h2>
+                    <p class="text-sm text-slate-600">Bringing together all four concepts to solve Paul's substitution problem cleanly and rigorously.</p>
+                </div>
+
+                <!-- Step 1: Identifying S = S_8 -->
+                <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                    <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">1</span>
+                        Determine Which String is $S$
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        Starting with $S_0 = \texttt{AAB}$ ($a_0 = 2, b_0 = 1, L_0 = 3$), each step satisfies $a_{n+1} = 2a_n + b_n$ and $b_{n+1} = a_n$, so $L_{n+1} = 2L_n + L_{n-1}$ and $b_{n+1} = 2b_n + b_{n-1}$:
+                    </p>
+                    <div class="overflow-x-auto bg-white rounded-xl border border-slate-200">
+                        <table class="w-full text-center text-xs font-mono-code">
+                            <thead class="bg-slate-100 text-slate-700 font-bold">
+                                <tr>
+                                    <th class="py-2 px-3 text-left">n</th>
+                                    <th class="py-2 px-2">0</th>
+                                    <th class="py-2 px-2">1</th>
+                                    <th class="py-2 px-2">2</th>
+                                    <th class="py-2 px-2">3</th>
+                                    <th class="py-2 px-2">4</th>
+                                    <th class="py-2 px-2">5</th>
+                                    <th class="py-2 px-2">6</th>
+                                    <th class="py-2 px-2">7</th>
+                                    <th class="py-2 px-3 bg-emerald-100 text-emerald-900">8</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr>
+                                    <td class="py-2 px-3 text-left font-bold text-slate-600">a_n</td>
+                                    <td class="py-2 px-2">2</td>
+                                    <td class="py-2 px-2">5</td>
+                                    <td class="py-2 px-2">12</td>
+                                    <td class="py-2 px-2">29</td>
+                                    <td class="py-2 px-2">70</td>
+                                    <td class="py-2 px-2">169</td>
+                                    <td class="py-2 px-2">408</td>
+                                    <td class="py-2 px-2">985</td>
+                                    <td class="py-2 px-3 bg-emerald-50 font-bold text-emerald-900">2378</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-3 text-left font-bold text-slate-600">b_n</td>
+                                    <td class="py-2 px-2">1</td>
+                                    <td class="py-2 px-2">2</td>
+                                    <td class="py-2 px-2">5</td>
+                                    <td class="py-2 px-2">12</td>
+                                    <td class="py-2 px-2">29</td>
+                                    <td class="py-2 px-2">70</td>
+                                    <td class="py-2 px-2">169</td>
+                                    <td class="py-2 px-2">408</td>
+                                    <td class="py-2 px-3 bg-emerald-50 font-bold text-emerald-900">985</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-3 text-left font-bold text-slate-900">L_n</td>
+                                    <td class="py-2 px-2">3</td>
+                                    <td class="py-2 px-2">7</td>
+                                    <td class="py-2 px-2">17</td>
+                                    <td class="py-2 px-2">41</td>
+                                    <td class="py-2 px-2">99</td>
+                                    <td class="py-2 px-2">239</td>
+                                    <td class="py-2 px-2">577</td>
+                                    <td class="py-2 px-2">1393</td>
+                                    <td class="py-2 px-3 bg-emerald-100 font-extrabold text-emerald-950">3363</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-700">
+                        Since $L_7 = 1393 < 2026$ and $L_8 = 3363 \ge 2026$, the target string is <strong>$S = S_8$</strong>, which has length <strong>$3363$</strong> and contains <strong>$985$</strong> copies of <span class="font-mono-code font-bold">B</span>.
+                    </p>
+                </div>
+
+                <!-- Two-Column Side-by-Side Walkthrough for k=99 and k=350 -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <!-- Part A: 99th B -->
+                    <div class="p-5 rounded-2xl bg-indigo-50/50 border border-indigo-200 space-y-3 flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-base font-bold text-indigo-950 flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">2A</span>
+                                    Position of the 99th <span class="font-mono-code">B</span>
+                                </h3>
+                                <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-mono-code text-xs font-bold">Answer: 338</span>
+                            </div>
+                            <p class="text-xs text-slate-600">Using $S_n = S_{n-1} + S_{n-1} + S_{n-2}$ to decompose $\text{Pos}(8, 99)$:</p>
+                            <ol class="space-y-2 text-xs text-slate-700">
+                                <li class="p-2.5 rounded-lg bg-white border border-indigo-100">
+                                    <strong>$S_8 \to S_6$:</strong> Since $99 \le b_7 (408)$, it is in the 1st $S_7$. Again, $99 \le b_6 (169)$, so it is in the 1st $S_6$ (offset $+0$).
+                                </li>
+                                <li class="p-2.5 rounded-lg bg-white border border-indigo-100">
+                                    <strong>$S_6 = S_5 + S_5 + S_4$:</strong> Since $b_5 = 70 < 99 \le 2b_5 = 140$, it lies in the <strong>2nd $S_5$</strong>. Add offset <strong>$+L_5 = +239$</strong>; remaining $k = 99 - 70 = 29$.
+                                </li>
+                                <li class="p-2.5 rounded-lg bg-white border border-indigo-100">
+                                    <strong>$S_5 = S_4 + S_4 + S_3$:</strong> Since $29 \le b_4 (29)$, it lies in the <strong>1st $S_4$</strong> (offset $+0$, $k = 29$).
+                                </li>
+                                <li class="p-2.5 rounded-lg bg-white border border-indigo-100">
+                                    <strong>$S_4 = S_3 + S_3 + S_2$:</strong> Since $29 > 2b_3 = 24$, it lies in the <strong>trailing $S_2$</strong>. Add offset <strong>$+2L_3 = +2(41) = +82$</strong>; remaining $k = 29 - 24 = 5$.
+                                </li>
+                                <li class="p-2.5 rounded-lg bg-white border border-indigo-100">
+                                    <strong>$S_2 = S_1 + S_1 + S_0$:</strong> Since $5 > 2b_1 = 4$, it lies in the <strong>trailing $S_0$</strong>. Add offset <strong>$+2L_1 = +2(7) = +14$</strong>; remaining $k = 5 - 4 = 1$.
+                                </li>
+                                <li class="p-2.5 rounded-lg bg-white border border-indigo-100">
+                                    <strong>Base Case $S_0 = \texttt{AAB}$:</strong> The $1\text{st}$ <span class="font-mono-code font-bold">B</span> is at position <strong>$+3$</strong>.
+                                </li>
+                            </ol>
+                        </div>
+                        <div class="pt-2 border-t border-indigo-200 flex items-center justify-between">
+                            <span class="text-xs font-bold text-indigo-950">Sum: $239 + 82 + 14 + 3 = \mathbf{338}$</span>
+                            <button onclick="switchTab(3); setTracerK(99);" class="text-xs font-bold text-indigo-700 hover:underline inline-flex items-center gap-1">
+                                Verify in Tracer <i data-lucide="external-link" class="w-3 h-3"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Part B: 350th B -->
+                    <div class="p-5 rounded-2xl bg-violet-50/50 border border-violet-200 space-y-3 flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-base font-bold text-violet-950 flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-full bg-violet-600 text-white text-xs font-bold flex items-center justify-center">2B</span>
+                                    Position of the 350th <span class="font-mono-code">B</span>
+                                </h3>
+                                <span class="px-2.5 py-1 rounded-lg bg-violet-600 text-white font-mono-code text-xs font-bold">Answer: 1194</span>
+                            </div>
+                            <p class="text-xs text-slate-600">Using $S_n = S_{n-1} + S_{n-1} + S_{n-2}$ to decompose $\text{Pos}(8, 350)$:</p>
+                            <ol class="space-y-2 text-xs text-slate-700">
+                                <li class="p-2.5 rounded-lg bg-white border border-violet-100">
+                                    <strong>$S_8 = S_7 + S_7 + S_6$:</strong> Since $350 \le b_7 (408)$, it lies in the <strong>1st $S_7$</strong> (offset $+0$, $k = 350$).
+                                </li>
+                                <li class="p-2.5 rounded-lg bg-white border border-violet-100">
+                                    <strong>$S_7 = S_6 + S_6 + S_5$:</strong> Since $350 > 2b_6 = 2(169) = 338$, it lies in the <strong>trailing $S_5$</strong>. Add offset <strong>$+2L_6 = +2(577) = +1154$</strong>; remaining $k = 350 - 338 = 12$.
+                                </li>
+                                <li class="p-2.5 rounded-lg bg-white border border-violet-100">
+                                    <strong>$S_5 \to S_3$:</strong> Since $12 \le b_4 (29)$, it is in the 1st $S_4$. Again, $12 \le b_3 (12)$, so it is in the <strong>1st $S_3$</strong> (offset $+0$, $k = 12$).
+                                </li>
+                                <li class="p-2.5 rounded-lg bg-white border border-violet-100">
+                                    <strong>$S_3 = S_2 + S_2 + S_1$:</strong> Since $12 > 2b_2 = 2(5) = 10$, it lies in the <strong>trailing $S_1$</strong>. Add offset <strong>$+2L_2 = +2(17) = +34$</strong>; remaining $k = 12 - 10 = 2$.
+                                </li>
+                                <li class="p-2.5 rounded-lg bg-white border border-violet-100">
+                                    <strong>Base Case $S_1 = \texttt{AABAABA}$:</strong> The $2\text{nd}$ <span class="font-mono-code font-bold">B</span> is at position <strong>$+6$</strong> (or via $S_1 = S_0 + S_0 + \texttt{A}$, offset $+L_0 + 3 = 3 + 3 = 6$).
+                                </li>
+                            </ol>
+                        </div>
+                        <div class="pt-2 border-t border-violet-200 flex items-center justify-between">
+                            <span class="text-xs font-bold text-violet-950">Sum: $1154 + 34 + 6 = \mathbf{1194}$</span>
+                            <button onclick="switchTab(3); setTracerK(350);" class="text-xs font-bold text-violet-700 hover:underline inline-flex items-center gap-1">
+                                Verify in Tracer <i data-lucide="external-link" class="w-3 h-3"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between">
+                <button onclick="switchTab(4)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Previous: Practice
+                </button>
+                <button onclick="switchTab(0)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Back to Concept 1
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Application Logic -->
+    <script>
+        // =========================================================================
+        // 1. PRECOMPUTE SEQUENCE DATA (S_0 through S_8)
+        // =========================================================================
+        const SEQ_DATA = [];
+        (function buildSequenceData() {
+            let str = "AAB";
+            for (let n = 0; n <= 8; n++) {
+                let aCount = 0;
+                let bCount = 0;
+                for (let i = 0; i < str.length; i++) {
+                    if (str[i] === 'A') aCount++;
+                    else bCount++;
+                }
+                SEQ_DATA.push({
+                    n,
+                    str: n <= 5 ? str : null, // Store exact string up to n=5 (length 239)
+                    a: aCount,
+                    b: bCount,
+                    len: aCount + bCount
+                });
+                if (n < 8) {
+                    // Generate next string
+                    let next = "";
+                    for (let i = 0; i < str.length; i++) {
+                        next += (str[i] === 'A') ? "AAB" : "A";
+                    }
+                    str = next;
+                }
+            }
+        })();
+
+        // =========================================================================
+        // 2. NAVIGATION & GLOBAL UI HELPERS
+        // =========================================================================
+        let currentTab = 0;
+
+        function switchTab(idx) {
+            currentTab = idx;
+            document.querySelectorAll('.tab-panel').forEach((panel, i) => {
+                panel.classList.toggle('hidden', i !== idx);
+            });
+            document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+                const badge = btn.querySelector('span');
+                if (i === idx) {
+                    btn.className = "tab-btn flex-shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-sm transition";
+                    if (badge && !badge.querySelector('svg')) {
+                        badge.className = "w-5 h-5 rounded-md flex items-center justify-center text-[11px] font-bold bg-white/20 text-white";
+                    }
+                } else {
+                    btn.className = "tab-btn flex-shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200/80 text-slate-700 transition";
+                    if (badge && !badge.querySelector('svg')) {
+                        badge.className = "w-5 h-5 rounded-md flex items-center justify-center text-[11px] font-bold bg-white text-slate-700";
+                    }
+                }
+            });
+            renderMathInElement(document.body, {
+                delimiters: [
+                    { left: "$$", right: "$$", display: true },
+                    { left: "$", right: "$", display: false }
+                ],
+                throwOnError: false
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleProblemDrawer() {
+            const drawer = document.getElementById('problemDrawer');
+            const label = document.getElementById('problemToggleLabel');
+            const isHidden = drawer.classList.toggle('hidden');
+            label.textContent = isHidden ? 'Show Problem Statement' : 'Hide Problem Statement';
+        }
+
+        // =========================================================================
+        // 3. TAB 1: INTERACTIVE STRING GENERATOR (n=0 to n=5)
+        // =========================================================================
+        let activeGen = 1;
+
+        function setGen(n) {
+            activeGen = Math.max(0, Math.min(5, n));
+            renderGenerator();
+        }
+
+        function changeGen(delta) {
+            setGen(activeGen + delta);
+        }
+
+        function renderGenerator() {
+            const data = SEQ_DATA[activeGen];
+            document.getElementById('genTotalLen').textContent = data.len;
+            document.getElementById('genCountA').textContent = data.a;
+            document.getElementById('genCountB').textContent = data.b;
+            document.getElementById('genShowingNote').innerHTML = `Showing all <strong>${data.len}</strong> characters of $S_${activeGen}$`;
+
+            document.getElementById('genPrevBtn').disabled = (activeGen === 0);
+            document.getElementById('genNextBtn').disabled = (activeGen === 5);
+
+            document.querySelectorAll('.gen-pill').forEach(pill => {
+                const g = parseInt(pill.dataset.gen, 10);
+                if (g === activeGen) {
+                    pill.className = "gen-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm transition";
+                } else {
+                    pill.className = "gen-pill px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 hover:bg-white transition";
+                }
+            });
+
+            const container = document.getElementById('letterTilesContainer');
+            container.innerHTML = '';
+
+            let bOrdinal = 0;
+            const s = data.str;
+            for (let i = 0; i < s.length; i++) {
+                const ch = s[i];
+                const pos1Based = i + 1;
+                if (ch === 'B') bOrdinal++;
+                const currentBOrd = bOrdinal;
+
+                const tile = document.createElement('div');
+                const isB = (ch === 'B');
+                tile.className = isB
+                    ? "relative w-10 h-12 rounded-lg bg-amber-100 border-2 border-amber-400 hover:border-amber-600 hover:scale-105 cursor-pointer flex flex-col items-center justify-center transition select-none shadow-2xs"
+                    : "relative w-10 h-12 rounded-lg bg-sky-50 border border-sky-200 hover:border-sky-500 hover:bg-sky-100 hover:scale-105 cursor-pointer flex flex-col items-center justify-center transition select-none";
+
+                tile.innerHTML = `
+                    <span class="text-[9px] font-mono-code text-slate-400 leading-none mb-0.5">${pos1Based}</span>
+                    <span class="font-mono-code font-extrabold text-sm ${isB ? 'text-amber-900' : 'text-sky-900'} leading-none">${ch}</span>
+                    ${isB ? `<span class="mt-0.5 px-1 rounded bg-amber-500 text-white text-[8px] font-bold leading-tight">#${currentBOrd}</span>` : `<span class="h-2.5"></span>`}
+                `;
+
+                const inspectHandler = () => {
+                    const inspectorText = document.getElementById('tileInspectorText');
+                    if (isB) {
+                        inspectorText.innerHTML = `Pos <strong>${pos1Based}</strong> is <strong>#${currentBOrd} B</strong> &rarr; becomes <span class="font-mono-code font-bold text-amber-800 bg-amber-100 px-1 rounded">A</span> in $S_${activeGen + 1}$`;
+                    } else {
+                        inspectorText.innerHTML = `Pos <strong>${pos1Based}</strong> is <strong>A</strong> &rarr; becomes <span class="font-mono-code font-bold text-sky-800 bg-sky-100 px-1 rounded">AAB</span> in $S_${activeGen + 1}$`;
+                    }
+                    renderMathInElement(inspectorText, {
+                        delimiters: [{ left: "$", right: "$", display: false }],
+                        throwOnError: false
+                    });
+                };
+
+                tile.addEventListener('mouseenter', inspectHandler);
+                tile.addEventListener('click', inspectHandler);
+                container.appendChild(tile);
+            }
+
+            renderMathInElement(document.getElementById('tab-panel-0'), {
+                delimiters: [{ left: "$", right: "$", display: false }],
+                throwOnError: false
+            });
+        }
+
+        // =========================================================================
+        // 4. TAB 2: LENGTH THRESHOLD FINDER
+        // =========================================================================
+        function renderThresholdTable() {
+            const rawVal = parseInt(document.getElementById('thresholdInput').value, 10);
+            const target = isNaN(rawVal) || rawVal < 1 ? 1 : rawVal;
+
+            const tbody = document.getElementById('thresholdTableBody');
+            tbody.innerHTML = '';
+
+            let foundMatch = null;
+
+            SEQ_DATA.forEach(row => {
+                const meets = row.len >= target;
+                const isFirstMatch = meets && !foundMatch;
+                if (isFirstMatch) foundMatch = row;
+
+                let previewStr = row.str;
+                if (!previewStr) {
+                    previewStr = "AABAABAAABAABAAAB... (length " + row.len + ")";
+                } else if (previewStr.length > 26) {
+                    previewStr = previewStr.slice(0, 24) + "...";
+                }
+
+                const tr = document.createElement('tr');
+                tr.className = isFirstMatch
+                    ? "bg-emerald-50/90 font-semibold text-emerald-950"
+                    : "hover:bg-slate-50/80 text-slate-700";
+
+                tr.innerHTML = `
+                    <td class="py-2.5 px-4 font-mono-code font-bold">$S_${row.n}$</td>
+                    <td class="py-2.5 px-4 font-mono-code text-xs text-slate-500">${previewStr}</td>
+                    <td class="py-2.5 px-4 text-right font-mono-code">${row.a.toLocaleString()}</td>
+                    <td class="py-2.5 px-4 text-right font-mono-code">${row.b.toLocaleString()}</td>
+                    <td class="py-2.5 px-4 text-right font-mono-code font-bold ${isFirstMatch ? 'text-emerald-800 text-base' : ''}">${row.len.toLocaleString()}</td>
+                    <td class="py-2.5 px-4 text-center">
+                        ${isFirstMatch
+                            ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white">First &ge; ${target.toLocaleString()}</span>`
+                            : (meets
+                                ? `<span class="text-xs font-medium text-emerald-700">&ge; ${target.toLocaleString()}</span>`
+                                : `<span class="text-xs text-slate-400">&lt; ${target.toLocaleString()}</span>`)
+                        }
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            const banner = document.getElementById('thresholdResultBanner');
+            if (foundMatch) {
+                banner.className = "p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2";
+                banner.innerHTML = `
+                    <div class="text-xs sm:text-sm text-emerald-950">
+                        <strong>Target Met:</strong> First string with length $\\ge ${target.toLocaleString()}$ is <strong>$S_${foundMatch.n}$</strong> (length <strong>${foundMatch.len.toLocaleString()}</strong>, containing <strong>${foundMatch.b.toLocaleString()}</strong> copies of <span class="font-mono-code font-bold">B</span>).
+                    </div>
+                    <span class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-mono-code text-xs font-bold self-start sm:self-auto">S = S_${foundMatch.n}</span>
+                `;
+            } else {
+                banner.className = "p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900";
+                banner.innerHTML = `Target <strong>${target.toLocaleString()}</strong> exceeds $L_8 = 3,363$. Try a threshold $\\le 3363$ (such as <strong>2026</strong>).`;
+            }
+
+            renderMathInElement(document.getElementById('tab-panel-1'), {
+                delimiters: [{ left: "$", right: "$", display: false }],
+                throwOnError: false
+            });
+        }
+
+        // =========================================================================
+        // 5. TAB 3: SELF-SIMILAR BLOCK STRUCTURE EXPLORER
+        // =========================================================================
+        function renderBlockExplorer() {
+            const n = parseInt(document.getElementById('blockSlider').value, 10);
+            document.getElementById('blockNDisplay').textContent = n;
+
+            const curr = SEQ_DATA[n];
+            const prev1 = SEQ_DATA[n - 1];
+            const prev2 = SEQ_DATA[n - 2];
+
+            document.getElementById('blockEquationBanner').innerHTML =
+                `S<sub>${n}</sub> (len ${curr.len.toLocaleString()}) &nbsp;=&nbsp; S<sub>${n - 1}</sub> (len ${prev1.len.toLocaleString()}) &nbsp;+&nbsp; S<sub>${n - 1}</sub> (len ${prev1.len.toLocaleString()}) &nbsp;+&nbsp; S<sub>${n - 2}</sub> (len ${prev2.len.toLocaleString()})`;
+            document.getElementById('barTotalLabel').innerHTML = `Total Length: $${curr.len.toLocaleString()}$ ($${curr.b.toLocaleString()}$ B's)`;
+
+            const p1 = (prev1.len / curr.len) * 100;
+            const p2 = (prev2.len / curr.len) * 100;
+
+            const bar = document.getElementById('proportionalBar');
+            bar.innerHTML = `
+                <div style="width: ${p1}%" class="bg-indigo-600 text-white flex flex-col items-center justify-center px-2 border-r border-indigo-400/50 transition-all duration-300">
+                    <span class="font-bold text-xs sm:text-sm">$S_{${n - 1}}$</span>
+                    <span class="text-[10px] text-indigo-100 hidden sm:inline">${p1.toFixed(1)}%</span>
+                </div>
+                <div style="width: ${p1}%" class="bg-violet-600 text-white flex flex-col items-center justify-center px-2 border-r border-violet-400/50 transition-all duration-300">
+                    <span class="font-bold text-xs sm:text-sm">$S_{${n - 1}}$</span>
+                    <span class="text-[10px] text-violet-100 hidden sm:inline">${p1.toFixed(1)}%</span>
+                </div>
+                <div style="width: ${p2}%" class="bg-amber-500 text-white flex flex-col items-center justify-center px-1 transition-all duration-300">
+                    <span class="font-bold text-xs sm:text-sm">$S_{${n - 2}}$</span>
+                    <span class="text-[10px] text-amber-100 hidden sm:inline">${p2.toFixed(1)}%</span>
+                </div>
+            `;
+
+            const blocks = [
+                {
+                    title: `Block 1: First $S_${n - 1}$`,
+                    color: "indigo",
+                    posRange: `1 to ${prev1.len.toLocaleString()}`,
+                    bRange: `1 to ${prev1.b.toLocaleString()}`,
+                    len: prev1.len,
+                    bCount: prev1.b
+                },
+                {
+                    title: `Block 2: Second $S_${n - 1}$`,
+                    color: "violet",
+                    posRange: `${(prev1.len + 1).toLocaleString()} to ${(2 * prev1.len).toLocaleString()}`,
+                    bRange: `${(prev1.b + 1).toLocaleString()} to ${(2 * prev1.b).toLocaleString()}`,
+                    len: prev1.len,
+                    bCount: prev1.b
+                },
+                {
+                    title: `Block 3: Trailing $S_${n - 2}$`,
+                    color: "amber",
+                    posRange: `${(2 * prev1.len + 1).toLocaleString()} to ${curr.len.toLocaleString()}`,
+                    bRange: `${(2 * prev1.b + 1).toLocaleString()} to ${curr.b.toLocaleString()}`,
+                    len: prev2.len,
+                    bCount: prev2.b
+                }
+            ];
+
+            const cardsGrid = document.getElementById('blockCardsGrid');
+            cardsGrid.innerHTML = blocks.map(blk => `
+                <div class="p-4 rounded-xl bg-${blk.color}-50/60 border border-${blk.color}-200 space-y-2">
+                    <div class="font-bold text-sm text-${blk.color}-950">${blk.title}</div>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <div class="bg-white/80 p-2 rounded-lg border border-${blk.color}-100">
+                            <span class="text-slate-500 block text-[11px]">Char Positions</span>
+                            <span class="font-mono-code font-bold text-slate-900">${blk.posRange}</span>
+                        </div>
+                        <div class="bg-white/80 p-2 rounded-lg border border-${blk.color}-100">
+                            <span class="text-slate-500 block text-[11px]">B Ordinals</span>
+                            <span class="font-mono-code font-bold text-slate-900">#${blk.bRange}</span>
+                        </div>
+                    </div>
+                    <div class="text-[11px] text-slate-600">
+                        Length: <strong>${blk.len.toLocaleString()}</strong> &bull; Contains <strong>${blk.bCount.toLocaleString()}</strong> B's
+                    </div>
+                </div>
+            `).join('');
+
+            const previewBox = document.getElementById('blockStringPreviewBox');
+            if (n <= 4) {
+                const s1 = SEQ_DATA[n - 1].str;
+                const s2 = SEQ_DATA[n - 2].str;
+                previewBox.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-700">Color-Coded Concatenation Preview ($S_${n}$)</span>
+                        <span class="text-[11px] text-slate-500">Length ${curr.len}</span>
+                    </div>
+                    <div class="font-mono-code text-xs sm:text-sm break-all leading-relaxed p-3 rounded-lg bg-white border border-slate-200">
+                        <span class="bg-indigo-100 text-indigo-900 px-1 py-0.5 rounded">${s1}</span><span class="bg-violet-100 text-violet-900 px-1 py-0.5 rounded">${s1}</span><span class="bg-amber-100 text-amber-900 px-1 py-0.5 rounded">${s2}</span>
+                    </div>
+                `;
+            } else {
+                previewBox.innerHTML = `
+                    <div class="text-xs text-slate-600 flex items-center gap-2">
+                        <i data-lucide="info" class="w-4 h-4 text-indigo-600 flex-shrink-0"></i>
+                        <span>Full letter-by-letter color preview is shown for $n \\le 4$ (up to $99$ characters). At $n = ${n}$, $S_${n}$ has <strong>${curr.len.toLocaleString()}</strong> characters!</span>
+                    </div>
+                `;
+                lucide.createIcons();
+            }
+
+            renderMathInElement(document.getElementById('tab-panel-2'), {
+                delimiters: [{ left: "$", right: "$", display: false }],
+                throwOnError: false
+            });
+        }
+
+        // =========================================================================
+        // 6. TAB 4: DIVIDE-AND-CONQUER POSITION TRACER IN S_8
+        // =========================================================================
+        function setTracerK(k) {
+            document.getElementById('tracerKInput').value = k;
+            document.querySelectorAll('.tracer-preset').forEach(btn => {
+                const isSelected = btn.textContent.includes(String(k));
+                btn.className = isSelected
+                    ? "tracer-preset px-2.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition"
+                    : "tracer-preset px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-700 transition";
+            });
+            runTracer();
+        }
+
+        function runTracer() {
+            let k = parseInt(document.getElementById('tracerKInput').value, 10);
+            if (isNaN(k) || k < 1) k = 1;
+            if (k > 985) k = 985;
+
+            let currN = 8;
+            let currK = k;
+            let totalOffset = 0;
+            const steps = [];
+            const offsetTerms = [];
+
+            while (currN >= 2) {
+                const bPrev1 = SEQ_DATA[currN - 1].b;
+                const lPrev1 = SEQ_DATA[currN - 1].len;
+
+                if (currK <= bPrev1) {
+                    steps.push({
+                        n: currN,
+                        k: currK,
+                        branch: `1st $S_${currN - 1}$`,
+                        condition: `$${currK} \\le b_${currN - 1} (${bPrev1})$`,
+                        offsetAdded: 0,
+                        nextN: currN - 1,
+                        nextK: currK,
+                        badgeClass: "bg-indigo-100 text-indigo-800"
+                    });
+                    currN = currN - 1;
+                } else if (currK <= 2 * bPrev1) {
+                    const nextK = currK - bPrev1;
+                    steps.push({
+                        n: currN,
+                        k: currK,
+                        branch: `2nd $S_${currN - 1}$`,
+                        condition: `$b_${currN - 1} (${bPrev1}) < ${currK} \\le 2b_${currN - 1} (${2 * bPrev1})$`,
+                        offsetAdded: lPrev1,
+                        nextN: currN - 1,
+                        nextK: nextK,
+                        badgeClass: "bg-violet-100 text-violet-800"
+                    });
+                    totalOffset += lPrev1;
+                    offsetTerms.push(lPrev1);
+                    currN = currN - 1;
+                    currK = nextK;
+                } else {
+                    const nextK = currK - 2 * bPrev1;
+                    const added = 2 * lPrev1;
+                    steps.push({
+                        n: currN,
+                        k: currK,
+                        branch: `Trailing $S_${currN - 2}$`,
+                        condition: `$${currK} > 2b_${currN - 1} (${2 * bPrev1})$`,
+                        offsetAdded: added,
+                        nextN: currN - 2,
+                        nextK: nextK,
+                        badgeClass: "bg-amber-100 text-amber-800"
+                    });
+                    totalOffset += added;
+                    offsetTerms.push(added);
+                    currN = currN - 2;
+                    currK = nextK;
+                }
+            }
+
+            // Base case: currN is 0 ("AAB") or 1 ("AABAABA")
+            const baseStr = SEQ_DATA[currN].str;
+            let countB = 0;
+            let basePos = 0;
+            for (let i = 0; i < baseStr.length; i++) {
+                if (baseStr[i] === 'B') {
+                    countB++;
+                    if (countB === currK) {
+                        basePos = i + 1;
+                        break;
+                    }
+                }
+            }
+            const finalPos = totalOffset + basePos;
+            offsetTerms.push(basePos);
+
+            document.getElementById('tracerSummaryCard').innerHTML = `
+                <div>
+                    <div class="text-xs text-slate-400 font-medium">Result in $S_8$ (length 3363)</div>
+                    <div class="text-base sm:text-lg font-bold mt-0.5">
+                        The <strong>${k}${getOrdinalSuffix(k)}</strong> <span class="font-mono-code text-amber-400">B</span> is at position <span class="text-emerald-400 font-mono-code text-xl">${finalPos}</span>
+                    </div>
+                </div>
+                <div class="text-xs font-mono-code bg-slate-800 px-3 py-2 rounded-lg text-slate-200">
+                    Sum: ${offsetTerms.join(' + ')} = <strong class="text-emerald-400">${finalPos}</strong>
+                </div>
+            `;
+
+            const listEl = document.getElementById('tracerStepsList');
+            listEl.innerHTML = steps.map((st, idx) => `
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center flex-shrink-0">${idx + 1}</span>
+                        <div>
+                            <div class="font-bold text-slate-900">Search $\\text{Pos}(${st.n}, ${st.k})$</div>
+                            <div class="text-xs text-slate-500">Check ${st.condition} &rarr; <span class="px-1.5 py-0.5 rounded font-semibold ${st.badgeClass}">${st.branch}</span></div>
+                        </div>
+                    </div>
+                    <div class="font-mono-code text-xs bg-white px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 self-start sm:self-auto">
+                        Offset: <strong>+${st.offsetAdded}</strong> &nbsp;|&nbsp; Next: $\\text{Pos}(${st.nextN}, ${st.nextK})$
+                    </div>
+                </div>
+            `).join('') + `
+                <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-6 h-6 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center flex-shrink-0">&#10003;</span>
+                        <div>
+                            <div class="font-bold text-emerald-950">Base Case: $\\text{Pos}(${currN}, ${currK})$ in $S_${currN} = \\texttt{${baseStr}}$</div>
+                            <div class="text-xs text-emerald-800">Reading left to right, the ${currK}${getOrdinalSuffix(currK)} <span class="font-mono-code font-bold">B</span> is at index ${basePos}.</div>
+                        </div>
+                    </div>
+                    <div class="font-mono-code text-xs bg-white px-3 py-1.5 rounded-lg border border-emerald-200 text-emerald-900 font-bold self-start sm:self-auto">
+                        Base Pos: +${basePos}
+                    </div>
+                </div>
+            `;
+
+            renderMathInElement(document.getElementById('tab-panel-3'), {
+                delimiters: [{ left: "$", right: "$", display: false }],
+                throwOnError: false
+            });
+        }
+
+        function getOrdinalSuffix(n) {
+            const s = ["th", "st", "nd", "rd"];
+            const v = n % 100;
+            return s[(v - 20) % 10] || s[v] || s[0];
+        }
+
+        // =========================================================================
+        // 7. TAB 5: PRACTICE PROBLEM INTERACTIVITY
+        // =========================================================================
+        let hintsRevealed = 0;
+
+        function checkPracticeAnswer() {
+            const val = parseInt(document.getElementById('practiceAnswerInput').value, 10);
+            const fb = document.getElementById('practiceFeedback');
+            fb.classList.remove('hidden');
+
+            if (isNaN(val)) {
+                fb.className = "p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm font-medium";
+                fb.textContent = "Please enter a valid positive integer.";
+                return;
+            }
+
+            if (val === 654) {
+                fb.className = "p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-sm font-medium";
+                fb.innerHTML = `<strong>Correct! 654 is the exact position!</strong> In $T = P_{14}$ (length $1597$), the $250\\text{th}$ <span class="font-mono-code font-bold">B</span> decomposes as $610 + 34 + 8 + 2 = 654$.`;
+            } else {
+                fb.className = "p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-sm font-medium";
+                fb.innerHTML = `Not quite (you entered <strong>${val}</strong>). Remember that $T = P_{14}$ ($L_{14} = 1597$) and $P_n = P_{n-1} + P_{n-2}$. Try using the hints below to trace $k = 250$!`;
+            }
+
+            renderMathInElement(fb, {
+                delimiters: [{ left: "$", right: "$", display: false }],
+                throwOnError: false
+            });
+        }
+
+        function revealNextHint() {
+            if (hintsRevealed < 3) {
+                hintsRevealed++;
+                const el = document.getElementById(`hint-${hintsRevealed}`);
+                el.classList.remove('hidden');
+                renderMathInElement(el, {
+                    delimiters: [{ left: "$", right: "$", display: false }],
+                    throwOnError: false
+                });
+
+                const btn = document.getElementById('hintBtn');
+                const btnText = document.getElementById('hintBtnText');
+                if (hintsRevealed < 3) {
+                    btnText.textContent = `Show Hint ${hintsRevealed + 1} of 3`;
+                } else {
+                    btnText.textContent = "All 3 Hints Shown";
+                    btn.disabled = true;
+                    btn.classList.add('opacity-50', 'cursor-not-allowed');
+                }
+            }
+        }
+
+        function togglePracticeSolution() {
+            const box = document.getElementById('practiceFullSolution');
+            const txt = document.getElementById('togglePracticeSolText');
+            const isHidden = box.classList.toggle('hidden');
+            txt.textContent = isHidden ? "Show Full Step-by-Step Solution" : "Hide Full Step-by-Step Solution";
+            if (!isHidden) {
+                renderMathInElement(box, {
+                    delimiters: [{ left: "$", right: "$", display: false }],
+                    throwOnError: false
+                });
+            }
+        }
+
+        // =========================================================================
+        // 8. INITIALIZATION ON LOAD
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderGenerator();
+            renderThresholdTable();
+            renderBlockExplorer();
+            runTracer();
+            switchTab(0);
+        });
+    </script>
+</body>
+</html>

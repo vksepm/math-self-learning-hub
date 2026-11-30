@@ -15,7 +15,10 @@
     { title: 'Home', href: homeHref },
     { title: 'Modular Arithmetic', href: conceptHref('modular-arithmetic.html') },
     { title: 'GCD & LCM Geometry', href: conceptHref('gcd-lcm-geometry.html') },
-    { title: 'GCD & LCM State Machine', href: conceptHref('gcd-lcm-state-machine.html') }
+    { title: 'GCD & LCM State Machine', href: conceptHref('gcd-lcm-state-machine.html') },
+    { title: 'Howell Sets & Coprime Pairs', href: conceptHref('math_concept_explorer_howell_sets_coprime_factor_pairs.html') },
+    { title: 'Integer Terms in Sequences', href: conceptHref('math_concept_explorer_integer_terms_in_arithmetic_sequences.html') },
+    { title: 'Recursive String Substitution', href: conceptHref('recursive_string_substitution_concept_explorer.html') }
   ];
 
   function currentFile() {

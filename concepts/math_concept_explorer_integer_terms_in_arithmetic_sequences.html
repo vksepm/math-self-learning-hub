@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Concept Explorer: Integer Terms in Arithmetic Sequences</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .katex {
+      font-size: 1.04em;
+    }
+    /* Custom range slider styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #4f46e5;
+      cursor: pointer;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 5px rgba(79, 70, 229, 0.35);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      background: #4338ca;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #4f46e5;
+      cursor: pointer;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 5px rgba(79, 70, 229, 0.35);
+    }
+    .tab-panel {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+    <script src="../nav.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Top Header & Stepper Navigation -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-3 pb-2">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <i data-lucide="sigma" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-100">Math Concept Explorer</span>
+              <span class="hidden md:inline-block text-xs text-slate-400 font-medium">CEMC Euclid / Galois Style</span>
+            </div>
+            <h1 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-tight">
+              Integer Terms in Arithmetic Sequences
+            </h1>
+          </div>
+        </div>
+
+        <!-- Progress Indicator -->
+        <div class="flex items-center gap-3 self-start sm:self-center">
+          <span id="step-counter" class="text-xs font-semibold text-slate-500">Stage 1 of 5</span>
+          <div class="w-28 sm:w-36 h-2 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+            <div id="progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 20%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav aria-label="Concept Stages" class="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+        <button onclick="goToTab(0)" id="tab-btn-0" class="tab-btn flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all border">
+          <span class="w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold">1</span>
+          <span>Overview &amp; Problem</span>
+        </button>
+        <button onclick="goToTab(1)" id="tab-btn-1" class="tab-btn flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all border">
+          <span class="w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold">2</span>
+          <span>Periodicity of Integers</span>
+        </button>
+        <button onclick="goToTab(2)" id="tab-btn-2" class="tab-btn flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all border">
+          <span class="w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold">3</span>
+          <span>Division &amp; Counts</span>
+        </button>
+        <button onclick="goToTab(3)" id="tab-btn-3" class="tab-btn flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all border">
+          <span class="w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold">4</span>
+          <span>Finding the First Gap</span>
+        </button>
+        <button onclick="goToTab(4)" id="tab-btn-4" class="tab-btn flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all border">
+          <span class="w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold">5</span>
+          <span>Practice &amp; Proof</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- =================================================================== -->
+    <!-- TAB 0: OVERVIEW & PROBLEM                                           -->
+    <!-- =================================================================== -->
+    <section id="tab-panel-0" class="tab-panel space-y-6">
+      <!-- Problem Statement Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="file-text" class="w-5 h-5 text-indigo-400"></i>
+            <h2 class="font-bold text-base sm:text-lg">Competition Problem Breakdown</h2>
+          </div>
+          <span class="text-xs font-mono bg-slate-800 text-slate-300 px-2.5 py-1 rounded-md border border-slate-700">Problem 3 (Parts a–c)</span>
+        </div>
+
+        <div class="p-5 sm:p-7 space-y-5 text-slate-700 leading-relaxed">
+          <p class="text-base">
+            An <strong class="text-slate-900">arithmetic sequence</strong> is a sequence in which each term after the first is obtained from the previous term by adding a constant $d$, called the <em class="text-slate-900">common difference</em>. For example, $2, 5, 8, 11, 14$ is an arithmetic sequence of $5$ terms, the first term is $a = 2$, and the common difference is $d = 3$.
+          </p>
+
+          <div class="grid gap-4">
+            <!-- Part (a) -->
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="px-2 py-0.5 text-xs font-bold rounded bg-slate-200 text-slate-700">Part (a) — Warm-up</span>
+                </div>
+                <p class="text-sm sm:text-base text-slate-800">
+                  An arithmetic sequence has first term $a = \frac{4}{5}$, common difference $d = \frac{3}{5}$, and a total of $13$ terms. How many terms in this sequence are integers?
+                </p>
+              </div>
+              <div class="shrink-0 bg-white px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium text-slate-600">
+                Quick check: <span class="font-bold text-emerald-700">3 terms</span> ($2, 5, 8$)
+              </div>
+            </div>
+
+            <!-- Part (b) -->
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="px-2 py-0.5 text-xs font-bold rounded bg-slate-200 text-slate-700">Part (b) — Impossibility Proof</span>
+                </div>
+                <p class="text-sm sm:text-base text-slate-800">
+                  Does there exist an arithmetic sequence of $20$ terms with the property that exactly $11$ terms in the sequence are integers? If the answer is yes, give an example of such a sequence. If the answer is no, prove that no such sequence exists.
+                </p>
+              </div>
+              <div class="shrink-0 bg-white px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium text-slate-600">
+                Quick check: <span class="font-bold text-rose-600">No</span> (covered in Stage 3)
+              </div>
+            </div>
+
+            <!-- Part (c) TARGET -->
+            <div class="p-5 rounded-xl bg-indigo-50/80 border-2 border-indigo-400 shadow-sm relative">
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wide rounded-md bg-indigo-600 text-white flex items-center gap-1">
+                  <i data-lucide="target" class="w-3.5 h-3.5"></i> Target Problem: Part (c)
+                </span>
+                <span class="text-xs font-semibold text-indigo-700">Our Ultimate Goal</span>
+              </div>
+              <p class="text-base sm:text-lg font-medium text-slate-900">
+                Determine the smallest positive integer $N$ such that there does not exist an arithmetic sequence of $1400$ terms with the property that exactly $N$ terms in the sequence are integers.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How Parts (a) & (b) Scaffold into (c) + Roadmap -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <div class="flex items-center gap-2 mb-2">
+          <i data-lucide="map" class="w-5 h-5 text-emerald-600"></i>
+          <h3 class="text-lg font-bold text-slate-900">Concept Roadmap: How to Crack Part (c)</h3>
+        </div>
+        <p class="text-sm text-slate-600 mb-6">
+          Notice how the problem is carefully scaffolded! Part (a) shows integers repeat every $q$ steps when $d = p/q$. Part (b) asks you to rule out a specific count ($11$ out of $20$). Part (c) asks for the <strong>very first impossible positive count $N$</strong> out of $1400$ terms.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div onclick="goToTab(1)" class="cursor-pointer group p-4 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/30 transition-all">
+            <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 font-bold text-sm flex items-center justify-center mb-3 group-hover:bg-indigo-600 group-hover:text-white transition-colors">1</div>
+            <h4 class="font-bold text-slate-900 text-sm mb-1">Periodicity of Integers</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              If at least $2$ terms are integers, $d = p/q$ must be rational, and integer terms occur strictly every $q$ positions.
+            </p>
+          </div>
+
+          <div onclick="goToTab(2)" class="cursor-pointer group p-4 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/30 transition-all">
+            <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 font-bold text-sm flex items-center justify-center mb-3 group-hover:bg-indigo-600 group-hover:text-white transition-colors">2</div>
+            <h4 class="font-bold text-slate-900 text-sm mb-1">Division &amp; Floor/Ceiling</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              For length $L$ and period $q$, the number of integer terms $N$ can only be $\lfloor L/q \rfloor$ or $\lceil L/q \rceil$.
+            </p>
+          </div>
+
+          <div onclick="goToTab(3)" class="cursor-pointer group p-4 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/30 transition-all">
+            <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 font-bold text-sm flex items-center justify-center mb-3 group-hover:bg-indigo-600 group-hover:text-white transition-colors">3</div>
+            <h4 class="font-bold text-slate-900 text-sm mb-1">Threshold &amp; First Gap</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Small $q$ values give widely spaced counts; around $q \approx \sqrt{L}$, intervals stop overlapping and create the first gap!
+            </p>
+          </div>
+
+          <div onclick="goToTab(4)" class="cursor-pointer group p-4 rounded-xl border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/30 transition-all">
+            <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 font-bold text-sm flex items-center justify-center mb-3 group-hover:bg-emerald-600 group-hover:text-white transition-colors">4</div>
+            <h4 class="font-bold text-slate-900 text-sm mb-1">Practice &amp; Full Proof</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Solve a fresh $L = 500$ variant with interactive hints, then review the complete formal solution for $L = 1400$.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: CONCEPT 1 - PERIODICITY OF INTEGER TERMS                     -->
+    <!-- =================================================================== -->
+    <section id="tab-panel-1" class="tab-panel hidden space-y-6">
+      <!-- Mathematical Explanation -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-4">
+        <div class="flex items-center gap-2 text-indigo-600 font-bold text-xs uppercase tracking-wider">
+          <i data-lucide="repeat" class="w-4 h-4"></i>
+          <span>Concept 1 of 3</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Why Do Integer Terms Repeat Periodically?</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 pt-2">
+          <div class="lg:col-span-2 space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed">
+            <p>
+              Let the $L$ terms of our arithmetic sequence be $t_1, t_2, \dots, t_L$, where $t_k = a + (k-1)d$. How many integers can appear?
+            </p>
+            <ul class="space-y-2.5 pl-1">
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1 w-5 h-5 rounded-full bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0">0</span>
+                <span><strong>Case $N = 0$ integers:</strong> Possible! Choose $a = \sqrt{2}$ and $d = 1$. Every term $k + \sqrt{2}$ is irrational, so $0$ terms are integers.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1 w-5 h-5 rounded-full bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0">1</span>
+                <span><strong>Case $N = 1$ integer:</strong> Possible! Choose $a = 0$ and $d = \sqrt{2}$. Only $t_1 = 0$ is an integer; all subsequent terms $(k-1)\sqrt{2}$ are irrational.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1 w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center justify-center shrink-0">$\ge 2$</span>
+                <span>
+                  <strong>Case $N \ge 2$ integers (The Core Structure!):</strong> Suppose two terms $t_i$ and $t_j$ ($i &lt; j$) are both integers. Then their difference
+                  $$t_j - t_i = (j - i)d$$
+                  must be an integer! Therefore, $d = \frac{t_j - t_i}{j - i}$ <strong>must be a rational number</strong>.
+                </span>
+              </li>
+            </ul>
+            <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200 text-slate-800 text-sm">
+              <strong>Key Theorem (Periodicity):</strong> Write $d = \frac{p}{q}$ in lowest terms with $\gcd(p, q) = 1$ and $q \ge 1$. If $t_k$ is an integer, then $t_{k+m} = t_k + m \cdot \frac{p}{q}$ is an integer <strong>if and only if $q$ divides $m$</strong>. Thus, integer terms appear <strong>strictly every $q$ steps</strong>!
+            </div>
+          </div>
+
+          <!-- Part (a) Connection Box -->
+          <div class="bg-slate-50 rounded-xl border border-slate-200 p-4 flex flex-col justify-between space-y-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">Connection to Part (a)</span>
+              <h3 class="font-bold text-slate-900 text-base mt-2">Seeing $d = \frac{3}{5}$ in Action</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                In Part (a), $a = \frac{4}{5}$, $d = \frac{3}{5}$ (so $q = 5$), and $L = 13$.
+              </p>
+              <div class="mt-3 space-y-1.5 text-xs font-mono bg-white p-3 rounded-lg border border-slate-200">
+                <div>$t_1 = 4/5$</div>
+                <div>$t_2 = 7/5$</div>
+                <div class="text-emerald-700 font-bold">$t_3 = 10/5 = 2$ (1st int, offset $r=2$)</div>
+                <div class="text-slate-400">... +5 steps ...</div>
+                <div class="text-emerald-700 font-bold">$t_8 = 25/5 = 5$ (2nd int)</div>
+                <div class="text-slate-400">... +5 steps ...</div>
+                <div class="text-emerald-700 font-bold">$t_{13} = 40/5 = 8$ (3rd int)</div>
+              </div>
+            </div>
+            <button onclick="setPeriodicityPreset(5, 2, 13)" class="w-full py-2 px-3 bg-white hover:bg-indigo-50 text-indigo-700 font-semibold text-xs rounded-lg border border-indigo-200 transition-colors flex items-center justify-center gap-1.5">
+              <i data-lucide="play" class="w-3.5 h-3.5"></i> Load Part (a) into Simulator
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Demo: Sequence Periodicity Visualizer -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="sliders" class="w-5 h-5 text-indigo-600"></i>
+              Interactive Periodicity Simulator
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500">Adjust denominator $q$, starting offset $r$, and sequence length $L$ to see integer terms lock into a $q$-periodic grid.</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="setPeriodicityPreset(5, 2, 13)" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Preset: Part (a)</button>
+            <button onclick="setPeriodicityPreset(3, 0, 20)" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Preset: $L=20, q=3$</button>
+          </div>
+        </div>
+
+        <!-- Sliders -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div>
+            <div class="flex justify-between items-center mb-1.5">
+              <label for="slider-q" class="text-xs font-bold text-slate-700">Denominator $q$ (Period)</label>
+              <span id="val-q" class="font-mono text-sm font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200">5</span>
+            </div>
+            <input id="slider-q" type="range" min="1" max="10" value="5" class="w-full" />
+            <p class="text-[11px] text-slate-500 mt-1">Common difference $d = 1/q$ (or any $p/q$ with $\gcd(p,q)=1$)</p>
+          </div>
+
+          <div>
+            <div class="flex justify-between items-center mb-1.5">
+              <label for="slider-r" class="text-xs font-bold text-slate-700">First Integer Offset $r$</label>
+              <span id="val-r" class="font-mono text-sm font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200">2</span>
+            </div>
+            <input id="slider-r" type="range" min="0" max="4" value="2" class="w-full" />
+            <p class="text-[11px] text-slate-500 mt-1">First integer is at index $1 + r$ ($0 \le r \le q-1$)</p>
+          </div>
+
+          <div>
+            <div class="flex justify-between items-center mb-1.5">
+              <label for="slider-L" class="text-xs font-bold text-slate-700">Sequence Length $L$</label>
+              <span id="val-L" class="font-mono text-sm font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200">13</span>
+            </div>
+            <input id="slider-L" type="range" min="10" max="30" value="13" class="w-full" />
+            <p class="text-[11px] text-slate-500 mt-1">Total number of terms $t_1, \dots, t_L$</p>
+          </div>
+        </div>
+
+        <!-- Live Stats Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+            <div class="text-xs font-semibold text-emerald-800">Integer Terms Found</div>
+            <div id="stat-int-count" class="text-2xl font-extrabold text-emerald-700 font-mono mt-0.5">3</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-semibold text-slate-600">Floor $\lfloor L / q \rfloor$</div>
+            <div id="stat-floor" class="text-2xl font-extrabold text-slate-800 font-mono mt-0.5">2</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-semibold text-slate-600">Ceiling $\lceil L / q \rceil$</div>
+            <div id="stat-ceil" class="text-2xl font-extrabold text-slate-800 font-mono mt-0.5">3</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-indigo-50 border border-indigo-200">
+            <div class="text-xs font-semibold text-indigo-800">Sample Sequence</div>
+            <div id="stat-sample-seq" class="text-xs font-mono font-bold text-indigo-900 mt-1.5 truncate">a = 3/5, d = 1/5</div>
+          </div>
+        </div>
+
+        <!-- Visual Term Strip -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Sequence Terms Strip ($t_1$ to $t_L$)</span>
+            <div class="flex items-center gap-3 text-xs">
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Integer Term</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Non-Integer</span>
+            </div>
+          </div>
+          <div id="sequence-grid" class="grid grid-cols-5 sm:grid-cols-7 md:grid-cols-10 gap-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: CONCEPT 2 - DIVISION ALGORITHM & ACHIEVABLE COUNTS           -->
+    <!-- =================================================================== -->
+    <section id="tab-panel-2" class="tab-panel hidden space-y-6">
+      <!-- Theory Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-4">
+        <div class="flex items-center gap-2 text-indigo-600 font-bold text-xs uppercase tracking-wider">
+          <i data-lucide="divide-circle" class="w-4 h-4"></i>
+          <span>Concept 2 of 3</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">The Division Algorithm &amp; Achievable Counts</h2>
+
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+          Suppose an arithmetic sequence has length $L$ and contains at least $2$ integers, so its common difference is $d = p/q$ in lowest terms ($q \ge 1$). By the <strong>Division Algorithm</strong>, we can divide $L$ by $q$:
+          $$L = m \cdot q + r \qquad \text{where } 0 \le r &lt; q.$$
+          Imagine grouping the $L$ terms into $m$ complete blocks of length $q$, plus one leftover block of $r$ terms at the end:
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="font-bold text-slate-900 text-sm mb-1.5 flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-mono text-xs">Case 1: r = 0</span>
+              <span>Exact Multiple ($q \mid L$)</span>
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Every complete block of $q$ consecutive terms contains <strong>exacty $1$ integer</strong>. With $m$ blocks and $0$ leftover terms, there are always <strong>exactly $m = \frac{L}{q}$</strong> integer terms, regardless of where the first integer appears.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="font-bold text-slate-900 text-sm mb-1.5 flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-mono text-xs">Case 2: 1 &le; r &lt; q</span>
+              <span>With Remainder ($q \nmid L$)</span>
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              The first $m$ blocks of size $q$ contribute $m$ integers. The final $r$ terms contribute:
+              <br />• <strong>$1$ extra integer</strong> (total $m + 1 = \lceil L/q \rceil$) if the first integer falls among positions $1, 2, \dots, r$.
+              <br />• <strong>$0$ extra integers</strong> (total $m = \lfloor L/q \rfloor$) if the first integer falls among positions $r+1, \dots, q$.
+            </p>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-sm">
+          <strong>Master Formula for Length $L$:</strong> For any denominator $q \ge 1$, the only possible positive integer counts $N \ge 2$ are
+          $$N \in \Big\{ \lfloor L/q \rfloor,\; \lceil L/q \rceil \Big\}.$$
+          (Plus $N = 0$ and $N = 1$ from irrational $a$ or $d$.)
+        </div>
+      </div>
+
+      <!-- Interactive Demo for Part (b): L = 20 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Interactive Proof of Part (b)</span>
+            <h3 class="text-lg font-bold text-slate-900">Why Is $N = 11$ Impossible for $L = 20$ Terms?</h3>
+            <p class="text-xs sm:text-sm text-slate-500">Click any denominator $q \in [1, 20]$ below to inspect $20 = m \cdot q + r$ and see why $11$ never appears!</p>
+          </div>
+          <div class="px-3 py-1.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">
+            Target Count to Test: $N = 11$
+          </div>
+        </div>
+
+        <!-- Selector buttons for q = 1..20 -->
+        <div>
+          <div class="text-xs font-bold text-slate-600 mb-2">Select Denominator $q$ ($1$ to $20$):</div>
+          <div id="partb-q-buttons" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Selected q breakdown -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <div class="lg:col-span-5 bg-slate-50 rounded-xl border border-slate-200 p-4 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Division Breakdown for $L = 20$</div>
+              <div id="partb-division-eq" class="text-xl sm:text-2xl font-extrabold font-mono text-slate-900 mt-1">
+                20 = 6 &times; 3 + 2
+              </div>
+              <p id="partb-explanation" class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                With $q = 3$, there are $m = 6$ full blocks of $3$ terms and $r = 2$ leftover terms.
+              </p>
+            </div>
+            <div class="pt-2 border-t border-slate-200 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-700">Achievable Counts:</span>
+              <span id="partb-achievable-badge" class="font-mono text-sm font-extrabold text-indigo-700 bg-indigo-100 px-3 py-1 rounded-lg">
+                { 6, 7 }
+              </span>
+            </div>
+          </div>
+
+          <!-- Visual Block Partition of 20 terms -->
+          <div class="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-slate-700">Visualizing $20$ Terms Grouped by Blocks of $q$</span>
+                <span id="partb-block-legend" class="text-[11px] text-slate-500 font-medium">6 full blocks + 2 remainder</span>
+              </div>
+              <div id="partb-blocks-container" class="flex flex-wrap gap-2 py-2">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+            <div class="mt-3 p-3 rounded-lg bg-slate-900 text-slate-100 text-xs leading-relaxed">
+              <strong class="text-emerald-400">Proof Summary for Part (b):</strong> If $q = 1$, $N = 20$. If $q = 2$, $N = 10$. If $q \ge 3$, then $N \le \lceil 20/3 \rceil = 7$. Since $11$ is strictly between $7$ and $20$ (and $\ne 10$), <strong>no such sequence exists!</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: CONCEPT 3 - FINDING THE FIRST GAP (THRESHOLD ANALYSIS)       -->
+    <!-- =================================================================== -->
+    <section id="tab-panel-3" class="tab-panel hidden space-y-6">
+      <!-- Conceptual Walkthrough -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-4">
+        <div class="flex items-center gap-2 text-indigo-600 font-bold text-xs uppercase tracking-wider">
+          <i data-lucide="search" class="w-4 h-4"></i>
+          <span>Concept 3 of 3</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Threshold Analysis: Finding the First Gap for $L = 1400$</h2>
+
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+          Now we tackle <strong>Part (c)</strong> directly! For $L = 1400$ terms, every denominator $q \ge 1$ produces a small interval of achievable counts:
+          $$I_q = \Big[ \lfloor 1400/q \rfloor,\; \lceil 1400/q \rceil \Big].$$
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold text-indigo-600 uppercase mb-1">1. Large $q$ ($q \ge 38$)</div>
+            <h3 class="font-bold text-slate-900 text-sm mb-1">Dense Coverage (No Gaps!)</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              When $q$ is large ($q &gt; \sqrt{1400} \approx 37.4$), consecutive quotients $1400/q$ and $1400/(q+1)$ differ by less than $1$. Thus consecutive intervals $I_q$ and $I_{q+1}$ always touch or overlap, covering <strong>every integer from $0$ up to $37$</strong>!
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold text-indigo-600 uppercase mb-1">2. Small $q$ ($q = 1, 2, \dots$)</div>
+            <h3 class="font-bold text-slate-900 text-sm mb-1">Wide Jumps Between Intervals</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              For $q = 1$, $I_1 = \{1400\}$. For $q = 2$, $I_2 = \{700\}$. Between $700$ and $1400$ there are $699$ missing integers! As $q$ increases, the jumps shrink.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200">
+            <div class="text-xs font-bold text-indigo-700 uppercase mb-1">3. The First Gap Condition</div>
+            <h3 class="font-bold text-slate-900 text-sm mb-1">Where Intervals Stop Touching</h3>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              A gap appears between $I_{q+1}$ and $I_q$ precisely when:
+              $$\lfloor 1400/q \rfloor - \lceil 1400/(q+1) \rceil \ge 2.$$
+              To find the <strong>smallest</strong> unachievable $N$, we want the <strong>largest</strong> $q$ where this separation occurs!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Denominator Explorer for L = 1400 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="compass" class="w-5 h-5 text-indigo-600"></i>
+              Denominator Explorer for $L = 1400$
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500">Step through $q$ from $1$ to $40$ and watch the achievable intervals sweep down the number line.</p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button onclick="setExplorerQ(25)" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
+              Jump to Critical $q = 25$
+            </button>
+            <button onclick="setExplorerQ(26)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
+              $q = 26$
+            </button>
+          </div>
+        </div>
+
+        <!-- Stepper + Slider Controls -->
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col md:flex-row items-center gap-4">
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="changeExplorerQ(-1)" class="w-9 h-9 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 flex items-center justify-center font-bold text-slate-700 shadow-sm" aria-label="Decrease q">
+              <i data-lucide="minus" class="w-4 h-4"></i>
+            </button>
+            <div class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-mono font-bold text-sm min-w-[84px] text-center">
+              q = <span id="exp-q-display">25</span>
+            </div>
+            <button onclick="changeExplorerQ(1)" class="w-9 h-9 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 flex items-center justify-center font-bold text-slate-700 shadow-sm" aria-label="Increase q">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="w-full flex-1">
+            <input id="exp-q-slider" type="range" min="1" max="40" value="25" class="w-full" />
+            <div class="flex justify-between text-[11px] font-mono text-slate-400 mt-1">
+              <span>q = 1</span>
+              <span>q = 10</span>
+              <span>q = 20</span>
+              <span class="text-indigo-600 font-bold">q = 25..26 (Gap!)</span>
+              <span>q = 40</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Comparison Panel: q vs q+1 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl border-2 border-indigo-200 bg-indigo-50/40">
+            <div class="text-xs font-bold text-indigo-700 uppercase">Current Denominator $q = <span id="card-q">25</span>$</div>
+            <div id="card-q-div" class="font-mono text-xs text-slate-600 mt-1">$1400 = 56 \times 25 + 0$</div>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span class="text-xs text-slate-500">Interval $I_q$:</span>
+              <span id="card-q-interval" class="font-mono text-lg font-extrabold text-indigo-700">[56, 56]</span>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+            <div class="text-xs font-bold text-slate-600 uppercase">Next Denominator $q+1 = <span id="card-q1">26</span>$</div>
+            <div id="card-q1-div" class="font-mono text-xs text-slate-600 mt-1">$1400 = 53 \times 26 + 22$</div>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span class="text-xs text-slate-500">Interval $I_{q+1}$:</span>
+              <span id="card-q1-interval" class="font-mono text-lg font-extrabold text-slate-800">[53, 54]</span>
+            </div>
+          </div>
+
+          <div id="card-gap-status" class="p-4 rounded-xl border-2 border-rose-300 bg-rose-50">
+            <div class="text-xs font-bold text-rose-700 uppercase">Gap Between $I_{q+1}$ and $I_q$</div>
+            <div id="card-gap-value" class="font-mono text-lg font-extrabold text-rose-700 mt-1">Gap Detected: N = 55!</div>
+            <p id="card-gap-desc" class="text-xs text-rose-800 mt-1">
+              $\lfloor 1400/25 \rfloor = 56$ and $\lceil 1400/26 \rceil = 54$, skipping $55$ completely!
+            </p>
+          </div>
+        </div>
+
+        <!-- Number-Line Heatmap from N = 45 to 65 -->
+        <div class="space-y-2.5 pt-2">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h4 class="text-sm font-bold text-slate-900">Number-Line Heatmap: Achievable Counts $N \in [45, 65]$</h4>
+              <p class="text-xs text-slate-500">Each cell shows whether $N$ is achievable for some $q$ (and highlights the active $q$ in indigo).</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-xs">
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span> Active $I_q$</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-100 border border-emerald-400 inline-block"></span> Achievable</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Unachievable Gap</span>
+            </div>
+          </div>
+
+          <div id="heatmap-grid" class="grid grid-cols-7 sm:grid-cols-11 lg:grid-cols-21 gap-1.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Reference Table around critical threshold -->
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="py-2.5 px-3 font-bold">Denominator $q$</th>
+                <th class="py-2.5 px-3 font-bold">Division $1400 = mq + r$</th>
+                <th class="py-2.5 px-3 font-bold">Achievable Counts $[\lfloor 1400/q \rfloor, \lceil 1400/q \rceil]$</th>
+                <th class="py-2.5 px-3 font-bold">Transition to Next $q$</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 font-mono text-xs">
+              <tr class="hover:bg-slate-50">
+                <td class="py-2 px-3 font-bold">q = 24</td>
+                <td class="py-2 px-3">1400 = 58 &times; 24 + 8</td>
+                <td class="py-2 px-3 text-emerald-700 font-bold">{58, 59}</td>
+                <td class="py-2 px-3 font-sans text-rose-600 font-semibold">Skips 57 (since q=25 gives {56})</td>
+              </tr>
+              <tr class="bg-indigo-50/60 hover:bg-indigo-50">
+                <td class="py-2 px-3 font-bold text-indigo-700">q = 25</td>
+                <td class="py-2 px-3">1400 = 56 &times; 25 + 0</td>
+                <td class="py-2 px-3 text-indigo-700 font-bold">{56}</td>
+                <td class="py-2 px-3 font-sans text-rose-700 font-bold">Skips 55 &larr; Smallest missing N!</td>
+              </tr>
+              <tr class="bg-indigo-50/60 hover:bg-indigo-50">
+                <td class="py-2 px-3 font-bold text-indigo-700">q = 26</td>
+                <td class="py-2 px-3">1400 = 53 &times; 26 + 22</td>
+                <td class="py-2 px-3 text-indigo-700 font-bold">{53, 54}</td>
+                <td class="py-2 px-3 font-sans text-emerald-700">Overlaps at 52 with q=27</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2 px-3 font-bold">q = 27</td>
+                <td class="py-2 px-3">1400 = 51 &times; 27 + 23</td>
+                <td class="py-2 px-3 text-emerald-700 font-bold">{51, 52}</td>
+                <td class="py-2 px-3 font-sans text-emerald-700">Touches 50 with q=28</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2 px-3 font-bold">q = 28</td>
+                <td class="py-2 px-3">1400 = 50 &times; 28 + 0</td>
+                <td class="py-2 px-3 text-emerald-700 font-bold">{50}</td>
+                <td class="py-2 px-3 font-sans text-emerald-700">Touches 49 with q=29 ({48, 49})</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: PRACTICE PROBLEM & FULL PROOF                                -->
+    <!-- =================================================================== -->
+    <section id="tab-panel-4" class="tab-panel hidden space-y-6">
+      <!-- Interactive Practice Challenge (L = 500) -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-indigo-600 text-white px-5 py-4 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i data-lucide="award" class="w-5 h-5 text-amber-300"></i>
+            <h2 class="font-bold text-base sm:text-lg">Interactive Practice Challenge ($L = 500$)</h2>
+          </div>
+          <span class="text-xs font-semibold bg-indigo-500 px-2.5 py-1 rounded-md border border-indigo-400">Apply What You Learned</span>
+        </div>
+
+        <div class="p-5 sm:p-7 space-y-6">
+          <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="text-base sm:text-lg font-medium text-slate-900 leading-relaxed">
+              <strong>Practice Problem:</strong> Determine the smallest positive integer $N$ such that there does not exist an arithmetic sequence of <strong>$500$ terms</strong> with the property that exactly $N$ terms in the sequence are integers.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Mini Floor/Ceiling Scratchpad Calculator -->
+            <div class="lg:col-span-6 bg-slate-50 rounded-xl border border-slate-200 p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+                  <i data-lucide="calculator" class="w-4 h-4 text-indigo-600"></i>
+                  Scratchpad Calculator ($L = 500$)
+                </span>
+                <span class="text-[11px] text-slate-500">Test any denominator $q$</span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <label for="calc-q-input" class="text-xs font-bold text-slate-700 whitespace-nowrap">Test $q =$ </label>
+                <input id="calc-q-input" type="number" min="1" max="500" value="15" class="w-24 px-3 py-1.5 rounded-lg border border-slate-300 bg-white font-mono text-sm font-bold text-slate-900 focus:outline-none focus:border-indigo-500" />
+                <button onclick="runPracticeCalc()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition">
+                  Compute
+                </button>
+              </div>
+
+              <div id="calc-result-box" class="p-3 rounded-lg bg-white border border-slate-200 font-mono text-xs space-y-1">
+                <div>$500 = 33 \times 15 + 5$</div>
+                <div class="text-emerald-700 font-bold">Achievable $N \in \{\lfloor 500/15 \rfloor, \lceil 500/15 \rceil\} = \{33, 34\}$</div>
+              </div>
+            </div>
+
+            <!-- Answer Submission & Instant Validation -->
+            <div class="lg:col-span-6 bg-white rounded-xl border border-slate-200 p-4 flex flex-col justify-between space-y-4">
+              <div>
+                <label for="practice-answer" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                  Your Answer for $N$
+                </label>
+                <div class="flex gap-2">
+                  <input id="practice-answer" type="number" placeholder="Enter integer N..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 font-mono text-base font-bold focus:outline-none focus:border-indigo-600" />
+                  <button onclick="checkPracticeAnswer()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
+                    Check Answer
+                  </button>
+                </div>
+                <div id="practice-feedback" class="hidden mt-3 p-3 rounded-xl text-xs sm:text-sm font-medium"></div>
+              </div>
+
+              <!-- Progressive Hints & Solution Toggles -->
+              <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+                <button onclick="revealNextHint()" id="hint-btn" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition flex items-center gap-1.5">
+                  <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i> Show Hint (<span id="hint-count">0</span>/3)
+                </button>
+                <button onclick="togglePracticeSolution()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                  Toggle Full Solution
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hints Container -->
+          <div id="hints-container" class="hidden space-y-2"></div>
+
+          <!-- Full Practice Solution Container -->
+          <div id="practice-solution-box" class="hidden p-5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2 text-xs sm:text-sm text-slate-800 leading-relaxed">
+            <h4 class="font-bold text-emerald-900 text-base">Complete Solution for $L = 500$:</h4>
+            <p>
+              For any rational common difference $d = p/q$ in lowest terms ($q \ge 1$), the number of integer terms in a $500$-term arithmetic sequence must lie in $I_q = \{\lfloor 500/q \rfloor, \lceil 500/q \rceil\}$.
+            </p>
+            <ul class="list-disc pl-5 space-y-1 font-mono text-xs">
+              <li>q = 15 &rarr; 500 = 33&times;15 + 5 &rarr; I<sub>15</sub> = {33, 34}</li>
+              <li>q = 14 &rarr; 500 = 35&times;14 + 10 &rarr; I<sub>14</sub> = {35, 36}</li>
+              <li>q = 13 &rarr; 500 = 38&times;13 + 6 &rarr; I<sub>13</sub> = {38, 39}</li>
+            </ul>
+            <p>
+              Notice that for all $q \ge 14$, every count from $0$ to $36$ is achievable (since $500/q - 500/(q+1) &lt; 1$ for $q \ge 22$, and manual checks for $q = 14 \dots 22$ cover $23$ through $36$).
+              However, for $q \ge 14$, the maximum achievable count is $\lceil 500/14 \rceil = 36$, while for $q \le 13$, the minimum achievable count is $\lfloor 500/13 \rfloor = 38$.
+              Thus <strong>$N = 37$</strong> is the smallest positive integer that cannot be achieved!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Complete Walkthrough of Original Problem 3(a), 3(b), 3(c) -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <button onclick="toggleOriginalWalkthrough()" class="w-full px-5 sm:px-7 py-4 bg-slate-900 text-white flex items-center justify-between text-left hover:bg-slate-800 transition">
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="book-open-check" class="w-5 h-5 text-emerald-400"></i>
+            <div>
+              <h3 class="font-bold text-base sm:text-lg">Official-Style Complete Solution: Problem 3(a), 3(b), and 3(c)</h3>
+              <p class="text-xs text-slate-300">Click to expand or collapse the full competition write-up for $L = 1400$ ($N = 55$)</p>
+            </div>
+          </div>
+          <i id="walkthrough-chevron" data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
+        </button>
+
+        <div id="original-walkthrough-content" class="p-5 sm:p-7 space-y-5 text-sm sm:text-base text-slate-700 leading-relaxed">
+          <!-- Part (a) -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <h4 class="font-bold text-slate-900">Part (a) Solution — Answer: $3$</h4>
+            <p class="text-sm">
+              The $k$-th term is $t_k = \frac{4}{5} + (k-1)\frac{3}{5} = \frac{3k + 1}{5}$ for $1 \le k \le 13$. For $t_k$ to be an integer, $3k + 1$ must be divisible by $5$, which occurs when $k \equiv 3 \pmod 5$. Among $1 \le k \le 13$, this gives $k \in \{3, 8, 13\}$, yielding $t_3 = 2$, $t_8 = 5$, and $t_{13} = 8$. Thus, <strong>$3$ terms</strong> are integers.
+            </p>
+          </div>
+
+          <!-- Part (b) -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <h4 class="font-bold text-slate-900">Part (b) Solution — Answer: No</h4>
+            <p class="text-sm">
+              Suppose such a $20$-term sequence exists with $11$ integer terms. Since $11 \ge 2$, the difference between two integer terms gives $(j-i)d \in \mathbb{Z}$, so $d = p/q$ is rational in lowest terms ($q \ge 1$). Integer terms occur every $q$ steps, so the number of integer terms in $20$ consecutive terms is either $\lfloor 20/q \rfloor$ or $\lceil 20/q \rceil$:
+            </p>
+            <ul class="list-disc pl-5 text-sm space-y-1">
+              <li>If $q = 1$, $d$ is an integer and all $20$ terms are integers ($20 \ne 11$).</li>
+              <li>If $q = 2$, exactly half of the $20$ terms are integers ($10 \ne 11$).</li>
+              <li>If $q \ge 3$, the number of integer terms is at most $\lceil 20/3 \rceil = 7 &lt; 11$.</li>
+            </ul>
+            <p class="text-sm">Hence, no arithmetic sequence of $20$ terms can have exactly $11$ integer terms.</p>
+          </div>
+
+          <!-- Part (c) -->
+          <div class="p-5 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-3">
+            <h4 class="font-bold text-indigo-950 text-base">Part (c) Complete Proof — Answer: $N = 55$</h4>
+            <p class="text-sm">
+              We show that <strong>$N = 55$</strong> is the smallest positive integer that cannot occur as the number of integer terms in a $1400$-term arithmetic sequence.
+            </p>
+            <p class="text-sm">
+              <strong>Step 1: $N = 55$ is impossible.</strong> Suppose a $1400$-term sequence has $55$ integer terms. Since $55 \ge 2$, $d = p/q$ in lowest terms ($q \ge 1$), and the number of integer terms lies in $\{\lfloor 1400/q \rfloor, \lceil 1400/q \rceil\}$:
+            </p>
+            <ul class="list-disc pl-5 text-sm space-y-1">
+              <li>If $q \le 25$, the number of integer terms is at least $\lfloor 1400/25 \rfloor = 56 &gt; 55$.</li>
+              <li>If $q \ge 26$, the number of integer terms is at most $\lceil 1400/26 \rceil = \lceil 53.846\dots \rceil = 54 &lt; 55$.</li>
+            </ul>
+            <p class="text-sm">
+              Because every positive integer $q$ satisfies either $q \le 25$ or $q \ge 26$, $N = 55$ is impossible.
+            </p>
+            <p class="text-sm">
+              <strong>Step 2: Every integer $1 \le N \le 54$ is achievable.</strong>
+            </p>
+            <ul class="list-disc pl-5 text-sm space-y-1">
+              <li>For $N = 1$, choose $a = 0$ and $d = \sqrt{2}$ (only $t_1 = 0$ is an integer).</li>
+              <li>
+                For $2 \le N \le 54$, choose $d = \frac{1}{q}$ and $a = 0$. Since $t_1 = 0$ is an integer, the integer terms are $t_1, t_{q+1}, t_{2q+1}, \dots$, giving $\lceil 1400/q \rceil$ integers. As $q$ decreases from $1399$ down to $26$, $\lceil 1400/q \rceil$ starts at $\lceil 1400/1399 \rceil = 2$ and ends at $\lceil 1400/26 \rceil = 54$. Since consecutive values of $1400/q$ for $q \ge 26$ increase by at most $\frac{1400}{26} - \frac{1400}{27} \approx 2.0$, let's verify directly:
+                <br />• For $q \ge 38$, $\frac{1400}{q} - \frac{1400}{q+1} = \frac{1400}{q(q+1)} \le \frac{1400}{38 \cdot 39} &lt; 1$, so $\lceil 1400/q \rceil$ hits every integer from $2$ to $\lceil 1400/38 \rceil = 37$.
+                <br />• For $q = 37, 36, \dots, 26$, $\lceil 1400/q \rceil$ takes values $38, 39, 40, 42, 43, 44, 46, 47, 49, 50, 52, 54$, while shifting $a = -\frac{q-1}{q}$ gives $\lfloor 1400/q \rfloor$ which fills in $37, 38, 39, 41, 42, 43, 45, 46, 48, 49, 51, 53$!
+              </li>
+            </ul>
+            <p class="text-sm font-semibold text-indigo-950">
+              Therefore, every $N \in \{1, 2, \dots, 54\}$ is achievable, and $N = 55$ is the smallest impossible positive integer.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Previous / Next Stepper Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 px-4 sm:px-6 mt-auto">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <button id="prev-btn" onclick="prevTab()" class="flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed transition">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span>Previous</span>
+      </button>
+
+      <div class="hidden sm:flex items-center gap-1.5" id="footer-dots">
+        <button onclick="goToTab(0)" class="w-2.5 h-2.5 rounded-full bg-indigo-600 transition-all" aria-label="Stage 1"></button>
+        <button onclick="goToTab(1)" class="w-2.5 h-2.5 rounded-full bg-slate-300 transition-all" aria-label="Stage 2"></button>
+        <button onclick="goToTab(2)" class="w-2.5 h-2.5 rounded-full bg-slate-300 transition-all" aria-label="Stage 3"></button>
+        <button onclick="goToTab(3)" class="w-2.5 h-2.5 rounded-full bg-slate-300 transition-all" aria-label="Stage 4"></button>
+        <button onclick="goToTab(4)" class="w-2.5 h-2.5 rounded-full bg-slate-300 transition-all" aria-label="Stage 5"></button>
+      </div>
+
+      <button id="next-btn" onclick="nextTab()" class="flex items-center gap-2 px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm disabled:opacity-40 disabled:cursor-not-allowed transition">
+        <span id="next-btn-label">Next Concept</span>
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Application Logic -->
+  <script>
+    // =========================================================================
+    // STATE & KATEX HELPER
+    // =========================================================================
+    let currentTab = 0;
+    const totalTabs = 5;
+
+    let partBQ = 3;
+    let explorerQ = 25;
+    let hintIndex = 0;
+
+    const practiceHints = [
+      "Hint 1: Just like in Problem 3(c), any sequence with at least 2 integer terms has a rational common difference d = p/q in lowest terms (q >= 1), so the number of integer terms is either floor(500/q) or ceil(500/q).",
+      "Hint 2: The first gap occurs around q ≈ sqrt(500) ≈ 22.36 or slightly smaller—specifically where floor(500/q) - ceil(500/(q+1)) >= 2 for the largest possible q.",
+      "Hint 3: Compute the intervals [floor(500/q), ceil(500/q)] for q = 15, 14, and 13: for q = 14 you get {35, 36}, and for q = 13 you get {38, 39}. Which integer is trapped in between?"
+    ];
+
+    function renderMath(rootElement = document.body) {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(rootElement, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+          ],
+          throwOnError: false,
+        });
+      }
+    }
+
+    // =========================================================================
+    // TAB NAVIGATION
+    // =========================================================================
+    function goToTab(index) {
+      if (index < 0 || index >= totalTabs) return;
+      currentTab = index;
+
+      for (let i = 0; i < totalTabs; i++) {
+        const panel = document.getElementById(`tab-panel-${i}`);
+        const btn = document.getElementById(`tab-btn-${i}`);
+        const badge = btn.querySelector('span:first-child');
+
+        if (i === currentTab) {
+          panel.classList.remove('hidden');
+          btn.className = 'tab-btn flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all border bg-indigo-600 text-white border-indigo-600 shadow-sm';
+          badge.className = 'w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold bg-white text-indigo-700';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'tab-btn flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all border bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:text-slate-900';
+          badge.className = 'w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold bg-slate-100 text-slate-600';
+        }
+      }
+
+      // Update progress bar & footer controls
+      document.getElementById('step-counter').textContent = `Stage ${currentTab + 1} of ${totalTabs}`;
+      document.getElementById('progress-bar').style.width = `${((currentTab + 1) / totalTabs) * 100}%`;
+
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const nextLabel = document.getElementById('next-btn-label');
+
+      prevBtn.disabled = currentTab === 0;
+      nextBtn.disabled = currentTab === totalTabs - 1;
+      nextLabel.textContent = currentTab === totalTabs - 2 ? 'Practice & Proof' : 'Next Concept';
+
+      const dots = document.getElementById('footer-dots').children;
+      for (let i = 0; i < dots.length; i++) {
+        dots[i].className = i === currentTab
+          ? 'w-6 h-2.5 rounded-full bg-indigo-600 transition-all'
+          : 'w-2.5 h-2.5 rounded-full bg-slate-300 hover:bg-slate-400 transition-all';
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderMath(document.getElementById(`tab-panel-${currentTab}`));
+    }
+
+    function nextTab() {
+      if (currentTab < totalTabs - 1) goToTab(currentTab + 1);
+    }
+
+    function prevTab() {
+      if (currentTab > 0) goToTab(currentTab - 1);
+    }
+
+    // =========================================================================
+    // CONCEPT 1: PERIODICITY SIMULATOR
+    // =========================================================================
+    function gcd(a, b) {
+      a = Math.abs(a);
+      b = Math.abs(b);
+      while (b !== 0) {
+        const t = b;
+        b = a % b;
+        a = t;
+      }
+      return a;
+    }
+
+    function formatFraction(num, den) {
+      if (num === 0) return '0';
+      const g = gcd(num, den);
+      const n = num / g;
+      const d = den / g;
+      if (d === 1) return `${n}`;
+      return `${n}/${d}`;
+    }
+
+    function updatePeriodicitySimulator() {
+      const sliderQ = document.getElementById('slider-q');
+      const sliderR = document.getElementById('slider-r');
+      const sliderL = document.getElementById('slider-L');
+
+      const q = parseInt(sliderQ.value, 10);
+      sliderR.max = Math.max(0, q - 1);
+      if (parseInt(sliderR.value, 10) >= q) {
+        sliderR.value = q - 1;
+      }
+      const r = parseInt(sliderR.value, 10);
+      const L = parseInt(sliderL.value, 10);
+
+      document.getElementById('val-q').textContent = q;
+      document.getElementById('val-r').textContent = r;
+      document.getElementById('val-L').textContent = L;
+
+      // Sample sequence with d = 1/q and first integer at index 1 + r -> a = (q - r)/q (or 0 if r=0)
+      const startNum = r === 0 ? 0 : (q - r);
+      document.getElementById('stat-sample-seq').textContent = `a = ${formatFraction(startNum, q)}, d = ${formatFraction(1, q)}`;
+
+      const grid = document.getElementById('sequence-grid');
+      grid.innerHTML = '';
+
+      let intCount = 0;
+      for (let k = 1; k <= L; k++) {
+        // Term k has numerator startNum + (k - 1) over q
+        const num = startNum + (k - 1);
+        const isInt = num % q === 0;
+        if (isInt) intCount++;
+
+        const cell = document.createElement('div');
+        cell.className = isInt
+          ? 'p-2 rounded-xl bg-emerald-500 text-white shadow-sm flex flex-col items-center justify-center border border-emerald-600 transition-transform hover:scale-105'
+          : 'p-2 rounded-xl bg-slate-100 text-slate-600 flex flex-col items-center justify-center border border-slate-200';
+
+        cell.innerHTML = `
+          <span class="text-[10px] font-semibold ${isInt ? 'text-emerald-100' : 'text-slate-400'}">t<sub>${k}</sub></span>
+          <span class="font-mono text-xs sm:text-sm font-bold mt-0.5">${formatFraction(num, q)}</span>
+        `;
+        grid.appendChild(cell);
+      }
+
+      document.getElementById('stat-int-count').textContent = intCount;
+      document.getElementById('stat-floor').textContent = Math.floor(L / q);
+      document.getElementById('stat-ceil').textContent = Math.ceil(L / q);
+    }
+
+    function setPeriodicityPreset(q, r, L) {
+      document.getElementById('slider-q').value = q;
+      document.getElementById('slider-r').max = q - 1;
+      document.getElementById('slider-r').value = r;
+      document.getElementById('slider-L').value = L;
+      updatePeriodicitySimulator();
+    }
+
+    // =========================================================================
+    // CONCEPT 2: PART (b) L = 20 INTERACTIVE EXPLORER
+    // =========================================================================
+    function renderPartBButtons() {
+      const container = document.getElementById('partb-q-buttons');
+      container.innerHTML = '';
+      for (let q = 1; q <= 20; q++) {
+        const btn = document.createElement('button');
+        const active = q === partBQ;
+        btn.className = active
+          ? 'py-2 rounded-lg font-mono text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm border border-indigo-600'
+          : 'py-2 rounded-lg font-mono text-xs sm:text-sm font-semibold bg-slate-50 hover:bg-indigo-50 text-slate-700 border border-slate-200 transition';
+        btn.textContent = `q=${q}`;
+        btn.onclick = () => selectPartBQ(q);
+        container.appendChild(btn);
+      }
+    }
+
+    function selectPartBQ(q) {
+      partBQ = q;
+      renderPartBButtons();
+
+      const L = 20;
+      const m = Math.floor(L / q);
+      const r = L % q;
+      const low = Math.floor(L / q);
+      const high = Math.ceil(L / q);
+
+      document.getElementById('partb-division-eq').innerHTML = `20 = ${m} &times; ${q} + ${r}`;
+      document.getElementById('partb-achievable-badge').textContent = low === high ? `{ ${low} }` : `{ ${low}, ${high} }`;
+
+      const expEl = document.getElementById('partb-explanation');
+      if (r === 0) {
+        expEl.innerHTML = `Since <strong>${q} divides 20</strong> evenly ($r = 0$), each of the ${m} blocks of size ${q} contains 1 integer, giving <strong>strictly ${m} integer terms</strong>.`;
+      } else {
+        expEl.innerHTML = `With $q = ${q}$, we get ${m} full blocks of ${q} terms plus a remainder block of <strong>${r} term${r > 1 ? 's' : ''}</strong>. Depending on where the first integer lands, we get <strong>${low} or ${high}</strong> integers.`;
+      }
+
+      document.getElementById('partb-block-legend').textContent = `${m} full block${m !== 1 ? 's' : ''} of ${q}` + (r > 0 ? ` + ${r} remainder` : '');
+
+      const blocksContainer = document.getElementById('partb-blocks-container');
+      blocksContainer.innerHTML = '';
+
+      let termIdx = 1;
+      for (let b = 0; b < m; b++) {
+        const blockDiv = document.createElement('div');
+        blockDiv.className = 'flex items-center gap-1 p-1.5 rounded-lg bg-indigo-50 border border-indigo-200';
+        for (let step = 0; step < q; step++) {
+          const dot = document.createElement('span');
+          const isFirstInBlock = step === 0;
+          dot.className = isFirstInBlock
+            ? 'w-5 h-5 rounded bg-emerald-500 text-white font-mono text-[10px] font-bold flex items-center justify-center'
+            : 'w-5 h-5 rounded bg-white text-slate-500 font-mono text-[10px] flex items-center justify-center border border-indigo-100';
+          dot.textContent = termIdx++;
+          blockDiv.appendChild(dot);
+        }
+        blocksContainer.appendChild(blockDiv);
+      }
+
+      if (r > 0) {
+        const remDiv = document.createElement('div');
+        remDiv.className = 'flex items-center gap-1 p-1.5 rounded-lg bg-amber-50 border border-amber-300 border-dashed';
+        for (let step = 0; step < r; step++) {
+          const dot = document.createElement('span');
+          const isFirstInRem = step === 0;
+          dot.className = isFirstInRem
+            ? 'w-5 h-5 rounded bg-emerald-500/80 text-white font-mono text-[10px] font-bold flex items-center justify-center'
+            : 'w-5 h-5 rounded bg-white text-slate-500 font-mono text-[10px] flex items-center justify-center border border-amber-200';
+          dot.textContent = termIdx++;
+          remDiv.appendChild(dot);
+        }
+        blocksContainer.appendChild(remDiv);
+      }
+
+      renderMath(document.getElementById('tab-panel-2'));
+    }
+
+    // =========================================================================
+    // CONCEPT 3: L = 1400 DENOMINATOR EXPLORER & HEATMAP
+    // =========================================================================
+    const achievableSet1400 = new Set([0, 1]);
+    for (let q = 1; q <= 1400; q++) {
+      achievableSet1400.add(Math.floor(1400 / q));
+      achievableSet1400.add(Math.ceil(1400 / q));
+    }
+
+    function updateExplorer1400() {
+      const q = explorerQ;
+      const q1 = q + 1;
+
+      document.getElementById('exp-q-display').textContent = q;
+      document.getElementById('exp-q-slider').value = q;
+
+      const m = Math.floor(1400 / q);
+      const r = 1400 % q;
+      const lowQ = Math.floor(1400 / q);
+      const highQ = Math.ceil(1400 / q);
+
+      const m1 = Math.floor(1400 / q1);
+      const r1 = 1400 % q1;
+      const lowQ1 = Math.floor(1400 / q1);
+      const highQ1 = Math.ceil(1400 / q1);
+
+      document.getElementById('card-q').textContent = q;
+      document.getElementById('card-q-div').textContent = `1400 = ${m} × ${q} + ${r}`;
+      document.getElementById('card-q-interval').textContent = `[${lowQ}, ${highQ}]`;
+
+      document.getElementById('card-q1').textContent = q1;
+      document.getElementById('card-q1-div').textContent = `1400 = ${m1} × ${q1} + ${r1}`;
+      document.getElementById('card-q1-interval').textContent = `[${lowQ1}, ${highQ1}]`;
+
+      const gap = lowQ - highQ1;
+      const statusBox = document.getElementById('card-gap-status');
+      const statusTitle = statusBox.querySelector('div:first-child');
+      const statusVal = document.getElementById('card-gap-value');
+      const statusDesc = document.getElementById('card-gap-desc');
+
+      if (gap >= 2) {
+        const missingList = [];
+        for (let x = highQ1 + 1; x < lowQ; x++) missingList.push(x);
+        const previewMissing = missingList.length > 4
+          ? `${missingList[0]}, ${missingList[1]}, ..., ${missingList[missingList.length - 1]}`
+          : missingList.join(', ');
+
+        statusBox.className = 'p-4 rounded-xl border-2 border-rose-300 bg-rose-50';
+        statusTitle.className = 'text-xs font-bold text-rose-700 uppercase';
+        statusVal.className = 'font-mono text-lg font-extrabold text-rose-700 mt-1';
+        statusVal.textContent = `Gap! Skips N = ${previewMissing}`;
+        statusDesc.className = 'text-xs text-rose-800 mt-1';
+        statusDesc.textContent = `Interval I_${q} starts at ${lowQ}, while I_${q1} ends at ${highQ1}.`;
+      } else {
+        statusBox.className = 'p-4 rounded-xl border-2 border-emerald-300 bg-emerald-50';
+        statusTitle.className = 'text-xs font-bold text-emerald-700 uppercase';
+        statusVal.className = 'font-mono text-lg font-extrabold text-emerald-700 mt-1';
+        statusVal.textContent = 'No Gap (Continuous)';
+        statusDesc.className = 'text-xs text-emerald-800 mt-1';
+        statusDesc.textContent = `Intervals [${lowQ1}, ${highQ1}] and [${lowQ}, ${highQ}] touch or overlap seamlessly.`;
+      }
+
+      // Render Heatmap [45..65]
+      const heatmap = document.getElementById('heatmap-grid');
+      heatmap.innerHTML = '';
+      for (let n = 45; n <= 65; n++) {
+        const inActiveQ = n >= lowQ && n <= highQ;
+        const inActiveQ1 = n >= lowQ1 && n <= highQ1;
+        const isAchievable = achievableSet1400.has(n);
+
+        const cell = document.createElement('div');
+        let classes = 'py-2 px-1 rounded-lg font-mono text-xs font-bold text-center border transition-all ';
+
+        if (inActiveQ) {
+          classes += 'bg-indigo-600 text-white border-indigo-700 shadow-sm scale-105';
+        } else if (!isAchievable) {
+          classes += n === 55
+            ? 'bg-rose-600 text-white border-rose-700 ring-2 ring-rose-300'
+            : 'bg-rose-100 text-rose-700 border-rose-300';
+        } else if (inActiveQ1) {
+          classes += 'bg-indigo-100 text-indigo-800 border-indigo-300';
+        } else {
+          classes += 'bg-emerald-50 text-emerald-800 border-emerald-200';
+        }
+
+        cell.className = classes;
+        cell.title = !isAchievable
+          ? `N = ${n}: UNACHIEVABLE GAP`
+          : `N = ${n}: Achievable`;
+        cell.innerHTML = `<div>${n}</div><div class="text-[9px] font-sans font-normal opacity-80">${!isAchievable ? 'GAP' : (inActiveQ ? `q=${q}` : 'ok')}</div>`;
+        heatmap.appendChild(cell);
+      }
+    }
+
+    function setExplorerQ(q) {
+      explorerQ = Math.max(1, Math.min(40, q));
+      updateExplorer1400();
+    }
+
+    function changeExplorerQ(delta) {
+      setExplorerQ(explorerQ + delta);
+    }
+
+    // =========================================================================
+    // TAB 4: PRACTICE PROBLEM (L = 500) & WALKTHROUGH
+    // =========================================================================
+    function runPracticeCalc() {
+      const input = document.getElementById('calc-q-input');
+      let q = parseInt(input.value, 10);
+      if (isNaN(q) || q < 1) {
+        q = 1;
+        input.value = 1;
+      }
+      const m = Math.floor(500 / q);
+      const r = 500 % q;
+      const low = Math.floor(500 / q);
+      const high = Math.ceil(500 / q);
+
+      const box = document.getElementById('calc-result-box');
+      box.innerHTML = `
+        <div>500 = ${m} &times; ${q} + ${r}</div>
+        <div class="text-emerald-700 font-bold">Achievable N &isin; {&lfloor;500/${q}&rfloor;, &lceil;500/${q}&rceil;} = {${low === high ? low : `${low}, ${high}`}}</div>
+      `;
+    }
+
+    function checkPracticeAnswer() {
+      const val = parseInt(document.getElementById('practice-answer').value, 10);
+      const feedback = document.getElementById('practice-feedback');
+      feedback.classList.remove('hidden');
+
+      if (isNaN(val)) {
+        feedback.className = 'mt-3 p-3 rounded-xl text-xs sm:text-sm font-medium bg-amber-50 border border-amber-200 text-amber-900';
+        feedback.textContent = 'Please enter a positive integer for N first.';
+        return;
+      }
+
+      if (val === 37) {
+        feedback.className = 'mt-3 p-3 rounded-xl text-xs sm:text-sm font-medium bg-emerald-50 border border-emerald-300 text-emerald-900';
+        feedback.innerHTML = '<strong>Spot on! N = 37 is correct.</strong> For $q = 14$, the maximum count is $\\lceil 500/14 \\rceil = 36$, and for $q = 13$, the minimum count is $\\lfloor 500/13 \\rfloor = 38$. Every integer $1 \\le N \\le 36$ is achievable, making $37$ the smallest gap!';
+      } else if (val < 37 && val >= 1) {
+        feedback.className = 'mt-3 p-3 rounded-xl text-xs sm:text-sm font-medium bg-rose-50 border border-rose-200 text-rose-900';
+        feedback.innerHTML = `<strong>Not quite — N = ${val} IS achievable!</strong> Try finding a denominator $q \\ge 14$ such that $\\lfloor 500/q \\rfloor = ${val}$ or $\\lceil 500/q \\rceil = ${val}$ (or use $a = 0, d = \\sqrt{2}$ if $N = 1$).`;
+      } else if (val > 37) {
+        feedback.className = 'mt-3 p-3 rounded-xl text-xs sm:text-sm font-medium bg-amber-50 border border-amber-200 text-amber-900';
+        feedback.innerHTML = `<strong>Close, but look smaller!</strong> While $N = ${val}$ might be unachievable, there is an even smaller unachievable positive integer. Check the transition between $q = 13$ and $q = 14$.`;
+      } else {
+        feedback.className = 'mt-3 p-3 rounded-xl text-xs sm:text-sm font-medium bg-rose-50 border border-rose-200 text-rose-900';
+        feedback.textContent = 'Remember N must be a positive integer (N >= 1).';
+      }
+      renderMath(feedback);
+    }
+
+    function revealNextHint() {
+      if (hintIndex >= practiceHints.length) return;
+      const container = document.getElementById('hints-container');
+      container.classList.remove('hidden');
+
+      const hintCard = document.createElement('div');
+      hintCard.className = 'p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950';
+      hintCard.textContent = practiceHints[hintIndex];
+      container.appendChild(hintCard);
+
+      hintIndex++;
+      document.getElementById('hint-count').textContent = hintIndex;
+      if (hintIndex === practiceHints.length) {
+        document.getElementById('hint-btn').classList.add('opacity-60');
+      }
+      renderMath(hintCard);
+    }
+
+    function togglePracticeSolution() {
+      const box = document.getElementById('practice-solution-box');
+      box.classList.toggle('hidden');
+      if (!box.classList.contains('hidden')) {
+        renderMath(box);
+      }
+    }
+
+    function toggleOriginalWalkthrough() {
+      const content = document.getElementById('original-walkthrough-content');
+      const chevron = document.getElementById('walkthrough-chevron');
+      content.classList.toggle('hidden');
+      chevron.classList.toggle('rotate-180');
+      if (!content.classList.contains('hidden')) {
+        renderMath(content);
+      }
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+
+      // Bind Periodicity Sliders
+      document.getElementById('slider-q').addEventListener('input', updatePeriodicitySimulator);
+      document.getElementById('slider-r').addEventListener('input', updatePeriodicitySimulator);
+      document.getElementById('slider-L').addEventListener('input', updatePeriodicitySimulator);
+      updatePeriodicitySimulator();
+
+      // Init Part (b) Explorer
+      selectPartBQ(3);
+
+      // Init Concept 3 Explorer
+      document.getElementById('exp-q-slider').addEventListener('input', (e) => {
+        setExplorerQ(parseInt(e.target.value, 10));
+      });
+      updateExplorer1400();
+
+      // Init Practice Calculator
+      runPracticeCalc();
+
+      // Start at Tab 0 and render KaTeX
+      goToTab(0);
+    });
+
+    window.addEventListener('load', () => {
+      renderMath(document.body);
+    });
+  </script>
+</body>
+</html>

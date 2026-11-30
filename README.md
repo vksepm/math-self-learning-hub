@@ -14,6 +14,9 @@ A standalone, self-contained webapp bundling interactive math concept pages behi
 - `concepts/modular-arithmetic.html` — Modular Arithmetic visual guide
 - `concepts/gcd-lcm-geometry.html` — Hidden Geometry of GCD & LCM
 - `concepts/gcd-lcm-state-machine.html` — GCD & LCM Modular State Machine
+- `concepts/math_concept_explorer_howell_sets_coprime_factor_pairs.html` — Howell Sets & Coprime Factor Pairs
+- `concepts/math_concept_explorer_integer_terms_in_arithmetic_sequences.html` — Integer Terms in Arithmetic Sequences
+- `concepts/recursive_string_substitution_concept_explorer.html` — Recursive String Substitution & Pell Sequences
 - `nav.js` — shared floating navigation dock injected into every page
 
 ## Notes

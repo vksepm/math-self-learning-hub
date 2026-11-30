@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Concept Explorer: Howell Sets & Coprime Factor Pairs</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .katex {
+      font-size: 1.05em;
+    }
+    /* Custom subtle range slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #4f46e5;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.45);
+      margin-top: -7px;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    .tab-panel {
+      animation: fadeSlideIn 0.25s ease-out;
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+    <script src="../nav.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Top Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <i data-lucide="compass" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-100">Math Concept Explorer</span>
+            <span class="hidden sm:inline-block text-xs text-slate-400 font-medium">Number Theory &amp; Combinatorics</span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-tight">
+            Howell Sets &amp; Coprime Factor Pairs
+          </h1>
+        </div>
+      </div>
+
+      <!-- Problem Context Quick Pill -->
+      <button id="toggle-problem-banner" type="button" class="inline-flex items-center gap-2 self-start md:self-auto px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs sm:text-sm font-medium transition cursor-pointer">
+        <i data-lucide="book-open" class="w-4 h-4 text-indigo-600"></i>
+        <span>Target Problem 2(b) Reference</span>
+        <i data-lucide="chevron-down" id="banner-chevron" class="w-4 h-4 text-slate-500 transition-transform"></i>
+      </button>
+    </div>
+
+    <!-- Collapsible Original Problem Reference Banner -->
+    <div id="problem-banner" class="hidden bg-indigo-950 text-indigo-50 border-t border-indigo-900">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 text-sm leading-relaxed grid md:grid-cols-3 gap-4">
+        <div class="md:col-span-2 space-y-1.5">
+          <p class="font-semibold text-indigo-200 uppercase text-xs tracking-wider">Definition &amp; Problem Statement</p>
+          <p>
+            However, the <strong>Howell set</strong> $H(n)$ applies a strict filter: it keeps <strong>only</strong> those fractions $\frac{a}{b}$ where $a$ and $b$ are <em>coprime</em>—meaning $\gcd(a, b) = 1$ (they share no prime factors). If $a$ and $b$ share any prime factor $p > 1$, the fraction is excluded!
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stepper / Navigation Tabs -->
+    <nav aria-label="Learning Modules" class="bg-slate-50/90 border-t border-slate-200/80 overflow-x-auto">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-1.5 min-w-max" id="nav-tabs">
+        <button data-tab="concept1" class="nav-btn active flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+          <span class="step-badge w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold">1</span>
+          <span>Coprime Filter</span>
+        </button>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300 shrink-0"></i>
+        <button data-tab="concept2" class="nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+          <span class="step-badge w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold">2</span>
+          <span>Prime-Power Blocks</span>
+        </button>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300 shrink-0"></i>
+        <button data-tab="concept3" class="nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+          <span class="step-badge w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold">3</span>
+          <span>The $2^k$ Counting Rule</span>
+        </button>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300 shrink-0"></i>
+        <button data-tab="concept4" class="nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+          <span class="step-badge w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold">4</span>
+          <span>Minimizing $n$</span>
+        </button>
+        <div class="h-5 w-px bg-slate-300 mx-1"></div>
+        <button data-tab="practice" class="nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+          <i data-lucide="pencil-ruler" class="w-4 h-4"></i>
+          <span>Practice Problem</span>
+        </button>
+        <button data-tab="walkthrough" class="nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+          <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+          <span>Problem 2(b) Solution</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 1: FACTOR PAIRS & THE COPRIME FILTER                           -->
+    <!-- ===================================================================== -->
+    <section id="panel-concept1" class="tab-panel space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg">
+            Concept 1 of 4 • Foundations
+          </span>
+          <span class="text-xs text-slate-500 font-medium">Definition of $H(n)$</span>
+        </div>
+        <h2 class="text-2xl font-bold text-slate-900 mb-3">Factor Pairs &amp; The Coprime Filter ($\gcd(a, b) = 1$)</h2>
+        <div class="prose prose-slate max-w-none text-slate-600 space-y-2.5 text-sm sm:text-base leading-relaxed">
+          <p>
+            Every positive integer $n$ can be factored into ordered pairs of positive integers $(a, b)$ such that $a \cdot b = n$. Each pair gives a fraction $\frac{a}{b}$. Note that order matters: $(4, 5)$ produces $\frac{4}{5}$, while $(5, 4)$ produces $\frac{5}{4}$.
+          </p>
+          <p>
+            However, the <strong>Howell set</strong> $H(n)$ applies a strict filter: it keeps <strong>only</strong> those fractions $\frac{a}{b}$ where $a$ and $b$ are <em>coprime</em>—meaning $\gcd(a, b) = 1$ (they share no prime factors). If $a$ and $b$ share any prime factor $p &gt; 1$, the fraction is excluded!
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Demo 1: Howell Set Explorer -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="sliders-horizontal" class="w-5 h-5 text-indigo-600"></i>
+              Interactive Howell Set Explorer
+            </h3>
+            <p class="text-sm text-slate-500 mt-0.5">Select or slide $n$ ($1 \le n \le 60$) to inspect all ordered factor pairs and see which survive the coprime filter.</p>
+          </div>
+
+          <!-- Preset Chips -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-semibold text-slate-400 uppercase mr-1">Presets:</span>
+            <button type="button" class="c1-preset px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 transition cursor-pointer" data-n="6">n = 6</button>
+            <button type="button" class="c1-preset px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 transition cursor-pointer" data-n="12">n = 12</button>
+            <button type="button" class="c1-preset px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 transition cursor-pointer" data-n="18">n = 18</button>
+            <button type="button" class="c1-preset px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-xs transition cursor-pointer" data-n="20">n = 20</button>
+            <button type="button" class="c1-preset px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 transition cursor-pointer" data-n="24">n = 24</button>
+            <button type="button" class="c1-preset px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition cursor-pointer" data-n="30">n = 30</button>
+          </div>
+        </div>
+
+        <!-- Slider & Live Stats Bar -->
+        <div class="grid md:grid-cols-12 gap-5 items-center bg-slate-50 p-4 rounded-xl border border-slate-200/80">
+          <div class="md:col-span-6 space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="c1-slider" class="text-sm font-semibold text-slate-700">Choose integer $n$:</label>
+              <div class="flex items-center gap-2">
+                <input id="c1-number-input" type="number" min="1" max="60" value="20" class="w-20 px-2.5 py-1 text-center font-mono font-bold text-indigo-700 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+            </div>
+            <input id="c1-slider" type="range" min="1" max="60" value="20" class="w-full" />
+            <div class="flex justify-between text-[11px] font-mono text-slate-400">
+              <span>1</span>
+              <span>15</span>
+              <span>30</span>
+              <span>45</span>
+              <span>60</span>
+            </div>
+          </div>
+
+          <div class="md:col-span-6 grid grid-cols-3 gap-2.5">
+            <div class="bg-white p-3 rounded-xl border border-slate-200 text-center">
+              <div class="text-[11px] font-semibold uppercase text-slate-400">Prime Form</div>
+              <div id="c1-prime-form" class="text-sm sm:text-base font-bold text-slate-800 mt-1">$2^2 \cdot 5^1$</div>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-slate-200 text-center">
+              <div class="text-[11px] font-semibold uppercase text-slate-400">Total Pairs</div>
+              <div id="c1-total-pairs" class="text-lg font-mono font-bold text-slate-700 mt-0.5">6</div>
+            </div>
+            <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200 text-center">
+              <div class="text-[11px] font-bold uppercase text-emerald-700">Howell Size $|H(n)|$</div>
+              <div id="c1-howell-size" class="text-xl font-mono font-extrabold text-emerald-700 mt-0.5">4</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resulting Set Summary -->
+        <div class="bg-emerald-50/70 border border-emerald-200/80 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="text-sm font-semibold text-emerald-900">Howell Set $H(<span id="c1-n-label">20</span>)$:</div>
+          <div id="c1-set-display" class="text-base font-medium text-emerald-950 overflow-x-auto py-1"></div>
+        </div>
+
+        <!-- Factor Pairs Grid -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">All Ordered Factor Pairs $(a, b)$ with $a \cdot b = n$</h4>
+            <div class="flex items-center gap-3 text-xs">
+              <span class="inline-flex items-center gap-1.5 text-emerald-700 font-medium">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Coprime ($\gcd = 1$)
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-rose-700 font-medium">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span> Shares factor ($\gcd &gt; 1$)
+              </span>
+            </div>
+          </div>
+          <div id="c1-pairs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+
+        <div class="flex justify-end pt-2">
+          <button type="button" data-goto="concept2" class="goto-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-xs transition cursor-pointer">
+            <span>Next: Why Do Prime Powers Stay Together?</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 2: PRIME-POWER BLOCKS ("ALL-OR-NOTHING" RULE)                  -->
+    <!-- ===================================================================== -->
+    <section id="panel-concept2" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg">
+            Concept 2 of 4 • Structural Insight
+          </span>
+          <span class="text-xs text-slate-500 font-medium">Prime Factorization</span>
+        </div>
+        <h2 class="text-2xl font-bold text-slate-900 mb-3">The "All-or-Nothing" Prime-Power Rule</h2>
+        <div class="prose prose-slate max-w-none text-slate-600 space-y-2.5 text-sm sm:text-base leading-relaxed">
+          <p>
+            Write $n$ in its unique prime-power factorization:
+            $$n = p_1^{e_1} \cdot p_2^{e_2} \cdots p_k^{e_k}$$
+          </p>
+          <p>
+            Suppose we split $n = a \cdot b$. If a prime factor $p_i$ goes into <strong>both</strong> $a$ and $b$, then $p_i$ divides both $a$ and $b$, so $\gcd(a, b) \ge p_i > 1$—which immediately disqualifies $\frac{a}{b}$ from the Howell set!
+          </p>
+          <p class="font-medium text-slate-800 bg-amber-50 border-l-4 border-amber-400 px-4 py-2.5 rounded-r-xl">
+            Key Rule: For every distinct prime $p_i$, its <strong>entire prime-power block</strong> $p_i^{e_i}$ must go EITHER completely into the numerator $a$ OR completely into the denominator $b$. You can never split a prime power between top and bottom!
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Demo 2: Prime-Power Block Allocator -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="boxes" class="w-5 h-5 text-indigo-600"></i>
+              Prime-Power Block Allocator Sandbox
+            </h3>
+            <p class="text-sm text-slate-500 mt-0.5">Flip each prime-power block between Numerator ($a$) and Denominator ($b$) to build coprime fractions.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="c2-preset px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition cursor-pointer" data-n="12">$n = 12$ ($2^2 \cdot 3^1$)</button>
+            <button type="button" class="c2-preset px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-indigo-100 text-slate-700 transition cursor-pointer" data-n="20">$n = 20$ ($2^2 \cdot 5^1$)</button>
+            <button type="button" class="c2-preset px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-indigo-100 text-slate-700 transition cursor-pointer" data-n="36">$n = 36$ ($2^2 \cdot 3^2$)</button>
+            <button type="button" class="c2-preset px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-indigo-100 text-slate-700 transition cursor-pointer" data-n="30">$n = 30$ ($2^1 \cdot 3^1 \cdot 5^1$)</button>
+          </div>
+        </div>
+
+        <!-- Interactive Switches + Live Fraction Builder -->
+        <div class="grid lg:grid-cols-12 gap-6 items-center">
+          <!-- Left: Prime Power Blocks -->
+          <div class="lg:col-span-7 space-y-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Prime-Power Blocks of $n = <span id="c2-n-title">12</span>$ (Click to Toggle Side)</div>
+            <div id="c2-blocks-container" class="space-y-3"></div>
+          </div>
+
+          <!-- Right: Live Fraction Output -->
+          <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl p-6 flex flex-col items-center justify-center text-center shadow-md">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-300 mb-3">Constructed Fraction $\frac{a}{b}$</span>
+
+            <div class="flex flex-col items-center my-2">
+              <div id="c2-num-display" class="text-3xl sm:text-4xl font-mono font-extrabold text-emerald-400">12</div>
+              <div class="w-36 h-1 bg-slate-600 rounded-full my-2"></div>
+              <div id="c2-den-display" class="text-3xl sm:text-4xl font-mono font-extrabold text-sky-400">1</div>
+            </div>
+
+            <div id="c2-factor-breakdown" class="text-xs font-mono text-slate-300 mt-3 bg-slate-800/90 px-3 py-2 rounded-lg border border-slate-700">
+              a = 2² · 3¹ = 12 | b = 1
+            </div>
+
+            <div class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 bg-emerald-950/80 border border-emerald-700/60 px-3 py-1.5 rounded-full">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+              <span>Guaranteed $\gcd(a, b) = 1$!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Counterexample Callout: Why Splitting Fails -->
+        <div class="bg-rose-50 border border-rose-200 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-start gap-3.5">
+          <div class="w-9 h-9 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 mt-0.5">
+            <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+          </div>
+          <div class="text-sm text-rose-950 space-y-1">
+            <p class="font-bold">Why can't we split a prime-power block like $2^2$ into $2^1$ on top and $2^1$ on bottom?</p>
+            <p id="c2-split-warning" class="text-rose-800 leading-relaxed">
+              For $n = 12 = 2^2 \cdot 3^1$, if you put one $2$ in the numerator ($a = 2 \cdot 3 = 6$) and the other $2$ in the denominator ($b = 2$), you get $\frac{6}{2}$. Because both $a$ and $b$ contain the prime $2$, $\gcd(6, 2) = 2 > 1$, so it is <strong>not</strong> in the Howell set!
+            </p>
+          </div>
+        </div>
+
+        <div class="flex justify-between pt-2">
+          <button type="button" data-goto="concept1" class="goto-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition cursor-pointer">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Back</span>
+          </button>
+          <button type="button" data-goto="concept3" class="goto-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-xs transition cursor-pointer">
+            <span>Next: Counting with the $2^k$ Formula</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 3: COUNTING HOWELL SET SIZE WITH THE 2^k FORMULA               -->
+    <!-- ===================================================================== -->
+    <section id="panel-concept3" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg">
+            Concept 3 of 4 • Counting Principle
+          </span>
+          <span class="text-xs text-slate-500 font-medium">Product Rule</span>
+        </div>
+        <h2 class="text-2xl font-bold text-slate-900 mb-3">Counting Howell Set Size with the $2^k$ Formula</h2>
+        <div class="prose prose-slate max-w-none text-slate-600 space-y-2.5 text-sm sm:text-base leading-relaxed">
+          <p>
+            Suppose $n = p_1^{e_1} p_2^{e_2} \cdots p_k^{e_k}$ has <strong>$k$ distinct prime factors</strong>. For each of the $k$ prime-power blocks $p_i^{e_i}$, we have <strong>2 independent binary choices</strong>:
+          </p>
+          <ul class="list-disc pl-5 space-y-1 text-slate-700">
+            <li>Place the entire block $p_i^{e_i}$ in the <strong>numerator $a$</strong>, OR</li>
+            <li>Place the entire block $p_i^{e_i}$ in the <strong>denominator $b$</strong>.</li>
+          </ul>
+          <p>
+            By the Fundamental Counting Principle, the total number of fractions in the Howell set of $n$ is:
+            $$|H(n)| = \underbrace{2 \times 2 \times \cdots \times 2}_{k \text{ times}} = 2^k$$
+            Notice the remarkable consequence: <strong>the exponents $e_1, e_2, \dots, e_k$ do not change the size of the Howell set!</strong> Only $k$—the count of distinct prime factors—matters. (For $n = 1$, $k = 0$, giving $2^0 = 1$ fraction: $\frac{1}{1}$.)
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Demo 3: Prime Signature & 2^k Calculator -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs space-y-6">
+        <div class="pb-4 border-b border-slate-100">
+          <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="calculator" class="w-5 h-5 text-indigo-600"></i>
+            Prime Signature &amp; $2^k$ Formula Lab
+          </h3>
+          <p class="text-sm text-slate-500 mt-0.5">Toggle prime switches on/off and adjust their exponents ($1, 2, 3$) to see how $k$ controls $|H(n)| = 2^k$ while exponents only inflate $n$.</p>
+        </div>
+
+        <!-- Prime Switches Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3" id="c3-primes-grid">
+          <!-- Populated via JS for primes 2, 3, 5, 7, 11 -->
+        </div>
+
+        <!-- Live Comparison Readout -->
+        <div class="grid md:grid-cols-3 gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-200">
+          <div class="bg-white p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Resulting Integer $n$</span>
+            <div id="c3-n-expression" class="text-sm text-slate-500 font-mono mt-1">$2^2 \cdot 3^1$</div>
+            <div id="c3-n-value" class="text-2xl sm:text-3xl font-mono font-extrabold text-slate-900 mt-1">12</div>
+          </div>
+
+          <div class="bg-white p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Distinct Primes ($k$)</span>
+            <div id="c3-primes-list" class="text-sm text-indigo-600 font-semibold mt-1">{2, 3}</div>
+            <div class="text-2xl sm:text-3xl font-mono font-extrabold text-indigo-600 mt-1">k = <span id="c3-k-value">2</span></div>
+          </div>
+
+          <div class="bg-emerald-600 text-white p-4 rounded-xl shadow-sm flex flex-col justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-100">Howell Set Size $|H(n)|$</span>
+            <div id="c3-formula-text" class="text-sm text-emerald-100 font-mono mt-1">$2^k = 2^2$</div>
+            <div class="text-2xl sm:text-3xl font-mono font-extrabold mt-1"><span id="c3-size-value">4</span> fractions</div>
+          </div>
+        </div>
+
+        <!-- Key Insight Table -->
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-600 text-xs uppercase tracking-wider">
+                <th class="py-3 px-4 font-bold">Distinct Primes ($k$)</th>
+                <th class="py-3 px-4 font-bold">Howell Set Size ($2^k$)</th>
+                <th class="py-3 px-4 font-bold">Example Numbers $n$</th>
+                <th class="py-3 px-4 font-bold">More than 4 fractions?</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              <tr>
+                <td class="py-2.5 px-4 font-mono font-semibold">$k = 0$</td>
+                <td class="py-2.5 px-4 font-mono">$2^0 = 1$</td>
+                <td class="py-2.5 px-4 text-slate-600">$1$</td>
+                <td class="py-2.5 px-4 text-slate-400">No ($1 \le 4$)</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-mono font-semibold">$k = 1$</td>
+                <td class="py-2.5 px-4 font-mono">$2^1 = 2$</td>
+                <td class="py-2.5 px-4 text-slate-600">$2, 3, 4, 5, 7, 8, 9, 16, \dots$</td>
+                <td class="py-2.5 px-4 text-slate-400">No ($2 \le 4$)</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-mono font-semibold">$k = 2$</td>
+                <td class="py-2.5 px-4 font-mono">$2^2 = 4$</td>
+                <td class="py-2.5 px-4 text-slate-600">$6, 10, 12, 14, 15, 18, 20, 24, \dots$</td>
+                <td class="py-2.5 px-4 text-amber-600 font-medium">No (Exactly 4, not $> 4$)</td>
+              </tr>
+              <tr class="bg-emerald-50/70">
+                <td class="py-2.5 px-4 font-mono font-bold text-emerald-800">$k = 3$</td>
+                <td class="py-2.5 px-4 font-mono font-bold text-emerald-800">$2^3 = 8$</td>
+                <td class="py-2.5 px-4 font-semibold text-emerald-900">$30, 42, 60, 66, 70, \dots$</td>
+                <td class="py-2.5 px-4 text-emerald-700 font-bold">Yes! ($8 > 4$)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="flex justify-between pt-2">
+          <button type="button" data-goto="concept2" class="goto-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition cursor-pointer">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Back</span>
+          </button>
+          <button type="button" data-goto="concept4" class="goto-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-xs transition cursor-pointer">
+            <span>Next: Minimizing $n$</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 4: MINIMIZING n FOR A TARGET HOWELL SET SIZE                   -->
+    <!-- ===================================================================== -->
+    <section id="panel-concept4" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg">
+            Concept 4 of 4 • Optimization Strategy
+          </span>
+          <span class="text-xs text-slate-500 font-medium">Greedy Prime Selection</span>
+        </div>
+        <h2 class="text-2xl font-bold text-slate-900 mb-3">Minimizing $n$ for a Target Howell Set Size</h2>
+        <div class="prose prose-slate max-w-none text-slate-600 space-y-2.5 text-sm sm:text-base leading-relaxed">
+          <p>
+            Suppose we want the <strong>smallest positive integer $n$</strong> whose Howell set has strictly more than $M$ fractions ($|H(n)| > M$). Because $|H(n)| = 2^k$, we follow a 3-step optimization blueprint:
+          </p>
+          <div class="grid sm:grid-cols-3 gap-3 pt-2">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <div class="text-xs font-bold uppercase text-indigo-600 mb-1">Step 1: Minimum $k$</div>
+              <p class="text-sm text-slate-700">Find the smallest integer $k$ such that $2^k &gt; M$. More primes only make $n$ larger.</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <div class="text-xs font-bold uppercase text-indigo-600 mb-1">Step 2: Smallest Primes</div>
+              <p class="text-sm text-slate-700">Pick the $k$ smallest distinct primes ($2, 3, 5, 7, \dots$) so each prime base is minimal.</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <div class="text-xs font-bold uppercase text-indigo-600 mb-1">Step 3: Exponent $1$</div>
+              <p class="text-sm text-slate-700">Set all exponents $e_i = 1$, since larger exponents increase $n$ without increasing $2^k$.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Demo 4: Minimum-n Optimizer Challenge -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="target" class="w-5 h-5 text-indigo-600"></i>
+              Minimum-$n$ Optimizer Sandbox
+            </h3>
+            <p class="text-sm text-slate-500 mt-0.5">Select a target condition and build a valid $n$ using prime factors to beat or match the optimal minimum!</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="c4-target px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-indigo-100 text-slate-700 transition cursor-pointer" data-min="2">Target: $> 2$ fractions</button>
+            <button type="button" class="c4-target px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition cursor-pointer" data-min="4">Target: $> 4$ fractions</button>
+            <button type="button" class="c4-target px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-indigo-100 text-slate-700 transition cursor-pointer" data-min="8">Target: $> 8$ fractions</button>
+          </div>
+        </div>
+
+        <!-- Challenge Banner -->
+        <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Active Optimization Goal</span>
+            <p id="c4-goal-text" class="text-base font-bold text-indigo-950 mt-0.5">
+              Construct the smallest $n$ with $|H(n)| > 4$ fractions.
+            </p>
+          </div>
+          <div id="c4-req-badge" class="text-xs font-medium text-indigo-800 bg-white px-3 py-2 rounded-lg border border-indigo-100">
+            Required: $2^k > 4 \implies k \ge 3$
+          </div>
+        </div>
+
+        <!-- Prime Builder Controls -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3" id="c4-builder-grid"></div>
+
+        <!-- Live Evaluation Box -->
+        <div id="c4-feedback-box" class="rounded-2xl p-5 border transition-all"></div>
+
+        <div class="flex justify-between pt-2">
+          <button type="button" data-goto="concept3" class="goto-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition cursor-pointer">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Back</span>
+          </button>
+          <button type="button" data-goto="practice" class="goto-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-xs transition cursor-pointer">
+            <span>Test Your Skills: Practice Problem</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 5: PRACTICE PROBLEM (FRESH PARAMETERS)                            -->
+    <!-- ===================================================================== -->
+    <section id="panel-practice" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Active Recall Challenge
+          </span>
+          <span class="text-xs text-slate-500 font-medium">Fresh Variation</span>
+        </div>
+
+        <div class="bg-slate-900 text-white rounded-2xl p-6 sm:p-7 space-y-3 shadow-md">
+          <h2 class="text-xl sm:text-2xl font-bold leading-snug">
+            Practice Problem: Odd Howell Set Challenge
+          </h2>
+          <p class="text-slate-200 text-base sm:text-lg leading-relaxed">
+            Suppose we want a positive integer $n$ whose Howell set has <strong>more than 8 fractions</strong>, and we also require that $n$ is <strong>ODD</strong> (not divisible by $2$). What is the <strong>smallest</strong> such positive integer $n$?
+          </p>
+        </div>
+
+        <!-- Answer Input Area -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
+          <label for="practice-input" class="block text-sm font-bold text-slate-800">Enter your value for $n$:</label>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input id="practice-input" type="number" placeholder="e.g., 105" class="w-full sm:w-56 px-4 py-3 rounded-xl border border-slate-300 bg-white font-mono text-lg font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button id="practice-check-btn" type="button" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-xs transition cursor-pointer">
+              Check Answer
+            </button>
+            <button id="practice-reset-btn" type="button" class="px-4 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-300 font-semibold text-sm transition cursor-pointer">
+              Clear
+            </button>
+          </div>
+          <div id="practice-feedback" class="hidden rounded-xl p-4 text-sm font-medium"></div>
+        </div>
+
+        <!-- Progressive Hints -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500">Need a Nudge? Progressive Hints</h3>
+            <button id="reveal-hint-btn" type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg transition cursor-pointer">
+              <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>
+              <span>Reveal Next Hint (<span id="hint-counter">0</span>/3)</span>
+            </button>
+          </div>
+
+          <div id="hints-container" class="space-y-2.5">
+            <div id="hint-1" class="hidden bg-amber-50/80 border border-amber-200 rounded-xl p-4 text-sm text-amber-950">
+              <strong>Hint 1 (How many distinct primes?):</strong> Recall $|H(n)| = 2^k$. To have strictly more than $8$ fractions, we need $2^k > 8$. Since $2^3 = 8$ is not enough, we need at least $k = 4$ distinct prime factors.
+            </div>
+            <div id="hint-2" class="hidden bg-amber-50/80 border border-amber-200 rounded-xl p-4 text-sm text-amber-950">
+              <strong>Hint 2 (Odd constraint):</strong> Because $n$ must be odd, $2$ cannot be one of our prime factors. What are the $4$ smallest odd prime numbers?
+            </div>
+            <div id="hint-3" class="hidden bg-amber-50/80 border border-amber-200 rounded-xl p-4 text-sm text-amber-950">
+              <strong>Hint 3 (Exponents):</strong> The $4$ smallest odd primes are $3, 5, 7,$ and $11$. To minimize $n$, give each prime an exponent of $1$ and multiply them together: $n = 3 \times 5 \times 7 \times 11$.
+            </div>
+          </div>
+        </div>
+
+        <!-- Full Solution Toggle -->
+        <div class="border-t border-slate-200 pt-4">
+          <button id="toggle-practice-sol" type="button" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-indigo-600 transition cursor-pointer">
+            <i data-lucide="eye" class="w-4 h-4"></i>
+            <span>Show Full Step-by-Step Solution</span>
+          </button>
+          <div id="practice-solution" class="hidden mt-4 bg-emerald-50/60 border border-emerald-200 rounded-2xl p-5 space-y-2.5 text-sm text-slate-800 leading-relaxed">
+            <p class="font-bold text-emerald-900 text-base">Complete Solution: $n = 1155$</p>
+            <ol class="list-decimal pl-5 space-y-1.5">
+              <li><strong>Count distinct primes needed:</strong> If $n$ has $k$ distinct prime factors, $|H(n)| = 2^k$. We require $2^k > 8$. Since $2^3 = 8$ and $2^4 = 16 > 8$, we need $k \ge 4$.</li>
+              <li><strong>Select the smallest odd primes:</strong> Since $n$ is odd, $2 \nmid n$. The four smallest odd primes are $3, 5, 7,$ and $11$.</li>
+              <li><strong>Minimize exponents:</strong> Setting each exponent to $1$ minimizes the product:
+                $$n = 3^1 \times 5^1 \times 7^1 \times 11^1 = 15 \times 77 = 1155$$
+              </li>
+              <li><strong>Verify:</strong> $1155$ is odd and has $|H(1155)| = 2^4 = 16 > 8$ fractions.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="flex justify-between pt-2">
+          <button type="button" data-goto="concept4" class="goto-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition cursor-pointer">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Back to Concept 4</span>
+          </button>
+          <button type="button" data-goto="walkthrough" class="goto-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-xs transition cursor-pointer">
+            <span>View Original Problem 2(b) Walkthrough</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 6: ORIGINAL PROBLEM 2(b) GUIDED WALKTHROUGH                       -->
+    <!-- ===================================================================== -->
+    <section id="panel-walkthrough" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-lg">
+            Worksheet Problem 2(b) • Complete Walkthrough
+          </span>
+          <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
+            Final Answer: n = 30
+          </span>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Original Question</p>
+          <p class="text-base sm:text-lg font-semibold text-slate-900">
+            (b) Determine the smallest positive integer $n$ with the property that the Howell set of $n$ has more than $4$ fractions.
+          </p>
+        </div>
+
+        <!-- Step-by-Step Cards -->
+        <div class="space-y-4">
+          <div class="border border-slate-200 rounded-2xl p-5 bg-white shadow-2xs">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">1</span>
+              <h3 class="font-bold text-slate-900 text-base">Connect Howell Set Size to Prime Factors (Concepts 1–3)</h3>
+            </div>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed pl-10">
+              Let the prime factorization of $n$ be $n = p_1^{e_1} p_2^{e_2} \cdots p_k^{e_k}$, where $p_1, p_2, \dots, p_k$ are distinct primes and $e_i \ge 1$. For $\frac{a}{b}$ to satisfy $ab = n$ and $\gcd(a, b) = 1$, each prime-power block $p_i^{e_i}$ must go entirely into $a$ or entirely into $b$. With $2$ choices per distinct prime, the Howell set of $n$ has size:
+              $$|H(n)| = 2^k$$
+            </p>
+          </div>
+
+          <div class="border border-slate-200 rounded-2xl p-5 bg-white shadow-2xs">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">2</span>
+              <h3 class="font-bold text-slate-900 text-base">Find the Minimum Number of Distinct Primes $k$ (Concept 3)</h3>
+            </div>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed pl-10">
+              We need the Howell set to have <strong>more than $4$ fractions</strong>, which means:
+              $$2^k > 4$$
+              Testing integer values of $k$:
+              <br />• $k = 0 \implies 2^0 = 1 \le 4$
+              <br />• $k = 1 \implies 2^1 = 2 \le 4$
+              <br />• $k = 2 \implies 2^2 = 4 \le 4$ (not strictly greater than $4$)
+              <br />• $k = 3 \implies 2^3 = 8 > 4$
+              <br />Thus, $n$ must have at least <strong>$k = 3$ distinct prime factors</strong>.
+            </p>
+          </div>
+
+          <div class="border border-slate-200 rounded-2xl p-5 bg-white shadow-2xs">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">3</span>
+              <h3 class="font-bold text-slate-900 text-base">Minimize $n$ Using the Smallest Primes &amp; Exponents (Concept 4)</h3>
+            </div>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed pl-10">
+              To make $n = p_1^{e_1} p_2^{e_2} p_3^{e_3}$ as small as possible, we choose:
+              <br />• The three smallest distinct primes: $p_1 = 2$, $p_2 = 3$, and $p_3 = 5$.
+              <br />• The smallest possible positive exponents: $e_1 = e_2 = e_3 = 1$.
+              <br />Multiplying these together gives:
+              $$n = 2^1 \times 3^1 \times 5^1 = 30$$
+            </p>
+          </div>
+
+          <!-- Verification Box -->
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 sm:p-6">
+            <div class="flex items-center gap-2 text-emerald-900 font-bold text-base mb-2">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600"></i>
+              <span>Verification: All $2^3 = 8$ Fractions in the Howell Set of $n = 30$</span>
+            </div>
+            <p class="text-sm text-emerald-800 mb-3">
+              Every divisor pair $(a, b)$ of $30$ is automatically coprime because $30$ is square-free ($2 \cdot 3 \cdot 5$):
+            </p>
+            <div class="bg-white border border-emerald-200 rounded-xl p-4 text-center text-base sm:text-lg font-medium text-emerald-950 overflow-x-auto">
+              $$H(30) = \left\{\frac{1}{30},\; \frac{2}{15},\; \frac{3}{10},\; \frac{5}{6},\; \frac{6}{5},\; \frac{10}{3},\; \frac{15}{2},\; \frac{30}{1}\right\}$$
+            </div>
+            <p class="text-xs text-emerald-700 mt-3">
+              Since every positive integer $n < 30$ has at most $2$ distinct prime factors (the smallest number with $4$ distinct primes is $2 \cdot 3 \cdot 5 \cdot 7 = 210$), $n = 30$ is guaranteed to be the smallest possible integer.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex justify-between pt-2">
+          <button type="button" data-goto="practice" class="goto-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition cursor-pointer">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Back to Practice</span>
+          </button>
+          <button type="button" data-goto="concept1" class="goto-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-sm font-semibold transition cursor-pointer">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            <span>Restart Explorer</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-400">
+    Math Concept Explorer • Interactive Number Theory Learning Module
+  </footer>
+
+  <!-- Application Logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Helper: Render KaTeX safely on any root element
+      function renderMath(rootEl = document.body) {
+        if (typeof renderMathInElement === 'function') {
+          try {
+            renderMathInElement(rootEl, {
+              delimiters: [
+                { left: '$$', right: '$$', display: true },
+                { left: '$', right: '$', display: false },
+                { left: '\\(', right: '\\)', display: false },
+                { left: '\\[', right: '\\]', display: true }
+              ],
+              throwOnError: false
+            });
+          } catch (err) {
+            console.warn('KaTeX render warning:', err);
+          }
+        }
+      }
+
+      // Helper: Refresh Lucide icons
+      function refreshIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      // Math Utilities
+      function gcd(a, b) {
+        while (b !== 0) {
+          const t = b;
+          b = a % b;
+          a = t;
+        }
+        return a;
+      }
+
+      function primeFactorize(n) {
+        if (n <= 1) return [];
+        const factors = [];
+        let d = 2;
+        let temp = n;
+        while (d * d <= temp) {
+          if (temp % d === 0) {
+            let exp = 0;
+            while (temp % d === 0) {
+              exp++;
+              temp = Math.floor(temp / d);
+            }
+            factors.push({ prime: d, exp });
+          }
+          d++;
+        }
+        if (temp > 1) {
+          factors.push({ prime: temp, exp: 1 });
+        }
+        return factors;
+      }
+
+      function formatPrimeLatex(n) {
+        if (n === 1) return '1';
+        const factors = primeFactorize(n);
+        return factors
+          .map(f => (f.exp === 1 ? `${f.prime}` : `${f.prime}^{${f.exp}}`))
+          .join(' \\cdot ');
+      }
+
+      function formatPrimePlain(n) {
+        if (n === 1) return '1';
+        const superscripts = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+        const toSup = num => String(num).split('').map(c => superscripts[c] || c).join('');
+        return primeFactorize(n)
+          .map(f => (f.exp === 1 ? `${f.prime}` : `${f.prime}${toSup(f.exp)}`))
+          .join(' · ');
+      }
+
+      // -----------------------------------------------------------------------
+      // NAVIGATION & BANNER TOGGLE
+      // -----------------------------------------------------------------------
+      const navButtons = document.querySelectorAll('.nav-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      function switchTab(tabId) {
+        tabPanels.forEach(panel => {
+          panel.classList.toggle('hidden', panel.id !== `panel-${tabId}`);
+        });
+
+        navButtons.forEach(btn => {
+          const isActive = btn.dataset.tab === tabId;
+          btn.classList.toggle('bg-indigo-600', isActive);
+          btn.classList.toggle('text-white', isActive);
+          btn.classList.toggle('shadow-xs', isActive);
+          btn.classList.toggle('text-slate-600', !isActive);
+          btn.classList.toggle('hover:bg-slate-200/70', !isActive);
+
+          const badge = btn.querySelector('.step-badge');
+          if (badge) {
+            badge.classList.toggle('bg-white', isActive);
+            badge.classList.toggle('text-indigo-600', isActive);
+            badge.classList.toggle('bg-slate-200', !isActive);
+            badge.classList.toggle('text-slate-700', !isActive);
+          }
+        });
+
+        renderMath(document.getElementById(`panel-${tabId}`));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      navButtons.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll('.goto-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.goto));
+      });
+
+      const bannerBtn = document.getElementById('toggle-problem-banner');
+      const problemBanner = document.getElementById('problem-banner');
+      const bannerChevron = document.getElementById('banner-chevron');
+      bannerBtn.addEventListener('click', () => {
+        const isHidden = problemBanner.classList.toggle('hidden');
+        bannerChevron.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+        if (!isHidden) renderMath(problemBanner);
+      });
+
+      // -----------------------------------------------------------------------
+      // CONCEPT 1: HOWELL SET EXPLORER
+      // -----------------------------------------------------------------------
+      const c1Slider = document.getElementById('c1-slider');
+      const c1NumInput = document.getElementById('c1-number-input');
+      const c1PrimeForm = document.getElementById('c1-prime-form');
+      const c1TotalPairs = document.getElementById('c1-total-pairs');
+      const c1HowellSize = document.getElementById('c1-howell-size');
+      const c1NLabel = document.getElementById('c1-n-label');
+      const c1SetDisplay = document.getElementById('c1-set-display');
+      const c1PairsGrid = document.getElementById('c1-pairs-grid');
+      const c1Presets = document.querySelectorAll('.c1-preset');
+
+      function updateConcept1(rawVal) {
+        let n = parseInt(rawVal, 10);
+        if (isNaN(n) || n < 1) n = 1;
+        if (n > 60) n = 60;
+
+        c1Slider.value = n;
+        c1NumInput.value = n;
+        c1NLabel.textContent = n;
+
+        // Highlight active preset if matched
+        c1Presets.forEach(btn => {
+          const presetN = parseInt(btn.dataset.n, 10);
+          if (presetN === n) {
+            btn.className = 'c1-preset px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-xs transition cursor-pointer';
+          } else if (presetN === 30) {
+            btn.className = 'c1-preset px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition cursor-pointer';
+          } else {
+            btn.className = 'c1-preset px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 transition cursor-pointer';
+          }
+        });
+
+        const pairs = [];
+        for (let a = 1; a <= n; a++) {
+          if (n % a === 0) {
+            const b = n / a;
+            const g = gcd(a, b);
+            pairs.push({ a, b, g, coprime: g === 1 });
+          }
+        }
+
+        const coprimePairs = pairs.filter(p => p.coprime);
+
+        c1PrimeForm.innerHTML = `$${formatPrimeLatex(n)}$`;
+        c1TotalPairs.textContent = pairs.length;
+        c1HowellSize.textContent = coprimePairs.length;
+
+        const setLatex = coprimePairs.map(p => `\\frac{${p.a}}{${p.b}}`).join(',\\; ');
+        c1SetDisplay.innerHTML = `$\\left\\{ ${setLatex} \\right\\}$`;
+
+        // Render factor pair cards
+        c1PairsGrid.innerHTML = pairs
+          .map(p => {
+            if (p.coprime) {
+              return `
+                <div class="flex items-center justify-between p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 transition">
+                  <div>
+                    <div class="text-xs font-mono text-emerald-700 font-semibold">Pair (${p.a}, ${p.b})</div>
+                    <div class="text-base font-bold text-slate-900 mt-0.5">$\\frac{${p.a}}{${p.b}}$</div>
+                  </div>
+                  <div class="text-right">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-600 text-white">
+                      ✓ Kept
+                    </span>
+                    <div class="text-[11px] font-mono text-emerald-700 mt-1">$\\gcd(${p.a}, ${p.b}) = 1$</div>
+                  </div>
+                </div>
+              `;
+            } else {
+              return `
+                <div class="flex items-center justify-between p-3.5 rounded-xl bg-rose-50/60 border border-rose-200 opacity-85 transition">
+                  <div>
+                    <div class="text-xs font-mono text-rose-700 font-semibold">Pair (${p.a}, ${p.b})</div>
+                    <div class="text-base font-bold text-slate-500 line-through mt-0.5">$\\frac{${p.a}}{${p.b}}$</div>
+                  </div>
+                  <div class="text-right">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold bg-rose-100 text-rose-700 border border-rose-200">
+                      ✕ Filtered
+                    </span>
+                    <div class="text-[11px] font-mono text-rose-700 mt-1">$\\gcd(${p.a}, ${p.b}) = ${p.g}$</div>
+                  </div>
+                </div>
+              `;
+            }
+          })
+          .join('');
+
+        renderMath(document.getElementById('panel-concept1'));
+      }
+
+      c1Slider.addEventListener('input', e => updateConcept1(e.target.value));
+      c1NumInput.addEventListener('input', e => updateConcept1(e.target.value));
+      c1Presets.forEach(btn => {
+        btn.addEventListener('click', () => updateConcept1(btn.dataset.n));
+      });
+
+      // -----------------------------------------------------------------------
+      // CONCEPT 2: PRIME-POWER BLOCK ALLOCATOR SANDBOX
+      // -----------------------------------------------------------------------
+      let c2CurrentN = 12;
+      let c2Allocation = {}; // prime -> 'num' | 'den'
+      const c2Presets = document.querySelectorAll('.c2-preset');
+      const c2NTitle = document.getElementById('c2-n-title');
+      const c2BlocksContainer = document.getElementById('c2-blocks-container');
+      const c2NumDisplay = document.getElementById('c2-num-display');
+      const c2DenDisplay = document.getElementById('c2-den-display');
+      const c2FactorBreakdown = document.getElementById('c2-factor-breakdown');
+      const c2SplitWarning = document.getElementById('c2-split-warning');
+
+      function setConcept2Number(n) {
+        c2CurrentN = n;
+        c2NTitle.textContent = n;
+        const factors = primeFactorize(n);
+        c2Allocation = {};
+        factors.forEach((f, idx) => {
+          c2Allocation[f.prime] = idx === 0 ? 'num' : 'den';
+        });
+
+        c2Presets.forEach(btn => {
+          const active = parseInt(btn.dataset.n, 10) === n;
+          btn.className = active
+            ? 'c2-preset px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition cursor-pointer'
+            : 'c2-preset px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-indigo-100 text-slate-700 transition cursor-pointer';
+        });
+
+        renderConcept2();
+      }
+
+      function renderConcept2() {
+        const factors = primeFactorize(c2CurrentN);
+        let numVal = 1;
+        let denVal = 1;
+        const numTerms = [];
+        const denTerms = [];
+
+        c2BlocksContainer.innerHTML = factors
+          .map(f => {
+            const side = c2Allocation[f.prime] || 'num';
+            const blockVal = Math.pow(f.prime, f.exp);
+            if (side === 'num') {
+              numVal *= blockVal;
+              numTerms.push(f.exp === 1 ? `${f.prime}` : `${f.prime}^{${f.exp}}`);
+            } else {
+              denVal *= blockVal;
+              denTerms.push(f.exp === 1 ? `${f.prime}` : `${f.prime}^{${f.exp}}`);
+            }
+
+            const blockLatex = f.exp === 1 ? `${f.prime}^1 = ${blockVal}` : `${f.prime}^{${f.exp}} = ${blockVal}`;
+
+            return `
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl border border-slate-200 bg-slate-50/70">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-sm shrink-0">
+                    $p=${f.prime}$
+                  </div>
+                  <div>
+                    <div class="text-xs font-semibold uppercase text-slate-400">Prime-Power Block</div>
+                    <div class="text-base font-bold text-slate-900">$${blockLatex}$</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-prime="${f.prime}" data-side="num" class="c2-toggle-btn px-3 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
+                    side === 'num'
+                      ? 'bg-emerald-600 text-white shadow-xs'
+                      : 'bg-white text-slate-600 border border-slate-300 hover:bg-slate-100'
+                  }">
+                    Numerator (a)
+                  </button>
+                  <button type="button" data-prime="${f.prime}" data-side="den" class="c2-toggle-btn px-3 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
+                    side === 'den'
+                      ? 'bg-sky-600 text-white shadow-xs'
+                      : 'bg-white text-slate-600 border border-slate-300 hover:bg-slate-100'
+                  }">
+                    Denominator (b)
+                  </button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        c2NumDisplay.textContent = numVal;
+        c2DenDisplay.textContent = denVal;
+
+        const aStr = numTerms.length ? `${numTerms.join(' \\cdot ')} = ${numVal}` : '1';
+        const bStr = denTerms.length ? `${denTerms.join(' \\cdot ')} = ${denVal}` : '1';
+        c2FactorBreakdown.innerHTML = `$a = ${aStr} \\quad | \\quad b = ${bStr}$`;
+
+        // Update counterexample text dynamically based on selected n
+        const highExpFactor = factors.find(f => f.exp > 1);
+        if (highExpFactor) {
+          const p = highExpFactor.prime;
+          const badA = c2CurrentN / p;
+          const badB = p;
+          c2SplitWarning.innerHTML = `For $n = ${c2CurrentN} = ${formatPrimeLatex(c2CurrentN)}$, if you split $${p}^{${highExpFactor.exp}}$ by putting one $${p}$ in the numerator ($a = ${badA}$) and the other $${p}$ in the denominator ($b = ${badB}$), you get $\\frac{${badA}}{${badB}}$. Because both contain $${p}$, $\\gcd(${badA}, ${badB}) = ${gcd(badA, badB)} > 1$, so it is <strong>excluded</strong>!`;
+        } else {
+          c2SplitWarning.innerHTML = `Notice that $n = 30 = 2^1 \\cdot 3^1 \\cdot 5^1$ is <strong>square-free</strong> (every prime has exponent $1$). Because no prime power can even be split, <em>every</em> ordered factor pair $(a, b)$ of $30$ is automatically coprime!`;
+        }
+
+        document.querySelectorAll('.c2-toggle-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const prime = parseInt(btn.dataset.prime, 10);
+            c2Allocation[prime] = btn.dataset.side;
+            renderConcept2();
+          });
+        });
+
+        renderMath(document.getElementById('panel-concept2'));
+      }
+
+      c2Presets.forEach(btn => {
+        btn.addEventListener('click', () => setConcept2Number(parseInt(btn.dataset.n, 10)));
+      });
+
+      // -----------------------------------------------------------------------
+      // CONCEPT 3: PRIME SIGNATURE & 2^k FORMULA LAB
+      // -----------------------------------------------------------------------
+      const c3Primes = [2, 3, 5, 7, 11];
+      const c3State = {
+        2: { active: true, exp: 2 },
+        3: { active: true, exp: 1 },
+        5: { active: false, exp: 1 },
+        7: { active: false, exp: 1 },
+        11: { active: false, exp: 1 }
+      };
+
+      const c3Grid = document.getElementById('c3-primes-grid');
+      const c3NExpression = document.getElementById('c3-n-expression');
+      const c3NValue = document.getElementById('c3-n-value');
+      const c3PrimesList = document.getElementById('c3-primes-list');
+      const c3KValue = document.getElementById('c3-k-value');
+      const c3FormulaText = document.getElementById('c3-formula-text');
+      const c3SizeValue = document.getElementById('c3-size-value');
+
+      function renderConcept3() {
+        c3Grid.innerHTML = c3Primes
+          .map(p => {
+            const st = c3State[p];
+            return `
+              <div class="p-4 rounded-xl border transition ${
+                st.active ? 'bg-indigo-50/70 border-indigo-300 shadow-2xs' : 'bg-slate-50 border-slate-200 opacity-75'
+              }">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-base font-bold text-slate-900">Prime $p = ${p}$</span>
+                  <button type="button" data-p="${p}" class="c3-prime-toggle px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
+                    st.active ? 'bg-indigo-600 text-white' : 'bg-slate-200 text-slate-600 hover:bg-slate-300'
+                  }">
+                    ${st.active ? 'ON' : 'OFF'}
+                  </button>
+                </div>
+                <div class="space-y-1">
+                  <div class="text-[11px] font-semibold uppercase text-slate-500">Exponent $e$:</div>
+                  <div class="grid grid-cols-3 gap-1">
+                    ${[1, 2, 3]
+                      .map(
+                        exp => `
+                      <button type="button" data-p="${p}" data-exp="${exp}" ${!st.active ? 'disabled' : ''} class="c3-exp-btn py-1 rounded-md text-xs font-mono font-bold transition ${
+                        st.active
+                          ? st.exp === exp
+                            ? 'bg-indigo-600 text-white cursor-pointer'
+                            : 'bg-white border border-slate-300 text-slate-700 hover:bg-indigo-100 cursor-pointer'
+                          : 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                      }">
+                        ${p}^${exp}
+                      </button>
+                    `
+                      )
+                      .join('')}
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        const activePrimes = c3Primes.filter(p => c3State[p].active);
+        const k = activePrimes.length;
+        let nVal = 1;
+        const latexTerms = [];
+
+        activePrimes.forEach(p => {
+          const e = c3State[p].exp;
+          nVal *= Math.pow(p, e);
+          latexTerms.push(e === 1 ? `${p}^1` : `${p}^{${e}}`);
+        });
+
+        c3NExpression.innerHTML = k === 0 ? '$1$ (empty product)' : `$${latexTerms.join(' \\cdot ')}$`;
+        c3NValue.textContent = nVal.toLocaleString();
+        c3PrimesList.textContent = k === 0 ? '∅ (none)' : `{${activePrimes.join(', ')}}`;
+        c3KValue.textContent = k;
+        c3FormulaText.innerHTML = `$2^k = 2^{${k}}$`;
+        c3SizeValue.textContent = Math.pow(2, k);
+
+        document.querySelectorAll('.c3-prime-toggle').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = parseInt(btn.dataset.p, 10);
+            c3State[p].active = !c3State[p].active;
+            renderConcept3();
+          });
+        });
+
+        document.querySelectorAll('.c3-exp-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = parseInt(btn.dataset.p, 10);
+            const exp = parseInt(btn.dataset.exp, 10);
+            c3State[p].exp = exp;
+            renderConcept3();
+          });
+        });
+
+        renderMath(document.getElementById('panel-concept3'));
+      }
+
+      // -----------------------------------------------------------------------
+      // CONCEPT 4: MINIMUM-n OPTIMIZER SANDBOX
+      // -----------------------------------------------------------------------
+      let c4TargetMin = 4; // strictly greater than c4TargetMin
+      const c4Primes = [2, 3, 5, 7, 11];
+      const c4Exps = { 2: 1, 3: 1, 5: 0, 7: 0, 11: 0 };
+
+      const c4Targets = document.querySelectorAll('.c4-target');
+      const c4GoalText = document.getElementById('c4-goal-text');
+      const c4ReqBadge = document.getElementById('c4-req-badge');
+      const c4BuilderGrid = document.getElementById('c4-builder-grid');
+      const c4FeedbackBox = document.getElementById('c4-feedback-box');
+
+      function setConcept4Target(minVal) {
+        c4TargetMin = minVal;
+        c4Targets.forEach(btn => {
+          const isMatch = parseInt(btn.dataset.min, 10) === minVal;
+          btn.className = isMatch
+            ? 'c4-target px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition cursor-pointer'
+            : 'c4-target px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-indigo-100 text-slate-700 transition cursor-pointer';
+        });
+
+        const reqK = Math.floor(Math.log2(minVal)) + 1;
+        c4GoalText.innerHTML = `Construct the smallest $n$ with $|H(n)| > ${minVal}$ fractions.`;
+        c4ReqBadge.innerHTML = `Required: $2^k > ${minVal} \\implies k \\ge ${reqK}$`;
+        renderConcept4();
+      }
+
+      function renderConcept4() {
+        const reqK = Math.floor(Math.log2(c4TargetMin)) + 1;
+        const optimalPrimes = c4Primes.slice(0, reqK);
+        const optimalN = optimalPrimes.reduce((acc, p) => acc * p, 1);
+
+        c4BuilderGrid.innerHTML = c4Primes
+          .map(p => {
+            const exp = c4Exps[p];
+            return `
+              <div class="p-3.5 rounded-xl border ${
+                exp > 0 ? 'bg-indigo-50/70 border-indigo-300' : 'bg-slate-50 border-slate-200'
+              } flex flex-col items-center text-center">
+                <div class="text-xs font-bold uppercase text-slate-400">Prime ${p}</div>
+                <div class="text-lg font-mono font-extrabold text-slate-900 my-1">
+                  ${exp === 0 ? '1 (off)' : `${p}${exp > 1 ? `^${exp}` : ''}`}
+                </div>
+                <div class="flex items-center gap-1.5 mt-1">
+                  <button type="button" data-p="${p}" data-delta="-1" ${exp === 0 ? 'disabled' : ''} class="c4-exp-step w-8 h-8 rounded-lg font-bold text-sm border transition ${
+                    exp === 0
+                      ? 'bg-slate-100 text-slate-300 border-slate-200 cursor-not-allowed'
+                      : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100 cursor-pointer'
+                  }">−</button>
+                  <span class="w-6 text-xs font-mono font-bold text-indigo-700">e=${exp}</span>
+                  <button type="button" data-p="${p}" data-delta="1" ${exp >= 3 ? 'disabled' : ''} class="c4-exp-step w-8 h-8 rounded-lg font-bold text-sm border transition ${
+                    exp >= 3
+                      ? 'bg-slate-100 text-slate-300 border-slate-200 cursor-not-allowed'
+                      : 'bg-indigo-600 text-white border-indigo-600 hover:bg-indigo-700 cursor-pointer'
+                  }">+</button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        let currentN = 1;
+        let k = 0;
+        const usedPrimes = [];
+        let hasHighExp = false;
+
+        c4Primes.forEach(p => {
+          const e = c4Exps[p];
+          if (e > 0) {
+            currentN *= Math.pow(p, e);
+            k++;
+            usedPrimes.push(p);
+            if (e > 1) hasHighExp = true;
+          }
+        });
+
+        const currentSize = Math.pow(2, k);
+        const meetsSize = currentSize > c4TargetMin;
+        const isOptimal = meetsSize && currentN === optimalN;
+
+        if (!meetsSize) {
+          c4FeedbackBox.className = 'rounded-2xl p-5 border bg-amber-50 border-amber-200 text-amber-950 space-y-1.5';
+          c4FeedbackBox.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-base">Current $n = ${currentN}$ ($k = ${k}$ distinct primes)</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-200/80 text-amber-900">$|H(${currentN})| = 2^{${k}} = ${currentSize} \\le ${c4TargetMin}$</span>
+            </div>
+            <p class="text-sm text-amber-900">Not enough fractions yet! You need at least <strong>$k = ${reqK}$</strong> distinct prime factors so that $2^k > ${c4TargetMin}$.</p>
+          `;
+        } else if (isOptimal) {
+          c4FeedbackBox.className = 'rounded-2xl p-5 border bg-emerald-50 border-emerald-300 text-emerald-950 space-y-1.5';
+          c4FeedbackBox.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-base">Optimal Minimum Reached: $n = ${currentN}$!</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-600 text-white">$|H(${currentN})| = 2^{${k}} = ${currentSize} > ${c4TargetMin}$</span>
+            </div>
+            <p class="text-sm text-emerald-900">Spot on! Using the $k = ${reqK}$ smallest primes (${optimalPrimes.join(', ')}) each with exponent $1$ gives the absolute smallest possible integer $n = ${optimalN}$.</p>
+          `;
+        } else {
+          const tips = [];
+          if (k > reqK) tips.push(`you used $k = ${k}$ primes when $k = ${reqK}$ already gives $2^{${reqK}} = ${Math.pow(2, reqK)} > ${c4TargetMin}$`);
+          if (hasHighExp) tips.push(`lowering exponents greater than $1$ down to $1$ shrinks $n$ without changing $|H(n)|$`);
+          if (usedPrimes.some((p, idx) => p !== c4Primes[idx])) tips.push(`swapping in the smallest primes (${optimalPrimes.join(', ')}) makes $n$ even smaller`);
+
+          c4FeedbackBox.className = 'rounded-2xl p-5 border bg-sky-50 border-sky-200 text-sky-950 space-y-1.5';
+          c4FeedbackBox.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-base">Valid Candidate: $n = ${currentN}$ (Can be smaller!)</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-600 text-white">$|H(${currentN})| = 2^{${k}} = ${currentSize} > ${c4TargetMin}$</span>
+            </div>
+            <p class="text-sm text-sky-900">This satisfies $|H(n)| > ${c4TargetMin}$, but you can minimize $n$ further: ${tips.join('; ')}.</p>
+          `;
+        }
+
+        document.querySelectorAll('.c4-exp-step').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = parseInt(btn.dataset.p, 10);
+            const delta = parseInt(btn.dataset.delta, 10);
+            c4Exps[p] = Math.max(0, Math.min(3, c4Exps[p] + delta));
+            renderConcept4();
+          });
+        });
+
+        renderMath(document.getElementById('panel-concept4'));
+      }
+
+      c4Targets.forEach(btn => {
+        btn.addEventListener('click', () => setConcept4Target(parseInt(btn.dataset.min, 10)));
+      });
+
+      // -----------------------------------------------------------------------
+      // TAB 5: PRACTICE PROBLEM LOGIC
+      // -----------------------------------------------------------------------
+      const practiceInput = document.getElementById('practice-input');
+      const practiceCheckBtn = document.getElementById('practice-check-btn');
+      const practiceResetBtn = document.getElementById('practice-reset-btn');
+      const practiceFeedback = document.getElementById('practice-feedback');
+      const revealHintBtn = document.getElementById('reveal-hint-btn');
+      const hintCounter = document.getElementById('hint-counter');
+      const togglePracticeSol = document.getElementById('toggle-practice-sol');
+      const practiceSolution = document.getElementById('practice-solution');
+      let hintsRevealed = 0;
+
+      practiceCheckBtn.addEventListener('click', () => {
+        const val = parseInt(practiceInput.value, 10);
+        practiceFeedback.classList.remove('hidden');
+
+        if (isNaN(val) || val < 1) {
+          practiceFeedback.className = 'rounded-xl p-4 text-sm font-medium bg-amber-50 border border-amber-200 text-amber-900';
+          practiceFeedback.textContent = 'Please enter a valid positive integer for n.';
+          return;
+        }
+
+        const factors = primeFactorize(val);
+        const k = factors.length;
+        const size = Math.pow(2, k);
+        const isOdd = val % 2 === 1;
+
+        if (val === 1155) {
+          practiceFeedback.className = 'rounded-xl p-4 text-sm font-medium bg-emerald-50 border border-emerald-300 text-emerald-950';
+          practiceFeedback.innerHTML = `<strong>Correct! $n = 1155$ is the exact answer!</strong> Since $1155 = 3 \\times 5 \\times 7 \\times 11$ is odd and has $k = 4$ distinct prime factors, $|H(1155)| = 2^4 = 16 > 8$.`;
+        } else if (!isOdd) {
+          practiceFeedback.className = 'rounded-xl p-4 text-sm font-medium bg-rose-50 border border-rose-200 text-rose-950';
+          practiceFeedback.innerHTML = `Not quite: $n = ${val}$ is <strong>even</strong> (divisible by $2$). Remember the extra constraint that $n$ must be <strong>odd</strong>!`;
+        } else if (size <= 8) {
+          practiceFeedback.className = 'rounded-xl p-4 text-sm font-medium bg-rose-50 border border-rose-200 text-rose-950';
+          practiceFeedback.innerHTML = `Close, $n = ${val}$ is odd, but $n = ${formatPrimeLatex(val)}$ only has $k = ${k}$ distinct prime factor(s), giving $|H(${val})| = 2^{${k}} = ${size} \\le 8$. We need strictly more than $8$ fractions ($k \\ge 4$).`;
+        } else {
+          practiceFeedback.className = 'rounded-xl p-4 text-sm font-medium bg-sky-50 border border-sky-200 text-sky-950';
+          practiceFeedback.innerHTML = `Good check: $n = ${val}$ is odd and has $|H(${val})| = 2^{${k}} = ${size} > 8$ fractions, <strong>but it is not the smallest</strong>! Try using the $4$ smallest odd primes each with exponent $1$.`;
+        }
+
+        renderMath(practiceFeedback);
+      });
+
+      practiceResetBtn.addEventListener('click', () => {
+        practiceInput.value = '';
+        practiceFeedback.classList.add('hidden');
+      });
+
+      revealHintBtn.addEventListener('click', () => {
+        if (hintsRevealed < 3) {
+          hintsRevealed++;
+          const hintEl = document.getElementById(`hint-${hintsRevealed}`);
+          hintEl.classList.remove('hidden');
+          hintCounter.textContent = hintsRevealed;
+          renderMath(hintEl);
+          if (hintsRevealed === 3) {
+            revealHintBtn.classList.add('opacity-50', 'cursor-not-allowed');
+          }
+        }
+      });
+
+      togglePracticeSol.addEventListener('click', () => {
+        const isHidden = practiceSolution.classList.toggle('hidden');
+        togglePracticeSol.querySelector('span').textContent = isHidden
+          ? 'Show Full Step-by-Step Solution'
+          : 'Hide Step-by-Step Solution';
+        if (!isHidden) renderMath(practiceSolution);
+      });
+
+      // -----------------------------------------------------------------------
+      // INITIALIZE ALL MODULES
+      // -----------------------------------------------------------------------
+      refreshIcons();
+      renderMath(document.body);
+      updateConcept1(20);
+      setConcept2Number(12);
+      renderConcept3();
+      setConcept4Target(4);
+      switchTab('concept1');
+    });
+  </script>
+</body>
+</html>
