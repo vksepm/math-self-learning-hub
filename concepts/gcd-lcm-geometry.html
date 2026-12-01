@@ -13,8 +13,57 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #0f172a; /* Slate 900 */
-            color: #f8fafc;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .bg-slate-950, .bg-slate-900, .bg-slate-900\/80 {
+            background-color: #ffffff !important;
+        }
+        .bg-slate-800, .bg-slate-950\/80 {
+            background-color: #f1f5f9 !important;
+        }
+        .border-slate-800, .border-slate-700, .border-slate-800\/80 {
+            border-color: #e2e8f0 !important;
+        }
+        .text-white, .text-slate-300 {
+            color: #0f172a !important;
+        }
+        .text-slate-400, .text-slate-600 {
+            color: #475569 !important;
+        }
+        .text-slate-500 {
+            color: #64748b !important;
+        }
+        header {
+            background-color: #ffffff !important;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+        }
+        .bg-gradient-to-br {
+            background: linear-gradient(to bottom right, #ffffff, #f1f5f9) !important;
+        }
+        input[type=number] {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
+        }
+        #view-tiling .lg\:col-span-7 {
+            background: #f1f5f9 !important;
+            border-color: #cbd5e1 !important;
+        }
+        #view-tiling .lg\:col-span-7 > div:first-child #canvas1-title {
+            color: #0369a1 !important;
+        }
+        #view-tiling .lg\:col-span-7 #canvas1-stats {
+            background: #ffffff !important;
+            color: #334155 !important;
+            border-color: #cbd5e1 !important;
+        }
+        #view-tiling #tilingCanvas {
+            background: #ffffff;
+            border-radius: 8px;
+        }
+        .tab-btn:hover {
+            color: #0369a1 !important;
         }
         .mono {
             font-family: 'JetBrains Mono', monospace;
@@ -38,7 +87,7 @@
             width: 100%;
             height: 8px;
             cursor: pointer;
-            background: #334155;
+            background: #cbd5e1;
             border-radius: 4px;
         }
         .tab-active {
@@ -474,7 +523,7 @@
                 }
 
                 // Overlay fine GCD grid
-                ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+                ctx.strokeStyle = 'rgba(15, 23, 42, 0.18)';
                 ctx.lineWidth = 1;
                 const tilePx = g * scale;
                 for (let x = 0; x <= a; x += g) {
@@ -534,7 +583,7 @@
             const step = gridSize / maxDim;
 
             // Draw Grid Lines
-            ctx.strokeStyle = '#1e293b';
+            ctx.strokeStyle = '#cbd5e1';
             ctx.lineWidth = 1;
             for (let i = 0; i <= maxDim; i++) {
                 // Vertical
@@ -577,7 +626,7 @@
                 ctx.arc(px, py, 5, 0, Math.PI * 2);
                 ctx.fill();
 
-                ctx.strokeStyle = '#0f172a';
+                ctx.strokeStyle = '#ffffff';
                 ctx.lineWidth = 1.5;
                 ctx.stroke();
             }
@@ -610,11 +659,11 @@
             ctx.clearRect(0, 0, size, size);
 
             // Draw Table Felt
-            ctx.fillStyle = '#064e3b'; // Deep emerald felt
+            ctx.fillStyle = '#d1fae5';
             ctx.fillRect(ox, oy, w, h);
 
             // Draw Subtle Unit Grid
-            ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+            ctx.strokeStyle = 'rgba(15,23,42,0.10)';
             ctx.lineWidth = 1;
             for (let x = 1; x < a; x++) {
                 ctx.beginPath();
@@ -637,7 +686,7 @@
             // Draw Corner Pockets
             const corners = [[ox, oy], [ox + w, oy], [ox, oy + h], [ox + w, oy + h]];
             corners.forEach(([cx, cy]) => {
-                ctx.fillStyle = '#0f172a';
+                ctx.fillStyle = '#ffffff';
                 ctx.beginPath();
                 ctx.arc(cx, cy, 7, 0, Math.PI * 2);
                 ctx.fill();
